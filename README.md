@@ -1,0 +1,1 @@
+# BME1322-AI-2026Fall-hemu2024591037-assignments
