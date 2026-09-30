@@ -1,0 +1,6 @@
+# Python runtime cache: generated locally and never part of an experiment result.
+__pycache__/
+*.py[cod]
+
+# Local temporary material.
+tmp/

@@ -1,0 +1,63 @@
+# Assignment 1：广义五子棋
+
+当前完成 A0–A4：规则引擎、搜索 AI、三种命令行对战模式、记录、战术题与报告初稿。后续进入阶段一总评和棋力提升实验。
+
+## 当前可运行检查
+
+在仓库根目录执行：
+
+```powershell
+python -m unittest discover -s assignment1/tests -v
+```
+
+测试会读取教师随题目发布的 `assignment-1-code/arena.py`，将随机合法棋局的胜负判断与课程裁判进行对照。
+
+运行 A2 的两局示例，并把完整棋谱写入 JSON：
+
+```powershell
+python assignment1/benchmarks/run_match.py assignment1/benchmarks/opponents/tactical_baseline.py assignment1/random_ai.py --board 9 --win 4 --time 1.0 --games 2 --output assignment1/experiments/a2-smoke.json
+```
+
+检查战术基线在开发战术题上的选择：
+
+```powershell
+python assignment1/benchmarks/run_tactics.py assignment1/benchmarks/opponents/tactical_baseline.py
+```
+
+## 玩一局
+
+以下命令均在仓库根目录运行；人类落子输入 `行 列`，例如 `3 7`，输入 `q` 可退出当前人类对局。
+
+```powershell
+# 人人对战
+python assignment1/main.py --mode pvp --board 9 --win 4
+
+# 人机对战：人类默认执黑；可通过 --human-player 2 执白
+python assignment1/main.py --mode pva --board 9 --win 4 --time 1.0
+
+# 机机对战：默认 A3 Alpha-Beta 对随机 AI
+python assignment1/main.py --mode ava --board 9 --win 4 --time 1.0
+```
+
+`--ai`、`--black-ai`、`--white-ai` 可指定其他符合课程协议的 AI 文件。默认 AI 路径与入口文件绑定；显式传入相对路径时，它相对于启动命令所在目录解析。
+
+## 图形界面
+
+```powershell
+python assignment1/main.py --gui
+```
+
+界面可配置模式、N、K、时限与 AI 路径。点击棋盘交叉点可在人类回合落子；机机模式提供“单步 AI”和“自动运行/暂停”。右侧会显示每步历史、AI 耗时、完整搜索深度与节点数，用于观察与调试。
+
+## 当前文件
+
+- `gomoku_game.py`：棋盘、落子、胜负与和棋规则。
+- `tests/test_rules.py`：A1 规则测试。
+- `docs/REQUIREMENTS_MAP.md`：题目要求与当前证据。
+- `docs/LEARNING_NOTES.md`：MiniMax 与 Alpha-Beta 的 A0 学习材料。
+- `docs/PROJECT_PLAN.md`：完整项目计划。
+- `benchmarks/match_runner.py`：A2 对局、记录和重放。
+- `tests/fixtures/tactics_dev.json`：第一批开发战术题。
+- `main.py` 与 `main_cli.py`：三种命令行对战模式。
+- `gui.py`：Tkinter 图形界面与对局观察面板。
+- `report.md`：当前设计与验证的报告初稿。
