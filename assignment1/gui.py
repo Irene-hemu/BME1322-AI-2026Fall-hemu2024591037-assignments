@@ -12,8 +12,9 @@ from ai_loader import load_ai
 from gomoku_game import BLACK, EMPTY, WHITE, GomokuGame, InvalidMoveError
 
 PROJECT_DIR = Path(__file__).resolve().parent
-CANVAS_SIZE = 820
-GRID_MARGIN = 62
+# 15×15 常规棋盘下仍保持约 66 像素的格距，便于人机对弈与复盘。
+CANVAS_SIZE = 1_060
+GRID_MARGIN = 70
 
 
 def validate_gui_config(board_size: int, win_length: int, time_limit: float) -> None:
@@ -29,11 +30,12 @@ class GomokuGui(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("BME1322 Assignment 1 · 广义五子棋")
-        self.geometry("1280x940")
-        self.minsize(1240, 900)
+        self.geometry("1540x1200")
+        self.minsize(1460, 1120)
 
-        self.board_size_var = tk.IntVar(value=9)
-        self.win_length_var = tk.IntVar(value=4)
+        # 常规五子棋：15×15 棋盘，先形成五连者获胜。
+        self.board_size_var = tk.IntVar(value=15)
+        self.win_length_var = tk.IntVar(value=5)
         self.time_limit_var = tk.DoubleVar(value=1.0)
         self.mode_var = tk.StringVar(value="人机对战")
         self.human_player_var = tk.StringVar(value="黑棋 X")
