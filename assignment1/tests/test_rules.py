@@ -107,6 +107,13 @@ class RuleTests(unittest.TestCase):
         with self.assertRaises(GameFinishedError):
             game.play_move(0, 0)
 
+    def test_winning_line_is_available_for_ui_highlight(self):
+        game = GomokuGame(5, 3)
+        for move in ((0, 0), (1, 0), (0, 1), (1, 1), (0, 2)):
+            game.play_move(*move)
+        self.assertEqual(game.winner, BLACK)
+        self.assertEqual(game.winning_line, [(0, 0), (0, 1), (0, 2)])
+
     def test_draw_and_no_moves_after_draw(self):
         game = GomokuGame(3, 3)
         # 终局为 X O X / X O O / O X X，没有任一方三连。

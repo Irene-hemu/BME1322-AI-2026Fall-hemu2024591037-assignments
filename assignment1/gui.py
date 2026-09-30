@@ -226,7 +226,12 @@ class GomokuGui(tk.Tk):
         ai = self.instances[player]
         depth = getattr(ai, "last_completed_depth", "—")
         nodes = getattr(ai, "nodes_searched", "—")
-        self.debug_var.set(f"{self.ai_names[player]}：耗时 {elapsed:.3f}s；完整深度 {depth}；搜索节点 {nodes}。")
+        tactical_checks = getattr(ai, "tactical_checks", "—")
+        reason = getattr(ai, "decision_reason", "第三方 AI 未提供")
+        self.debug_var.set(
+            f"{self.ai_names[player]}：耗时 {elapsed:.3f}s；完整深度 {depth}；搜索节点 {nodes}；战术检查 {tactical_checks}。\n"
+            f"本手决策：{reason}。"
+        )
         self._after_move()
 
     def _after_move(self) -> None:
@@ -318,6 +323,11 @@ class GomokuGui(tk.Tk):
                 color = "#171717" if stone == BLACK else "#F4F0E5"
                 outline = "#000000" if stone == BLACK else "#8B8172"
                 self.canvas.create_oval(x - radius, y - radius, x + radius, y + radius, fill=color, outline=outline, width=2)
+        if self.game.winning_line:
+            points = []
+            for row, col in self.game.winning_line:
+                points.extend((GRID_MARGIN + col * spacing, GRID_MARGIN + row * spacing))
+            self.canvas.create_line(*points, fill="#E53E3E", width=4)
         if self.game.last_move is not None:
             row, col = self.game.last_move
             x, y = GRID_MARGIN + col * spacing, GRID_MARGIN + row * spacing

@@ -40,6 +40,8 @@ class TacticTests(unittest.TestCase):
         cases = json.loads(cases_path.read_text(encoding="utf-8"))
         ai_class, _ = load_ai(PROJECT_DIR / "benchmarks" / "opponents" / "tactical_baseline.py")
         for case in cases:
+            if case.get("tier", "A2") != "A2":
+                continue
             with self.subTest(case=case["id"]):
                 ai = ai_class(case["player_to_move"], case["board_size"], case["win_length"])
                 move = ai.get_move([row[:] for row in case["board"]], case["last_opponent_move"], 1.0)

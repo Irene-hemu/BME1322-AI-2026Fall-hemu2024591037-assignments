@@ -59,6 +59,7 @@ class GomokuGame:
     winner: int = field(default=EMPTY, init=False)
     move_count: int = field(default=0, init=False)
     last_move: tuple[int, int] | None = field(default=None, init=False)
+    winning_line: list[tuple[int, int]] = field(default_factory=list, init=False)
 
     def __post_init__(self) -> None:
         validate_configuration(self.board_size, self.win_length)
@@ -111,36 +112,45 @@ class GomokuGame:
         self.last_move = (row, col)
 
         # 先判胜，再判棋盘填满，避免最后一子连成 K 子时被误判为和棋。
-        if self.check_win_from(row, col, player):
+        winning_line = self.winning_line_from(row, col, player)
+        if winning_line:
             self.winner = player
+            self.winning_line = winning_line
         elif self.move_count < self.board_size**2:
             self.current_player = WHITE if player == BLACK else BLACK
 
     def check_win_from(self, row: int, col: int, player: int | None = None) -> bool:
         """检查经过 (row, col) 的四个方向是否有至少 K 个同色棋子。"""
+        return bool(self.winning_line_from(row, col, player))
+
+    def winning_line_from(self, row: int, col: int, player: int | None = None) -> list[tuple[int, int]]:
+        """返回经过落子的获胜连线；未获胜时返回空列表。"""
         if not self.is_in_bounds(row, col):
-            return False
+            return []
         expected_player = self.board[row][col] if player is None else player
         if expected_player not in (BLACK, WHITE) or self.board[row][col] != expected_player:
-            return False
+            return []
 
         for delta_row, delta_col in DIRECTIONS:
-            count = 1
-            count += self._count_one_side(row, col, delta_row, delta_col, expected_player)
-            count += self._count_one_side(row, col, -delta_row, -delta_col, expected_player)
-            if count >= self.win_length:
-                return True
-        return False
+            before = self._line_on_one_side(row, col, -delta_row, -delta_col, expected_player)
+            after = self._line_on_one_side(row, col, delta_row, delta_col, expected_player)
+            line = list(reversed(before)) + [(row, col)] + after
+            if len(line) >= self.win_length:
+                return line
+        return []
 
-    def _count_one_side(self, row: int, col: int, delta_row: int, delta_col: int, player: int) -> int:
-        count = 0
+    def _line_on_one_side(self, row: int, col: int, delta_row: int, delta_col: int, player: int) -> list[tuple[int, int]]:
+        line = []
         row += delta_row
         col += delta_col
         while self.is_in_bounds(row, col) and self.board[row][col] == player:
-            count += 1
+            line.append((row, col))
             row += delta_row
             col += delta_col
-        return count
+        return line
+
+    def _count_one_side(self, row: int, col: int, delta_row: int, delta_col: int, player: int) -> int:
+        return len(self._line_on_one_side(row, col, delta_row, delta_col, player))
 
     def board_copy(self) -> list[list[int]]:
         """返回棋盘深拷贝，供界面、记录器和后续 AI 安全读取。"""

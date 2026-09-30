@@ -35,12 +35,19 @@ class GomokuAI:
         self.win_length = win_length
         self.last_completed_depth = 0
         self.nodes_searched = 0
+        self.tactical_checks = 0
+        self.decision_reason = "尚未落子"
 
     def get_move(self, board, last_opponent_move, time_limit):
         """在给定时限内返回合法坐标，输入棋盘始终视为只读。"""
         self._validate_board(board)
         if time_limit <= 0:
             raise ValueError("time_limit 必须大于 0")
+        # 每一步都从干净的统计状态开始。强制着直接返回时也不能显示上一手的搜索数据。
+        self.last_completed_depth = 0
+        self.nodes_searched = 0
+        self.tactical_checks = 0
+        self.decision_reason = "准备搜索"
         work_board = [row[:] for row in board]
         legal_moves = self._all_empty_moves(work_board)
         if not legal_moves:
@@ -49,24 +56,68 @@ class GomokuAI:
         # 开局中心是题目允许的一般启发式；偶数边长选择四个中心之一。
         if len(legal_moves) == self.board_size * self.board_size:
             center = self.board_size // 2
+            self.decision_reason = "开局中心启发式"
             return (center, center)
 
         # 这两类强制着必须在搜索前扫描全局，避免被普通候选筛选遗漏。
         own_wins = self._immediate_wins(work_board, self.player_id, legal_moves)
         if own_wins:
+            self.decision_reason = "立即获胜"
             return own_wins[0]
         opponent = self._other_player(self.player_id)
         opponent_wins = self._immediate_wins(work_board, opponent, legal_moves)
         if opponent_wins:
+            self.decision_reason = (
+                "对手双威胁已形成，只能封堵一端"
+                if len(opponent_wins) >= 2
+                else "封堵对手一步获胜"
+            )
             return opponent_wins[0]
 
         candidates = self._ordered_candidates(work_board, self.player_id, limit=self._candidate_limit())
         fallback = candidates[0] if candidates else legal_moves[0]
         # 给框架和返回操作留少量余量。A3 使用固定浅层；B3 再改为迭代加深。
         deadline = time.perf_counter() + max(0.001, time_limit * 0.90)
+        # 只在有足够时限时进行一层战术前瞻。它专门防止“下一手制造两个
+        # 直接胜点”的局面；截图中的失误正属于此类。候选数受限，且每轮检查
+        # 截止时间，所以不会把全盘穷举加入每一次搜索。
+        if time_limit >= 0.05:
+            try:
+                fork_creators = self._fork_creators(
+                    work_board,
+                    opponent,
+                    self._ordered_candidates(work_board, opponent, limit=self._tactical_candidate_limit()),
+                    deadline,
+                )
+                if fork_creators:
+                    defensive_moves = self._defensive_candidates(candidates, fork_creators)
+                    safe_moves = []
+                    for move in defensive_moves:
+                        row, col = move
+                        work_board[row][col] = self.player_id
+                        try:
+                            remaining_forks = self._fork_creators(
+                                work_board,
+                                opponent,
+                                self._ordered_candidates(
+                                    work_board, opponent, limit=self._tactical_candidate_limit()
+                                ),
+                                deadline,
+                            )
+                        finally:
+                            work_board[row][col] = EMPTY
+                        if not remaining_forks:
+                            safe_moves.append(move)
+                    if safe_moves:
+                        candidates = safe_moves
+                        fallback = candidates[0]
+                        self.decision_reason = "防止对手双威胁"
+                    else:
+                        self.decision_reason = "对手可制造双威胁，当前无完全防守"
+            except SearchTimeout:
+                self.decision_reason = "战术前瞻超时，使用候选着"
+                return fallback
         depth = self._search_depth(time_limit)
-        self.nodes_searched = 0
-        self.last_completed_depth = 0
         best_move = fallback
         best_score = -WIN_SCORE - 1
         try:
@@ -92,8 +143,12 @@ class GomokuAI:
                     best_score = score
                     best_move = move
             self.last_completed_depth = depth
+            if self.decision_reason == "准备搜索":
+                self.decision_reason = "Alpha-Beta 搜索"
         except SearchTimeout:
             # 固定深度未完整完成时，返回已知合法的当前最佳根候选；不把它记录为完整深度结论。
+            if self.decision_reason == "准备搜索":
+                self.decision_reason = "Alpha-Beta 搜索超时，返回当前最佳着"
             pass
         return best_move
 
@@ -104,6 +159,10 @@ class GomokuAI:
 
     def _candidate_limit(self) -> int:
         return 16 if self.board_size <= 9 else 12
+
+    def _tactical_candidate_limit(self) -> int:
+        """双威胁检查的候选上限，独立于主搜索的分支上限。"""
+        return 24 if self.board_size <= 9 else 16
 
     def _validate_board(self, board) -> None:
         if not isinstance(board, list) or len(board) != self.board_size:
@@ -179,6 +238,37 @@ class GomokuAI:
                 board[row][col] = EMPTY
         return wins
 
+    def _fork_creators(self, board, player: int, moves: list[tuple[int, int]], deadline: float | None) -> list[tuple[int, int]]:
+        """找出落下后会留下至少两个一步获胜点的候选着。
+
+        这是一层很小的威胁空间搜索。它没有代替 Alpha-Beta，只在根节点把
+        明确会输的候选排除出去。
+        """
+        creators = []
+        for row, col in moves:
+            self._check_tactical_deadline(deadline)
+            if board[row][col] != EMPTY:
+                continue
+            board[row][col] = player
+            try:
+                follow_up_wins = self._immediate_wins(board, player, self._all_empty_moves(board))
+                if len(follow_up_wins) >= 2:
+                    creators.append((row, col))
+            finally:
+                board[row][col] = EMPTY
+        return creators
+
+    @staticmethod
+    def _defensive_candidates(
+        candidates: list[tuple[int, int]], fork_creators: list[tuple[int, int]]
+    ) -> list[tuple[int, int]]:
+        """保留原有排序，同时确保可直接占据威胁点的防守着被检查。"""
+        result = list(candidates)
+        for move in fork_creators:
+            if move not in result:
+                result.append(move)
+        return result
+
     def _is_win_from(self, board, row: int, col: int, player: int) -> bool:
         for delta_row, delta_col in DIRECTIONS:
             count = 1
@@ -224,6 +314,12 @@ class GomokuAI:
 
     def _check_deadline(self, deadline: float | None) -> None:
         self.nodes_searched += 1
+        if deadline is not None and time.perf_counter() >= deadline:
+            raise SearchTimeout
+
+    def _check_tactical_deadline(self, deadline: float | None) -> None:
+        """战术预检也受同一时限约束，但不计入 Alpha-Beta 搜索节点。"""
+        self.tactical_checks += 1
         if deadline is not None and time.perf_counter() >= deadline:
             raise SearchTimeout
 

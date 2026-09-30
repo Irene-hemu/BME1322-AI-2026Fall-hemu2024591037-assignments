@@ -21,8 +21,16 @@ python assignment1/benchmarks/run_match.py assignment1/benchmarks/opponents/tact
 检查战术基线在开发战术题上的选择：
 
 ```powershell
-python assignment1/benchmarks/run_tactics.py assignment1/benchmarks/opponents/tactical_baseline.py
+python assignment1/benchmarks/run_tactics.py assignment1/benchmarks/opponents/tactical_baseline.py --tier A2
 ```
+
+测量固定战术题上的速度、搜索节点和正确率，并保存可比较的实验记录：
+
+```powershell
+python assignment1/benchmarks/run_performance.py assignment1/gomoku_ai.py --repeats 5 --time 1.0 --output assignment1/experiments/performance-current.json
+```
+
+性能测试衡量用时与回归题；棋力测试使用 `run_match.py`，并至少交换一次先后手。每次调整搜索逻辑前先提交或保留当前版本，再比较“战术题通过率、单步最长用时、对局胜率”三项数据。
 
 ## 玩一局
 
@@ -59,5 +67,6 @@ python assignment1/main.py --gui
 - `benchmarks/match_runner.py`：A2 对局、记录和重放。
 - `tests/fixtures/tactics_dev.json`：第一批开发战术题。
 - `main.py` 与 `main_cli.py`：三种命令行对战模式。
-- `gui.py`：Tkinter 图形界面与对局观察面板。
+- `gui.py`：Tkinter 图形界面与对局观察面板，显示本手决策原因和终局胜线。
+- `benchmarks/run_performance.py`：固定局面的速度、节点数与回归题性能测试。
 - `report.md`：当前设计与验证的报告初稿。

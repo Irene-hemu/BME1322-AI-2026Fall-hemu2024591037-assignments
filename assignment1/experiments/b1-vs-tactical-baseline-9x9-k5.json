@@ -1,0 +1,2922 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "tactical-baseline-a2"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 3.209995338693261e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0003307999577373266,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.05495720001636073,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.00024590000975877047,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.15617229999043047,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00024090002989396453,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.3105989000177942,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.0001506999833509326,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.00010219996329396963,
+        "move": [
+          6,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 9,
+      "elapsed_seconds_by_player": {
+        "black": 0.5218626999412663,
+        "white": 0.0009682999807409942
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 1
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "tactical-baseline-a2",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.0002885999856516719,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.04746630002046004,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00023140001576393843,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.06721479998668656,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.00023599999258294702,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.1351223000092432,
+        "move": [
+          4,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00023040000814944506,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.34098649997031316,
+        "move": [
+          1,
+          5
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.00011999998241662979,
+        "move": [
+          0,
+          6
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          5,
+          1
+        ],
+        "elapsed_seconds": 8.720002369955182e-05,
+        "move": [
+          5,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 10,
+      "elapsed_seconds_by_player": {
+        "black": 0.0011063999845646322,
+        "white": 0.5908771000104025
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 2
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "tactical-baseline-a2"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.7300015315413475e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0002587999915704131,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.05561949999537319,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.00022929999977350235,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.16369969997322187,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00023209996288642287,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.4428021000348963,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.0001745999907143414,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.00011139997513964772,
+        "move": [
+          6,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 9,
+      "elapsed_seconds_by_player": {
+        "black": 0.6622499999939464,
+        "white": 0.0008947999449446797
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 3
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "tactical-baseline-a2",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.0003212000010535121,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.04451049998169765,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0002982000005431473,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.10169939999468625,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.0002775000175461173,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.17850059998454526,
+        "move": [
+          4,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00023520004469901323,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.31689979997463524,
+        "move": [
+          1,
+          5
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.00012099999003112316,
+        "move": [
+          0,
+          6
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          5,
+          1
+        ],
+        "elapsed_seconds": 0.0001976999919861555,
+        "move": [
+          5,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 10,
+      "elapsed_seconds_by_player": {
+        "black": 0.0012531000538729131,
+        "white": 0.6418079999275506
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 4
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "tactical-baseline-a2"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.4699995517730713e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0004017999744974077,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.05591900000581518,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.000324699969496578,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.1541651000152342,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00033389998134225607,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.36004649999085814,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.0001914000022225082,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.0001246000174432993,
+        "move": [
+          6,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 9,
+      "elapsed_seconds_by_player": {
+        "black": 0.5702699000248685,
+        "white": 0.00125179992755875
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 5
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "tactical-baseline-a2",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.0005496000521816313,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.045299499994143844,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00023790000705048442,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.06906819995492697,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.0002657999866642058,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.13044320000335574,
+        "move": [
+          4,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.0002248000237159431,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.4259726000018418,
+        "move": [
+          1,
+          5
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.00020889996085315943,
+        "move": [
+          0,
+          6
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          5,
+          1
+        ],
+        "elapsed_seconds": 0.00013910001143813133,
+        "move": [
+          5,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 10,
+      "elapsed_seconds_by_player": {
+        "black": 0.001487000030465424,
+        "white": 0.6709225999657065
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 6
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "tactical-baseline-a2"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 2.3300002794712782e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00038400001358240843,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.05643549998058006,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.00022330001229420304,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.1509931000182405,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00036340003134682775,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.31214880000334233,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.00013800000306218863,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 9.390001650899649e-05,
+        "move": [
+          6,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 9,
+      "elapsed_seconds_by_player": {
+        "black": 0.5196946000214666,
+        "white": 0.0011087000602856278
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 7
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "tactical-baseline-a2",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.0002733999863266945,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.03407049999805167,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00024050002684816718,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.06474200001684949,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.000258500047493726,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.12300299998605624,
+        "move": [
+          4,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00021060003200545907,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.33540680003352463,
+        "move": [
+          1,
+          5
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.00012099999003112316,
+        "move": [
+          0,
+          6
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          5,
+          1
+        ],
+        "elapsed_seconds": 8.390005677938461e-05,
+        "move": [
+          5,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 10,
+      "elapsed_seconds_by_player": {
+        "black": 0.00110400008270517,
+        "white": 0.5573062000912614
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 8
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "tactical-baseline-a2"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.3499986380338669e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00024779996601864696,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.06630449998192489,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.00038759998278692365,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.20923219999531284,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00021579995518550277,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.30933079996611923,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.00012550002429634333,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 8.570001227781177e-05,
+        "move": [
+          6,
+          6
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 9,
+      "elapsed_seconds_by_player": {
+        "black": 0.5849666999420151,
+        "white": 0.0009766999282874167
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 9
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "players": {
+      "black": "tactical-baseline-a2",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.00024749996373429894,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.035473500029183924,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.00022340001305565238,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.06772190000629053,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.0002933000214397907,
+        "move": [
+          4,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.12343069998314604,
+        "move": [
+          4,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.00023090001195669174,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.3045443000155501,
+        "move": [
+          1,
+          5
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "tactical-baseline-a2",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.00011879997327923775,
+        "move": [
+          0,
+          6
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          5,
+          1
+        ],
+        "elapsed_seconds": 8.38999985717237e-05,
+        "move": [
+          5,
+          1
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 10,
+      "elapsed_seconds_by_player": {
+        "black": 0.0011138999834656715,
+        "white": 0.5312543000327423
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 10
+  }
+]

@@ -18,8 +18,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="运行 A2 战术题")
     parser.add_argument("ai_file")
     parser.add_argument("--fixtures", type=Path, default=PROJECT_DIR / "tests" / "fixtures" / "tactics_dev.json")
+    parser.add_argument("--tier", help="只运行指定阶段的题目，例如 A2 或 B1")
     args = parser.parse_args()
     cases = json.loads(args.fixtures.read_text(encoding="utf-8"))
+    if args.tier:
+        cases = [case for case in cases if case.get("tier", "A2") == args.tier]
+    if not cases:
+        raise ValueError("没有匹配的战术题")
     ai_class, name = load_ai(args.ai_file)
     passed = 0
     for case in cases:

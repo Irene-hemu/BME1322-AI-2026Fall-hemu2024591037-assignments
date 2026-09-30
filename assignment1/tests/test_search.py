@@ -69,6 +69,39 @@ class SearchCorrectnessTests(unittest.TestCase):
         self.assertEqual(self.ai.get_move(board, (2, 1), 0.5), (2, 2))
         self.assertEqual(board, original)
 
+    def test_prevents_double_threat_when_a_defense_exists(self):
+        # 来自 GUI 实战复盘：白棋在 (1,5)/(5,1) 两端之一落子后会产生双胜点。
+        board = [[0] * 9 for _ in range(9)]
+        moves = (
+            (4, 4, 1), (3, 3, 2), (3, 4, 1), (2, 4, 2),
+            (5, 4, 1), (6, 4, 2), (5, 3, 1), (3, 5, 2),
+            (5, 5, 1), (5, 2, 2), (5, 6, 1), (5, 7, 2),
+            (4, 6, 1), (4, 2, 2),
+        )
+        for row, col, player in moves:
+            board[row][col] = player
+        ai = AI_CLASS(1, 9, 5)
+        original = copy.deepcopy(board)
+        self.assertIn(ai.get_move(board, (4, 2), 1.0), ((1, 5), (5, 1)))
+        self.assertEqual(ai.decision_reason, "防止对手双威胁")
+        self.assertEqual(board, original)
+
+    def test_unavoidable_double_threat_is_labeled_without_stale_search_data(self):
+        board = [[0] * 9 for _ in range(9)]
+        moves = (
+            (4, 4, 1), (3, 3, 2), (3, 4, 1), (2, 4, 2),
+            (5, 4, 1), (6, 4, 2), (5, 3, 1), (3, 5, 2),
+            (5, 5, 1), (5, 2, 2), (5, 6, 1), (5, 7, 2),
+            (4, 6, 1), (4, 2, 2), (4, 5, 1), (5, 1, 2),
+        )
+        for row, col, player in moves:
+            board[row][col] = player
+        ai = AI_CLASS(1, 9, 5)
+        self.assertIn(ai.get_move(board, (5, 1), 1.0), ((1, 5), (6, 0)))
+        self.assertEqual(ai.decision_reason, "对手双威胁已形成，只能封堵一端")
+        self.assertEqual(ai.last_completed_depth, 0)
+        self.assertEqual(ai.nodes_searched, 0)
+
 
 class ProtocolTests(unittest.TestCase):
     def test_empty_board_returns_legal_native_int_tuple(self):
