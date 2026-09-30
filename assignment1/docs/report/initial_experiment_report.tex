@@ -1,0 +1,132 @@
+% !TeX program = xelatex
+% 本文件是持续维护的初代报告。新增实验时保留旧结论，增加带 E 编号的新小节。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\NK}{\ensuremath{(N,K)}}
+\newcommand{\todoitem}[1]{\textcolor{red}{【待补充：#1】}}
+
+\title{广义五子棋对抗搜索：初代实验报告\\
+\large 从可运行基线到可验证迭代的阶段性记录}
+\author{学生：hemu \quad 学号：2024591037}
+\date{2026年9月30日（持续更新）}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本报告记录 BME1322 Assignment 1 的阶段性完成情况。项目实现了可配置的广义五子棋规则、三种对战模式、符合课程接口的 Alpha--Beta 搜索 AI、图形化调试界面、战术题与可重放对局记录。当前版本已完成基础功能和一轮针对双威胁失守的局部修补。报告同时保存已有实验的真实结果与局限，避免把局部战术通过或重复棋谱上的胜负误写为整体棋力结论。后续迭代将围绕跨 \NK 配置的评估、广义棋形评分、迭代加深、候选排序、有限战术延伸与缓存展开。
+\end{abstract}
+
+\section{任务与目标}
+本作业要求在 \(N\times N\) 棋盘上实现广义五子棋：黑棋先行，横、竖或两条对角线方向连成至少 \(K\) 子即获胜，范围主要为 \(5\leq N\leq15\)、\(3\leq K\leq N\)。AI 通过 \code{GomokuAI(player\_id, board\_size, win\_length)} 和 \code{get\_move(board, last\_opponent\_move, time\_limit)} 与裁判交互，必须在时限内返回合法位置且不修改输入棋盘。
+
+项目目标分为两层。第一层是完成正确、可运行、可测试的作业；第二层是在相同预算下，通过可复现实验提升棋力，并说明改进在何种 \NK、对手和时间条件下有效。课程要求的是广义规则，所有后续算法均以 \(K\) 为参数，不能依赖固定的 \(15\times15\)、五连棋形名称。
+
+\section{当前系统结构}
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.29\linewidth}p{0.62\linewidth}}
+\toprule
+模块 & 职责 \\
+\midrule
+\code{gomoku\_game.py} & 棋盘、合法落子、回合、四方向胜负检查、和棋与获胜连线。 \\
+\code{gomoku\_ai.py} & 独立可加载的协议 AI；一步胜/防、候选生成、MiniMax 对照和 Alpha--Beta 搜索。 \\
+\code{main.py}, \code{main\_cli.py}, \code{gui.py} & 人人、人机、机机模式；默认图形界面为 \(15\times15,K=5\)。 \\
+\code{tests/} & 规则、协议、搜索一致性、模式和战术回归测试。 \\
+\code{benchmarks/} & 对局运行、重放、战术题和固定局面性能测量。 \\
+\code{experiments/} & 实验配置、原始数据、汇总、结论和阶段评估。 \\
+\bottomrule
+\end{tabular}
+\caption{当前代码和研究记录边界。}
+\end{table}
+
+课程裁判直接加载 \code{assignment1/gomoku\_ai.py}，因此该文件保持在固定路径并只依赖 Python 标准库。实验、图形界面和规则模块不成为裁判加载该文件时的隐含依赖。
+
+\section{已完成的功能与验证}
+\begin{longtable}{p{0.27\linewidth}p{0.24\linewidth}p{0.39\linewidth}}
+\toprule
+阶段 & 完成内容 & 当前证据与边界 \\
+\midrule
+\endhead
+A0 & 需求映射、MiniMax 与 Alpha--Beta 学习笔记。 & \code{docs/REQUIREMENTS\_MAP.md}、\code{LEARNING\_NOTES.md}。 \\
+A1 & 广义规则引擎、长连胜、末手胜、和棋、合法性。 & 自动规则测试与课程 \code{arena.py} 随机局面对照。 \\
+A2 & AI 加载、随机/战术基线、对局记录与重放、开发战术题。 & JSON 局谱可重放；自建运行器对永不返回的第三方 AI 不能强制终止。 \\
+A3 & MiniMax 对照、Alpha--Beta、K 长窗口评分、邻域候选、截止时间。 & 搜索值一致性、输入不变、短时限和强制着测试。 \\
+A4 & CLI、GUI、三种对战模式、默认 \(15\times15,K=5\) 界面。 & 规则、搜索、模式和 GUI 配置共 27 项自动测试曾通过；完整输出将在后续 E 编号实验归档。 \\
+B1 & 对手双威胁预检、决策原因、终局胜线高亮。 & T005 截图复盘题通过。属于局部战术收益，未作为整体棋力证明。 \\
+\bottomrule
+\end{longtable}
+
+\section{当前 AI 方法}
+\subsection{基础搜索}
+正式落子使用最大化己方评价、最小化对方评价的 Alpha--Beta 搜索。普通 MiniMax 仅作为同一搜索树下的正确性参照。搜索在内部棋盘上试下和撤销，终局位置返回远大于普通评价的胜负分数；非终局使用 K 长有效窗口评分。候选位置来自已有棋子周围的空位，并在根节点全局检查己方一步获胜和对方一步获胜。
+
+当前默认基线在较大棋盘上仍使用较浅固定深度。这保证了响应稳定，却未充分利用较长时限；它也是下一轮最重要的限制。现有评分主要统计窗口中的己方和对方棋子，尚不能充分区分开放空间、断点、独立获胜点和反击的先后关系。
+
+\subsection{B1：双威胁失守的复盘与修补}
+人机对局中，白棋先形成开放三连，随后在一端落子，留下两个不同的一步胜点。黑棋在双威胁形成后只能封住其中一端，白棋随即在另一端获胜。该失败被保存为 T005：黑棋应提前占据开放三连任一端。
+
+为此，当前版本在根节点检查对手下一手是否会制造两个不同的直接胜点；若存在可完全防守的候选着，则限制根节点搜索到这些防守着。该检查受候选数量和截止时间限制。它解决了该类短战术，但仍可能遗漏候选截断外的关键手，也可能低估“先制造强制反击”的进攻着。因此该机制保留为待验证候选，后续将用全候选小残局和反击局面检查。
+
+\section{实验记录与当前证据}
+\subsection{E001：历史数据核查}
+现有实验数据在重整前分散保存。E001 没有新运行对局，而是核查已有 JSON、提交与统计解释。历史文件和详细核查见 \code{experiments/runs/E001\_legacy\_audit/}。
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.33\linewidth}p{0.25\linewidth}p{0.32\linewidth}}
+\toprule
+项目 & 观察结果 & 可得出的结论 \\
+\midrule
+T005 & 当前 AI 通过该截图复盘题。 & 对该特定双威胁提前防守有效。 \\
+9$\times$9, K=5，B1 对 A2 战术基线 & 10 胜 0 负 0 和；按棋谱去重后只有 2 份不同棋谱。 & 当前 AI 在这一确定性设置下胜过该弱基线；局面覆盖不足。 \\
+15$\times$15, K=5 固定中局计时 & 旧版中位 0.06946s，B1 中位 0.08832s；主搜索节点均为 168。 & B1 在该样本增加约 0.01886s；历史计时缺逐次样本和完整环境，只作探索性参考。 \\
+\bottomrule
+\end{tabular}
+\caption{E001 核查后的证据边界。}
+\end{table}
+
+此前曾把十局结果表述为“执黑方全胜”。复核后发现，获胜者实际均为 \code{a3-alpha-beta-baseline}，其黑白各胜五局。该更正说明实验统计必须按 AI 身份聚合，空盘重复对局不能当作十个独立局面。
+
+\section{迭代思想与下一阶段}
+下一轮不把“增加深度”当作唯一目标。搜索深度、候选宽度和战术延伸都应依据 \(N\)、\(K\)、空位数量与威胁紧迫度共同决定。
+
+\begin{enumerate}
+\item 先建立多开局、交换颜色、跨 \NK 的评测。每局记录版本身份、完整开局、实际棋谱、耗时和违规；开发、验证、保留局面分离。
+\item 实现统一截止时间与迭代加深。只在某层完整完成后更新可返回答案，以使 0.2s、1s、5s 等预算都返回可靠着法。
+\item 以距离胜利的 \(K-r\)、可延伸端点、无对手干扰的有效窗口、断点和不同后续胜点构造广义棋形评分。K=3、4、5、7 采用同一参数化逻辑。
+\item 将立即胜、立即防、强制攻防、上一层最佳着和棋形紧迫度用于排序；在小残局与专门测试中用全部合法着法检查候选截断。
+\item 在值一致性验证后加入置换表；随后探索有额外层数和统一时间预算的强制攻防延伸。
+\end{enumerate}
+
+若考虑自我对弈调参或学习局面价值，训练和验证需要显式记录 \(N\) 与 \(K\)。同样的连续四子在不同 K 下意义不同。自我对弈调参先作为可解释的参数优化实验；只有手工评价已成为明确瓶颈、且保留测试支持收益时，才研究学习价值函数。
+
+\section{可复现流程与报告维护}
+每次新实验分配 E 编号，并在 \code{experiments/runs/E编号\_名称/} 保存：\code{manifest.json}（版本、哈希、命令、配置、种子、环境）、\code{raw/}（不可覆盖的原始数据）、\code{derived/}（可由原始数据重新生成的汇总）和 \code{notes.md}（假设、结果、失败、决定）。实验索引和进度日志分别位于 \code{experiments/INDEX.md} 与 \code{experiments/LOGBOOK.md}。
+
+写入本报告的每一项新结论应包含：实验编号、基线与候选、\NK、时限、开局范围、局数、胜负和耗时指标、限制条件。失败实验和未见到收益的优化同样记录；它们可解释为何默认版本保留或回退。
+
+\section{待追加实验模板}
+\subsection{E002：\todoitem{实验名称}}
+\paragraph{问题与假设} \todoitem{说明可复现的失败现象和唯一主要改变。}
+\paragraph{方法} \todoitem{说明参数、候选、搜索或评分的变化，以及如何适配 N/K。}
+\paragraph{设置} \todoitem{填写版本、配置、时限、开局、局数、种子和运行命令。}
+\paragraph{结果} \todoitem{填写原始数据路径、W/L/D、不同棋谱数、耗时、违规、战术题。}
+\paragraph{局限与决定} \todoitem{写明采用、放弃或待验证的理由，禁止只报告有利数字。}
+
+\section{结语}
+当前项目已经具备可运行的广义五子棋系统、协议 AI、自动测试、GUI 和初步实验记录。B1 的局部失败复盘展示了从对局观察到回归题和实现修补的迭代流程。下一阶段的重点是先提高评测可信度，再逐项验证广义评分、时间管理和搜索优化；只有证据支持时才将候选替换为默认版本。
+
+\begin{thebibliography}{9}
+\bibitem{assignment} BME1322 Assignment 1, \emph{Gomoku Game}, course handout, 2026.
+\bibitem{allls} L. V. Allis, H. J. van den Herik, and M. P. H. Huntjens, ``Go-Moku and Threat-Space Search,'' 1993. 后续如实际采用相关方法，将补充具体引用和实现差异。
+\end{thebibliography}
+
+\end{document}

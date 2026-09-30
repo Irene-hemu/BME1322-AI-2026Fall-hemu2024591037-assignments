@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": null,
+  "status": "planned",
+  "hypothesis_id": null,
+  "purpose": null,
+  "primary_change": null,
+  "baseline": {
+    "version_id": null,
+    "git_commit": null,
+    "sha256": null,
+    "source_path": null
+  },
+  "candidate": {
+    "version_id": null,
+    "git_commit": null,
+    "working_tree_dirty": null,
+    "sha256": null,
+    "source_path": null
+  },
+  "configurations": [],
+  "time_limit_seconds": null,
+  "opening_file": null,
+  "opening_sha256": null,
+  "split": null,
+  "seeds": [],
+  "planned_opening_pairs": null,
+  "repeats": null,
+  "stop_conditions": [],
+  "environment": {
+    "os": null,
+    "cpu": null,
+    "python": null
+  },
+  "commands": [],
+  "started_at": null,
+  "finished_at": null,
+  "raw_files": [],
+  "analysis_command": null,
+  "decision": "pending"
+}
+

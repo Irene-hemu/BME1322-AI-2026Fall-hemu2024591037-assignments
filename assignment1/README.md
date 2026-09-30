@@ -1,5 +1,7 @@
 # Assignment 1：广义五子棋
 
+日常迭代入口：[进度与实验日志](experiments/LOGBOOK.md) · [目录和操作流程](experiments/README.md) · [实验索引](experiments/INDEX.md) · [算法想法](docs/IDEAS.md)。每轮迭代完成后更新实验记录，再将有证据的结论写入报告。
+
 当前完成 A0–A4：规则引擎、搜索 AI、三种命令行对战模式、记录、战术题与报告初稿。后续进入阶段一总评和棋力提升实验。
 
 ## 当前可运行检查
@@ -15,7 +17,7 @@ python -m unittest discover -s assignment1/tests -v
 运行 A2 的两局示例，并把完整棋谱写入 JSON：
 
 ```powershell
-python assignment1/benchmarks/run_match.py assignment1/benchmarks/opponents/tactical_baseline.py assignment1/random_ai.py --board 9 --win 4 --time 1.0 --games 2 --output assignment1/experiments/a2-smoke.json
+python assignment1/benchmarks/run_match.py assignment1/benchmarks/opponents/tactical_baseline.py assignment1/random_ai.py --board 9 --win 4 --time 1.0 --games 2 --output assignment1/experiments/runs/E002_example/raw/a2-smoke.json
 ```
 
 检查战术基线在开发战术题上的选择：
@@ -27,7 +29,7 @@ python assignment1/benchmarks/run_tactics.py assignment1/benchmarks/opponents/ta
 测量固定战术题上的速度、搜索节点和正确率，并保存可比较的实验记录：
 
 ```powershell
-python assignment1/benchmarks/run_performance.py assignment1/gomoku_ai.py --repeats 5 --time 1.0 --output assignment1/experiments/performance-current.json
+python assignment1/benchmarks/run_performance.py assignment1/gomoku_ai.py --repeats 5 --time 1.0 --output assignment1/experiments/runs/E002_example/raw/performance-current.json
 ```
 
 性能测试衡量用时与回归题；棋力测试使用 `run_match.py`，并至少交换一次先后手。每次调整搜索逻辑前先提交或保留当前版本，再比较“战术题通过率、单步最长用时、对局胜率”三项数据。
