@@ -1,0 +1,62 @@
+{
+  "status": "verified",
+  "source_sha256": "9883044edf1ae7f016f49a9430eb76e64c993ef097238b192b42b045dbca4f6f",
+  "five_rounds_and_final_experiments": [
+    {
+      "path": "E007_time_budget/quiet_paired",
+      "games": 24,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E008_root_alpha/paired",
+      "games": 24,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E009_forcing_moves/paired",
+      "games": 24,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E010_evaluation/paired",
+      "games": 24,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E011_leaf_extension/paired_v3",
+      "games": 24,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E011_leaf_extension/holdout_v3",
+      "games": 48,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E011_leaf_extension/random_requirement_v3",
+      "games": 40,
+      "hashes_and_replay_verified": true
+    },
+    {
+      "path": "E011_leaf_extension/selfplay_v3",
+      "games": 12,
+      "hashes_and_replay_verified": true
+    }
+  ],
+  "total_games_in_primary_tables": 220,
+  "protocol_calls": 176,
+  "configurations": 88,
+  "tests": "43 tests in 2.842s\n\nOK",
+  "official_games": 6,
+  "opening_audit": {
+    "symmetry_overlapping_openings": [
+      "7x4-r03"
+    ],
+    "nonoverlap_games": 46,
+    "wins": 23,
+    "losses": 13,
+    "draws": 10,
+    "score_rate": 0.6086956521739131
+  },
+  "report_pdf_sha256": "db8e36d9bb96f8e2f84f22163121179b586e36bc27f9f998f96b3085f97512d3"
+}

@@ -1,0 +1,32 @@
+{
+  "target": {
+    "ai": "group-ablation-basic-evaluation",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.08484060000046156,
+    "max_seconds": 0.08484060000046156,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.08484060000046156,
+        "max_seconds": 0.10227090000989847,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.0015024000022094697,
+          "tactical": 0.03506690000358503,
+          "vct_attack": 0.036937299999408424,
+          "vct_defense": 0.011662200005957857
+        }
+      }
+    ]
+  }
+}

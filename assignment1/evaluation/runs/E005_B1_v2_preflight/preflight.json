@@ -1,0 +1,69 @@
+{
+  "ai": "a3-alpha-beta-baseline",
+  "fixtures": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\tactics_dev.json",
+  "passed": true,
+  "cases_passed": 5,
+  "cases_total": 5,
+  "samples": [
+    {
+      "id": "T001-immediate-win-k3",
+      "passed": true,
+      "move": [
+        0,
+        2
+      ],
+      "seconds": 3.619998460635543e-05,
+      "error": null,
+      "input_unchanged": true,
+      "legal": true
+    },
+    {
+      "id": "T002-unique-block-k3",
+      "passed": true,
+      "move": [
+        2,
+        2
+      ],
+      "seconds": 4.950002767145634e-05,
+      "error": null,
+      "input_unchanged": true,
+      "legal": true
+    },
+    {
+      "id": "T003-diagonal-two-endpoints-k3",
+      "passed": true,
+      "move": [
+        1,
+        1
+      ],
+      "seconds": 2.700003096833825e-05,
+      "error": null,
+      "input_unchanged": true,
+      "legal": true
+    },
+    {
+      "id": "T004-broken-line-k4",
+      "passed": true,
+      "move": [
+        0,
+        1
+      ],
+      "seconds": 2.3300002794712782e-05,
+      "error": null,
+      "input_unchanged": true,
+      "legal": true
+    },
+    {
+      "id": "T005-prevent-diagonal-double-threat-k5",
+      "passed": true,
+      "move": [
+        5,
+        1
+      ],
+      "seconds": 0.04984960000729188,
+      "error": null,
+      "input_unchanged": true,
+      "legal": true
+    }
+  ]
+}

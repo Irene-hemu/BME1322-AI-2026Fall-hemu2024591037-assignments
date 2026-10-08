@@ -1,0 +1,29 @@
+{
+  "completed_games": 16,
+  "score": 14.0,
+  "score_rate": 0.875,
+  "by_configuration": {
+    "15x5": {
+      "games": 4,
+      "score": 4.0,
+      "score_rate": 1.0
+    },
+    "5x3": {
+      "games": 4,
+      "score": 2.0,
+      "score_rate": 0.5
+    },
+    "7x4": {
+      "games": 4,
+      "score": 4.0,
+      "score_rate": 1.0
+    },
+    "9x5": {
+      "games": 4,
+      "score": 4.0,
+      "score_rate": 1.0
+    }
+  },
+  "violations": [],
+  "status": "pass"
+}

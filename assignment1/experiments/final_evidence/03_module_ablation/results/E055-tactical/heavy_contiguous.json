@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "ablation-uncapped-tactical-only",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950067100013257,
+    "max_seconds": 4.950067100013257,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950067100013257,
+        "max_seconds": 4.950068099991768,
+        "median_nodes": 3549,
+        "median_tactical_checks": 46979,
+        "median_completed_depth": 5,
+        "median_tt_hits": 38
+      }
+    ]
+  }
+}

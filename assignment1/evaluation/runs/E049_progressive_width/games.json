@@ -1,0 +1,6244 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 7,
+      "win_length": 3
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          1,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          2,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0018452000003890134,
+        "move": [
+          3,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.001155200001448975,
+            "tactical": 0.0006837999990239041
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          1,
+          2
+        ],
+        "elapsed_seconds": 0.0001601999992999481,
+        "move": [
+          1,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.00015589999929943588
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          2
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 8.209999941755086e-05,
+        "move": [
+          2,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 7.949999962875154e-05
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0019272999998065643,
+        "white": 0.0001601999992999481
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "7x3:7x3-r07:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 7,
+      "win_length": 3
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          1,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          2,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.001462699998228345,
+        "move": [
+          3,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0008992000002763234,
+            "tactical": 0.000559800000701216
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          1,
+          2
+        ],
+        "elapsed_seconds": 0.00013420000141195487,
+        "move": [
+          1,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.00013159999980416615
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          2
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 6.290000055741984e-05,
+        "move": [
+          2,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 6.1100001403247e-05
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.001525599998785765,
+        "white": 0.00013420000141195487
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "7x3:7x3-r07:True",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          1,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.014848900000288268,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.001465499999540043,
+            "tactical": 0.013378300000113086
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          1,
+          3
+        ],
+        "elapsed_seconds": 0.03346939999937604,
+        "move": [
+          1,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 6,
+          "tt_hits": 0,
+          "extension_nodes": 2,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0016052999999374151,
+            "tactical": 0.027791700000307173,
+            "search": 0.0040675000000192085
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          3
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.014355900000737165,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "强制攻击链",
+          "phase_seconds": {
+            "preprocess": 0.001808199998777127,
+            "tactical": 0.01254270000026736
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.0008806999994703801,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0008778000010352116
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.0023361999992630444,
+        "move": [
+          3,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0013182999991840916,
+            "tactical": 0.001015699999697972
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          0,
+          3
+        ],
+        "elapsed_seconds": 0.00016510000023117755,
+        "move": [
+          0,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.00016320000031555537
+          }
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          0,
+          3
+        ],
+        "proposed_move": [
+          4,
+          7
+        ],
+        "elapsed_seconds": 8.739999975659885e-05,
+        "move": [
+          4,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 8.589999924879521e-05
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 0.031628400000045076,
+        "white": 0.034515199999077595
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "9x4:9x4-r01:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          1,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.014051599999220343,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.0014417000002140412,
+            "tactical": 0.01260569999976724
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          1,
+          3
+        ],
+        "elapsed_seconds": 0.04230920000009064,
+        "move": [
+          1,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 6,
+          "tt_hits": 0,
+          "extension_nodes": 2,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.001529600000139908,
+            "tactical": 0.03186989999994694,
+            "search": 0.008902300000045216
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          3
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.01831560000027821,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "强制攻击链",
+          "phase_seconds": {
+            "preprocess": 0.00257190000047558,
+            "tactical": 0.015733399999589892
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.0009960999996110331,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0009927999999490567
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.0025200999989465345,
+        "move": [
+          3,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0013653999994858168,
+            "tactical": 0.001149400000940659
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          0,
+          3
+        ],
+        "elapsed_seconds": 0.00018819999968400225,
+        "move": [
+          0,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.00018450000061420724
+          }
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          0,
+          3
+        ],
+        "proposed_move": [
+          4,
+          7
+        ],
+        "elapsed_seconds": 9.580000005371403e-05,
+        "move": [
+          4,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 9.390000013809185e-05
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 0.0349830999984988,
+        "white": 0.043493499999385676
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "9x4:9x4-r01:True",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          8
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          11,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          7
+        ],
+        "proposed_move": [
+          5,
+          8
+        ],
+        "elapsed_seconds": 0.9002780999999231,
+        "move": [
+          5,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 917,
+          "tt_hits": 0,
+          "extension_nodes": 385,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003745100000742241,
+            "tactical": 0.0069781999991391785,
+            "search": 0.8895492999999988
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          8
+        ],
+        "proposed_move": [
+          6,
+          9
+        ],
+        "elapsed_seconds": 0.9000369999994291,
+        "move": [
+          6,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 1092,
+          "tt_hits": 4,
+          "extension_nodes": 453,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0037026999998488463,
+            "tactical": 0.00685920000069018,
+            "search": 0.8894679000004544
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          9
+        ],
+        "proposed_move": [
+          4,
+          8
+        ],
+        "elapsed_seconds": 0.9000606999998126,
+        "move": [
+          4,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 783,
+          "tt_hits": 1,
+          "extension_nodes": 307,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004479200000787387,
+            "tactical": 0.10794439999881433,
+            "search": 0.7876242000002094
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          8
+        ],
+        "proposed_move": [
+          7,
+          8
+        ],
+        "elapsed_seconds": 0.9003707000010763,
+        "move": [
+          7,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 600,
+          "tt_hits": 1,
+          "extension_nodes": 268,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.009763399999428657,
+            "tactical": 0.0630263000002742,
+            "search": 0.8275406000011571
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          8
+        ],
+        "proposed_move": [
+          4,
+          9
+        ],
+        "elapsed_seconds": 0.9000411999986682,
+        "move": [
+          4,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 615,
+          "tt_hits": 0,
+          "extension_nodes": 263,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.009271000000808272,
+            "tactical": 0.135706899998695,
+            "search": 0.7550544000005175
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          9
+        ],
+        "proposed_move": [
+          4,
+          10
+        ],
+        "elapsed_seconds": 0.9000275999987934,
+        "move": [
+          4,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 519,
+          "tt_hits": 0,
+          "extension_nodes": 238,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0036939000001439126,
+            "tactical": 0.03060649999861198,
+            "search": 0.8657187999997404
+          }
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          10
+        ],
+        "proposed_move": [
+          6,
+          7
+        ],
+        "elapsed_seconds": 0.9000713999994332,
+        "move": [
+          6,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 447,
+          "tt_hits": 0,
+          "extension_nodes": 195,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003885100000843522,
+            "tactical": 0.14558199999919452,
+            "search": 0.7505914000012126
+          }
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          3,
+          10
+        ],
+        "elapsed_seconds": 0.9001370999994833,
+        "move": [
+          3,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 189,
+          "tt_hits": 0,
+          "extension_nodes": 86,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.01018619999922521,
+            "tactical": 0.06427520000033837,
+            "search": 0.8256665999997495
+          }
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          10
+        ],
+        "proposed_move": [
+          5,
+          10
+        ],
+        "elapsed_seconds": 0.23285429999850749,
+        "move": [
+          5,
+          10
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.004267199999958393,
+            "tactical": 0.22857599999952072
+          }
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          10
+        ],
+        "proposed_move": [
+          3,
+          8
+        ],
+        "elapsed_seconds": 0.12873249999938707,
+        "move": [
+          3,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.010484299999006907,
+            "tactical": 0.11823639999965962
+          }
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          8
+        ],
+        "proposed_move": [
+          3,
+          9
+        ],
+        "elapsed_seconds": 0.9000446000009106,
+        "move": [
+          3,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 197,
+          "tt_hits": 0,
+          "extension_nodes": 78,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00878259999990405,
+            "tactical": 0.10722850000092876,
+            "search": 0.7840194000000338
+          }
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          9
+        ],
+        "proposed_move": [
+          5,
+          9
+        ],
+        "elapsed_seconds": 0.9000482999999804,
+        "move": [
+          5,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 314,
+          "tt_hits": 0,
+          "extension_nodes": 140,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.008721899999727611,
+            "tactical": 0.13870390000010957,
+            "search": 0.7526073000008182
+          }
+        }
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          9
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.9000682000005327,
+        "move": [
+          6,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 292,
+          "tt_hits": 0,
+          "extension_nodes": 127,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.009801799998967908,
+            "tactical": 0.1032922000013059,
+            "search": 0.786959899998692
+          }
+        }
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          7,
+          6
+        ],
+        "elapsed_seconds": 0.9000295000005281,
+        "move": [
+          7,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 59,
+          "tt_hits": 0,
+          "extension_nodes": 27,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.010393600001407322,
+            "tactical": 0.6999361999987741,
+            "search": 0.18969010000000708
+          }
+        }
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          6
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.9000496999997267,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 137,
+          "tt_hits": 0,
+          "extension_nodes": 54,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.009328499998446205,
+            "tactical": 0.232857500001046,
+            "search": 0.657855199999176
+          }
+        }
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.9000192000003153,
+        "move": [
+          3,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 27,
+          "tt_hits": 0,
+          "extension_nodes": 9,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00456309999935911,
+            "tactical": 0.7369400999996287,
+            "search": 0.15850890000001527
+          }
+        }
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 0.9000314000004437,
+        "move": [
+          5,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 62,
+          "tt_hits": 0,
+          "extension_nodes": 24,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004279400000086753,
+            "tactical": 0.2785758000009082,
+            "search": 0.6171677000002092
+          }
+        }
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.9000641000002361,
+        "move": [
+          4,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 12,
+          "tt_hits": 0,
+          "extension_nodes": 4,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004776899999342277,
+            "tactical": 0.7362185000001773,
+            "search": 0.1590570000007574
+          }
+        }
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.9000420000011218,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 64,
+          "tt_hits": 0,
+          "extension_nodes": 25,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004803800000445335,
+            "tactical": 0.31146959999932733,
+            "search": 0.5837558999992325
+          }
+        }
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          7,
+          4
+        ],
+        "elapsed_seconds": 0.9000243999998929,
+        "move": [
+          7,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 15,
+          "tt_hits": 0,
+          "extension_nodes": 5,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.009179299999232171,
+            "tactical": 0.7674987999998848,
+            "search": 0.12333709999984421
+          }
+        }
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          4
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 0.9000744000004488,
+        "move": [
+          7,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 60,
+          "tt_hits": 0,
+          "extension_nodes": 23,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005989200000840356,
+            "tactical": 0.5271983000002365,
+            "search": 0.36687609999898996
+          }
+        }
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.9000305000008666,
+        "move": [
+          6,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 18,
+          "tt_hits": 0,
+          "extension_nodes": 6,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.007101800001692027,
+            "tactical": 0.7350450999983877,
+            "search": 0.1578739000015048
+          }
+        }
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          6
+        ],
+        "proposed_move": [
+          8,
+          5
+        ],
+        "elapsed_seconds": 0.9000549000011233,
+        "move": [
+          8,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 166,
+          "tt_hits": 0,
+          "extension_nodes": 65,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005559799999900861,
+            "tactical": 0.25799909999841475,
+            "search": 0.6364851000016643
+          }
+        }
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          5
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.9000396999999793,
+        "move": [
+          5,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 307,
+          "tt_hits": 0,
+          "extension_nodes": 138,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.006035500000507454,
+            "tactical": 0.07203730000037467,
+            "search": 0.8219552999998996
+          }
+        }
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.900037200000952,
+        "move": [
+          7,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 61,
+          "tt_hits": 0,
+          "extension_nodes": 23,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010089600000355858,
+            "tactical": 0.7542949999988195,
+            "search": 0.1356441999996605
+          }
+        }
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          7
+        ],
+        "proposed_move": [
+          8,
+          6
+        ],
+        "elapsed_seconds": 0.9005268999990221,
+        "move": [
+          8,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 130,
+          "tt_hits": 0,
+          "extension_nodes": 51,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004383699999380042,
+            "tactical": 0.49437700000089535,
+            "search": 0.4017562999997608
+          }
+        }
+      },
+      {
+        "ply": 31,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          6
+        ],
+        "proposed_move": [
+          9,
+          6
+        ],
+        "elapsed_seconds": 0.900041599999895,
+        "move": [
+          9,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 61,
+          "tt_hits": 0,
+          "extension_nodes": 23,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.007225999999718624,
+            "tactical": 0.7633845999989717,
+            "search": 0.12941740000132995
+          }
+        }
+      },
+      {
+        "ply": 32,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          6
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.9000771999999415,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 198,
+          "tt_hits": 0,
+          "extension_nodes": 80,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.011905400000614463,
+            "tactical": 0.500328800000716,
+            "search": 0.3878229999991163
+          }
+        }
+      },
+      {
+        "ply": 33,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          9,
+          5
+        ],
+        "elapsed_seconds": 0.9000273999990895,
+        "move": [
+          9,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 357,
+          "tt_hits": 0,
+          "extension_nodes": 159,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.007107800000085263,
+            "tactical": 0.09374800000114192,
+            "search": 0.7991619000003993
+          }
+        }
+      },
+      {
+        "ply": 34,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          5
+        ],
+        "proposed_move": [
+          10,
+          5
+        ],
+        "elapsed_seconds": 0.0021503000007214723,
+        "move": [
+          10,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.002146599999832688
+          }
+        }
+      },
+      {
+        "ply": 35,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          10,
+          5
+        ],
+        "proposed_move": [
+          7,
+          3
+        ],
+        "elapsed_seconds": 0.9000245000006544,
+        "move": [
+          7,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 477,
+          "tt_hits": 0,
+          "extension_nodes": 215,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004448200001206715,
+            "tactical": 0.057413200000155484,
+            "search": 0.8381572999987839
+          }
+        }
+      },
+      {
+        "ply": 36,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          3
+        ],
+        "proposed_move": [
+          5,
+          4
+        ],
+        "elapsed_seconds": 0.9000385999988794,
+        "move": [
+          5,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 67,
+          "tt_hits": 0,
+          "extension_nodes": 26,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004728099998828839,
+            "tactical": 0.7801672000005055,
+            "search": 0.11513609999929031
+          }
+        }
+      },
+      {
+        "ply": 37,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          8,
+          4
+        ],
+        "elapsed_seconds": 0.900053500001377,
+        "move": [
+          8,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 242,
+          "tt_hits": 0,
+          "extension_nodes": 110,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.006413600000087172,
+            "tactical": 0.09258170000066457,
+            "search": 0.8010489999996935
+          }
+        }
+      },
+      {
+        "ply": 38,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          4
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 0.9000379000008252,
+        "move": [
+          3,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 191,
+          "tt_hits": 0,
+          "extension_nodes": 88,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.006545299998833798,
+            "tactical": 0.22130920000017795,
+            "search": 0.6721718999997393
+          }
+        }
+      },
+      {
+        "ply": 39,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          2,
+          8
+        ],
+        "elapsed_seconds": 0.004665000000386499,
+        "move": [
+          2,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.004653200001484947
+          }
+        }
+      },
+      {
+        "ply": 40,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          8
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 0.9000685999999405,
+        "move": [
+          6,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 270,
+          "tt_hits": 0,
+          "extension_nodes": 123,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.011565599999812548,
+            "tactical": 0.11456439999892609,
+            "search": 0.7739299000004394
+          }
+        }
+      },
+      {
+        "ply": 41,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          2
+        ],
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.9000498999994306,
+        "move": [
+          4,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 30,
+          "tt_hits": 0,
+          "extension_nodes": 10,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.007728399999905378,
+            "tactical": 0.7929994000005536,
+            "search": 0.0993109999999433
+          }
+        }
+      },
+      {
+        "ply": 42,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.900019799999427,
+        "move": [
+          2,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 34,
+          "tt_hits": 0,
+          "extension_nodes": 14,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.010347700001148041,
+            "tactical": 0.7820389999997133,
+            "search": 0.10762529999919934
+          }
+        }
+      },
+      {
+        "ply": 43,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          9,
+          4
+        ],
+        "elapsed_seconds": 0.9001631999999518,
+        "move": [
+          9,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 79,
+          "tt_hits": 0,
+          "extension_nodes": 29,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004702199999883305,
+            "tactical": 0.7814546999998129,
+            "search": 0.11398949999966135
+          }
+        }
+      },
+      {
+        "ply": 44,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          4
+        ],
+        "proposed_move": [
+          9,
+          7
+        ],
+        "elapsed_seconds": 0.9000736999987566,
+        "move": [
+          9,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 115,
+          "tt_hits": 0,
+          "extension_nodes": 52,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.006214200000613346,
+            "tactical": 0.09650399999918591,
+            "search": 0.7973321999998007
+          }
+        }
+      },
+      {
+        "ply": 45,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          7
+        ],
+        "proposed_move": [
+          2,
+          3
+        ],
+        "elapsed_seconds": 0.9000381000005291,
+        "move": [
+          2,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 113,
+          "tt_hits": 0,
+          "extension_nodes": 47,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010707000001275446,
+            "tactical": 0.2573675000003277,
+            "search": 0.6319519999997283
+          }
+        }
+      },
+      {
+        "ply": 46,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          3
+        ],
+        "proposed_move": [
+          9,
+          3
+        ],
+        "elapsed_seconds": 0.9000894999990123,
+        "move": [
+          9,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 22,
+          "tt_hits": 0,
+          "extension_nodes": 8,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00910910000129661,
+            "tactical": 0.7280830999989121,
+            "search": 0.162884600000325
+          }
+        }
+      },
+      {
+        "ply": 47,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          3
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.9000259999993432,
+        "move": [
+          4,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 253,
+          "tt_hits": 0,
+          "extension_nodes": 106,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.01110069999958796,
+            "tactical": 0.21909939999932249,
+            "search": 0.6698155000012775
+          }
+        }
+      },
+      {
+        "ply": 48,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.004265300000042771,
+        "move": [
+          3,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0042596000002959045
+          }
+        }
+      },
+      {
+        "ply": 49,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          0,
+          5
+        ],
+        "elapsed_seconds": 0.9000826999999845,
+        "move": [
+          0,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 211,
+          "tt_hits": 0,
+          "extension_nodes": 87,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00784879999991972,
+            "tactical": 0.23602889999892795,
+            "search": 0.656193800001347
+          }
+        }
+      },
+      {
+        "ply": 50,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          0,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.005388600000514998,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.00537369999983639
+          }
+        }
+      },
+      {
+        "ply": 51,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          1,
+          4
+        ],
+        "elapsed_seconds": 0.900144299999738,
+        "move": [
+          1,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 273,
+          "tt_hits": 0,
+          "extension_nodes": 111,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010194599999522325,
+            "tactical": 0.19966410000051837,
+            "search": 0.6902719999998226
+          }
+        }
+      },
+      {
+        "ply": 52,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          4
+        ],
+        "proposed_move": [
+          4,
+          1
+        ],
+        "elapsed_seconds": 0.9000754999997298,
+        "move": [
+          4,
+          1
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 251,
+          "tt_hits": 0,
+          "extension_nodes": 102,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010262700001476333,
+            "tactical": 0.27130169999873033,
+            "search": 0.6184979000008752
+          }
+        }
+      },
+      {
+        "ply": 53,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          1
+        ],
+        "proposed_move": [
+          6,
+          3
+        ],
+        "elapsed_seconds": 0.9000357999993867,
+        "move": [
+          6,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 238,
+          "tt_hits": 0,
+          "extension_nodes": 101,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010298499999407795,
+            "tactical": 0.3247430000010354,
+            "search": 0.5649850999998307
+          }
+        }
+      },
+      {
+        "ply": 54,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000421000000642,
+        "move": [
+          2,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 197,
+          "tt_hits": 0,
+          "extension_nodes": 81,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0063795999994908925,
+            "tactical": 0.23834569999962696,
+            "search": 0.6553065000007336
+          }
+        }
+      },
+      {
+        "ply": 55,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.9000707999985025,
+        "move": [
+          5,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 57,
+          "tt_hits": 0,
+          "extension_nodes": 21,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.011196299999937764,
+            "tactical": 0.774125300000378,
+            "search": 0.11473870000008901
+          }
+        }
+      },
+      {
+        "ply": 56,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.9000266000002739,
+        "move": [
+          4,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 348,
+          "tt_hits": 0,
+          "extension_nodes": 152,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.007632200000443845,
+            "tactical": 0.15755669999998645,
+            "search": 0.7348290999998426
+          }
+        }
+      },
+      {
+        "ply": 57,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          0,
+          6
+        ],
+        "elapsed_seconds": 0.9000436999995145,
+        "move": [
+          0,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 72,
+          "tt_hits": 0,
+          "extension_nodes": 27,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004485199999180622,
+            "tactical": 0.7167796000012459,
+            "search": 0.17876989999967918
+          }
+        }
+      },
+      {
+        "ply": 58,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          0,
+          6
+        ],
+        "proposed_move": [
+          10,
+          7
+        ],
+        "elapsed_seconds": 0.9000990999993519,
+        "move": [
+          10,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 331,
+          "tt_hits": 0,
+          "extension_nodes": 131,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005880699998670025,
+            "tactical": 0.36489460000120744,
+            "search": 0.5293094999997265
+          }
+        }
+      },
+      {
+        "ply": 59,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          10,
+          7
+        ],
+        "proposed_move": [
+          12,
+          7
+        ],
+        "elapsed_seconds": 0.9000341999999364,
+        "move": [
+          12,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 388,
+          "tt_hits": 0,
+          "extension_nodes": 169,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.013175299998692935,
+            "tactical": 0.08294040000146197,
+            "search": 0.8039085000000341
+          }
+        }
+      },
+      {
+        "ply": 60,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          12,
+          7
+        ],
+        "proposed_move": [
+          10,
+          8
+        ],
+        "elapsed_seconds": 0.9000884999986738,
+        "move": [
+          10,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 352,
+          "tt_hits": 0,
+          "extension_nodes": 141,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004916699999739649,
+            "tactical": 0.2704714999999851,
+            "search": 0.6246867999998358
+          }
+        }
+      },
+      {
+        "ply": 61,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          10,
+          8
+        ],
+        "proposed_move": [
+          10,
+          6
+        ],
+        "elapsed_seconds": 0.9000295999994705,
+        "move": [
+          10,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 319,
+          "tt_hits": 0,
+          "extension_nodes": 146,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.01204890000008163,
+            "tactical": 0.09008879999964847,
+            "search": 0.7978810999993584
+          }
+        }
+      },
+      {
+        "ply": 62,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          10,
+          6
+        ],
+        "proposed_move": [
+          11,
+          6
+        ],
+        "elapsed_seconds": 0.9000247000003583,
+        "move": [
+          11,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 326,
+          "tt_hits": 0,
+          "extension_nodes": 137,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004270199999155011,
+            "tactical": 0.3559507999998459,
+            "search": 0.5397941000010178
+          }
+        }
+      },
+      {
+        "ply": 63,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          11,
+          6
+        ],
+        "proposed_move": [
+          11,
+          8
+        ],
+        "elapsed_seconds": 0.9000386000006984,
+        "move": [
+          11,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 146,
+          "tt_hits": 0,
+          "extension_nodes": 57,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005026900000302703,
+            "tactical": 0.5653008000008413,
+            "search": 0.32969909999883384
+          }
+        }
+      },
+      {
+        "ply": 64,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          11,
+          8
+        ],
+        "proposed_move": [
+          9,
+          9
+        ],
+        "elapsed_seconds": 0.071183199999723,
+        "move": [
+          9,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.009057100000063656,
+            "tactical": 0.062116899998727604
+          }
+        }
+      },
+      {
+        "ply": 65,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          9
+        ],
+        "proposed_move": [
+          12,
+          6
+        ],
+        "elapsed_seconds": 0.9000591999993048,
+        "move": [
+          12,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 141,
+          "tt_hits": 0,
+          "extension_nodes": 63,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004444100000910112,
+            "tactical": 0.10477369999898656,
+            "search": 0.7908294999997452
+          }
+        }
+      },
+      {
+        "ply": 66,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          12,
+          6
+        ],
+        "proposed_move": [
+          8,
+          9
+        ],
+        "elapsed_seconds": 0.26857830000153626,
+        "move": [
+          8,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.010250799999994342,
+            "tactical": 0.25831489999836776
+          }
+        }
+      },
+      {
+        "ply": 67,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          9
+        ],
+        "proposed_move": [
+          7,
+          9
+        ],
+        "elapsed_seconds": 0.0063224999994417885,
+        "move": [
+          7,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.006311799999821233
+          }
+        }
+      },
+      {
+        "ply": 68,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          9
+        ],
+        "proposed_move": [
+          9,
+          8
+        ],
+        "elapsed_seconds": 0.01388539999970817,
+        "move": [
+          9,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.00949639999998908,
+            "tactical": 0.004381800001283409
+          }
+        }
+      },
+      {
+        "ply": 69,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          8
+        ],
+        "proposed_move": [
+          7,
+          10
+        ],
+        "elapsed_seconds": 0.000603899999987334,
+        "move": [
+          7,
+          10
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.0006001000001560897
+          }
+        }
+      },
+      {
+        "ply": 70,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          10
+        ],
+        "proposed_move": [
+          12,
+          5
+        ],
+        "elapsed_seconds": 0.0003964000006817514,
+        "move": [
+          12,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.000392699999792967
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 70,
+      "elapsed_seconds_by_player": {
+        "black": 26.346262599998227,
+        "white": 22.996696799997153
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "15x5:15x5-r01:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          8
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          11,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          7
+        ],
+        "proposed_move": [
+          5,
+          8
+        ],
+        "elapsed_seconds": 0.9000458999998955,
+        "move": [
+          5,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 924,
+          "tt_hits": 1,
+          "extension_nodes": 387,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004401299998789909,
+            "tactical": 0.008532900001227972,
+            "search": 0.8871029999991151
+          }
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          8
+        ],
+        "proposed_move": [
+          6,
+          9
+        ],
+        "elapsed_seconds": 0.9000362999995559,
+        "move": [
+          6,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 1167,
+          "tt_hits": 6,
+          "extension_nodes": 479,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00829870000052324,
+            "tactical": 0.016214600000239443,
+            "search": 0.8755154999998922
+          }
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          9
+        ],
+        "proposed_move": [
+          4,
+          8
+        ],
+        "elapsed_seconds": 0.9004545000007056,
+        "move": [
+          4,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 649,
+          "tt_hits": 0,
+          "extension_nodes": 265,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0037517000000661938,
+            "tactical": 0.10846390000006068,
+            "search": 0.7882325999999011
+          }
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          8
+        ],
+        "proposed_move": [
+          7,
+          8
+        ],
+        "elapsed_seconds": 0.9000417999995989,
+        "move": [
+          7,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 606,
+          "tt_hits": 1,
+          "extension_nodes": 270,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004252099999575876,
+            "tactical": 0.0307278000000224,
+            "search": 0.8650544000010996
+          }
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          8
+        ],
+        "proposed_move": [
+          4,
+          9
+        ],
+        "elapsed_seconds": 0.900053499999558,
+        "move": [
+          4,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 615,
+          "tt_hits": 0,
+          "extension_nodes": 263,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005575900000621914,
+            "tactical": 0.1335192000005918,
+            "search": 0.76094909999847
+          }
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          9
+        ],
+        "proposed_move": [
+          4,
+          10
+        ],
+        "elapsed_seconds": 0.9000539999997272,
+        "move": [
+          4,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 386,
+          "tt_hits": 0,
+          "extension_nodes": 172,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.007448199999998906,
+            "tactical": 0.05260889999954088,
+            "search": 0.8399867000007362
+          }
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          10
+        ],
+        "proposed_move": [
+          6,
+          7
+        ],
+        "elapsed_seconds": 0.9000383999991755,
+        "move": [
+          6,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 371,
+          "tt_hits": 0,
+          "extension_nodes": 157,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005482200000187731,
+            "tactical": 0.1753441999990173,
+            "search": 0.7192035000007309
+          }
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          3,
+          10
+        ],
+        "elapsed_seconds": 0.9000617000001512,
+        "move": [
+          3,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 183,
+          "tt_hits": 0,
+          "extension_nodes": 82,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.003976299998612376,
+            "tactical": 0.04908680000153254,
+            "search": 0.8469831999991584
+          }
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          10
+        ],
+        "proposed_move": [
+          5,
+          10
+        ],
+        "elapsed_seconds": 0.31259529999988445,
+        "move": [
+          5,
+          10
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.005919799999901443,
+            "tactical": 0.30666740000015125
+          }
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          10
+        ],
+        "proposed_move": [
+          3,
+          8
+        ],
+        "elapsed_seconds": 0.1350086000002193,
+        "move": [
+          3,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.005341699999917182,
+            "tactical": 0.12965799999983574
+          }
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          8
+        ],
+        "proposed_move": [
+          5,
+          9
+        ],
+        "elapsed_seconds": 0.9000464000000648,
+        "move": [
+          5,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 123,
+          "tt_hits": 0,
+          "extension_nodes": 49,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005554800000027171,
+            "tactical": 0.14456269999936922,
+            "search": 0.7499217000004137
+          }
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          9
+        ],
+        "proposed_move": [
+          7,
+          6
+        ],
+        "elapsed_seconds": 0.9000540000015462,
+        "move": [
+          7,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 15,
+          "tt_hits": 0,
+          "extension_nodes": 5,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00817070000084641,
+            "tactical": 0.7673173999992287,
+            "search": 0.12455530000079307
+          }
+        }
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          6
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 0.9000711999997293,
+        "move": [
+          3,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 383,
+          "tt_hits": 0,
+          "extension_nodes": 163,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.011780900000303518,
+            "tactical": 0.19660050000129559,
+            "search": 0.691678299999694
+          }
+        }
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          6,
+          10
+        ],
+        "elapsed_seconds": 0.9000303000011627,
+        "move": [
+          6,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 67,
+          "tt_hits": 0,
+          "extension_nodes": 32,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.007602600000609527,
+            "tactical": 0.055486999999629916,
+            "search": 0.8369311999995261
+          }
+        }
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          10
+        ],
+        "proposed_move": [
+          1,
+          9
+        ],
+        "elapsed_seconds": 0.9000240000004851,
+        "move": [
+          1,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 116,
+          "tt_hits": 0,
+          "extension_nodes": 41,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005725999999413034,
+            "tactical": 0.2667443000009371,
+            "search": 0.627546199999415
+          }
+        }
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          9
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.9000466999987111,
+        "move": [
+          4,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 43,
+          "tt_hits": 0,
+          "extension_nodes": 20,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.004471000000194181,
+            "tactical": 0.7318713999993633,
+            "search": 0.16369680000025255
+          }
+        }
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          1,
+          7
+        ],
+        "elapsed_seconds": 0.9000433999990491,
+        "move": [
+          1,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 66,
+          "tt_hits": 0,
+          "extension_nodes": 27,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00420269999995071,
+            "tactical": 0.2558510999988357,
+            "search": 0.6399806999997963
+          }
+        }
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          7
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.900040500000614,
+        "move": [
+          2,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 9,
+          "tt_hits": 0,
+          "extension_nodes": 3,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.006362300000546384,
+            "tactical": 0.7753339999999298,
+            "search": 0.11833669999941776
+          }
+        }
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          1,
+          8
+        ],
+        "elapsed_seconds": 0.9000237000000197,
+        "move": [
+          1,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 101,
+          "tt_hits": 0,
+          "extension_nodes": 37,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.004617999999027234,
+            "tactical": 0.3507107999994332,
+            "search": 0.5446876000005432
+          }
+        }
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          8
+        ],
+        "proposed_move": [
+          1,
+          6
+        ],
+        "elapsed_seconds": 0.9000447999987955,
+        "move": [
+          1,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 78,
+          "tt_hits": 0,
+          "extension_nodes": 38,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004650999999284977,
+            "tactical": 0.10850460000074236,
+            "search": 0.7868819999985135
+          }
+        }
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          6
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.9000756999994337,
+        "move": [
+          3,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 1,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.004103900000700378,
+            "tactical": 0.8959402000000409,
+            "search": 2.2799998987466097e-05
+          }
+        }
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          2,
+          7
+        ],
+        "elapsed_seconds": 0.9000399000015022,
+        "move": [
+          2,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 3,
+          "tt_hits": 0,
+          "extension_nodes": 1,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.010064600000987411,
+            "tactical": 0.7812223000000813,
+            "search": 0.10874159999912081
+          }
+        }
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          7
+        ],
+        "proposed_move": [
+          1,
+          10
+        ],
+        "elapsed_seconds": 0.9000324000007822,
+        "move": [
+          1,
+          10
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 1,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.007747700001345947,
+            "tactical": 0.892266799999561,
+            "search": 1.0800000382005237e-05
+          }
+        }
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          10
+        ],
+        "proposed_move": [
+          1,
+          11
+        ],
+        "elapsed_seconds": 0.0019548000000213506,
+        "move": [
+          1,
+          11
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0019511999998940155
+          }
+        }
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          11
+        ],
+        "proposed_move": [
+          5,
+          11
+        ],
+        "elapsed_seconds": 0.900119399999312,
+        "move": [
+          5,
+          11
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 8,
+          "tt_hits": 0,
+          "extension_nodes": 4,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004586299999573384,
+            "tactical": 0.8756665000000794,
+            "search": 0.019858300000123563
+          }
+        }
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          11
+        ],
+        "proposed_move": [
+          5,
+          12
+        ],
+        "elapsed_seconds": 0.0026753999991342425,
+        "move": [
+          5,
+          12
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0026705999989644624
+          }
+        }
+      },
+      {
+        "ply": 31,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          12
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.9000221999995119,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 39,
+          "tt_hits": 0,
+          "extension_nodes": 15,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004983099999662954,
+            "tactical": 0.8524242999992566,
+            "search": 0.04260749999957625
+          }
+        }
+      },
+      {
+        "ply": 32,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          1,
+          4
+        ],
+        "elapsed_seconds": 0.002360799999223673,
+        "move": [
+          1,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0023562000005767914
+          }
+        }
+      },
+      {
+        "ply": 33,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          4
+        ],
+        "proposed_move": [
+          2,
+          9
+        ],
+        "elapsed_seconds": 0.9002481999996235,
+        "move": [
+          2,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 319,
+          "tt_hits": 0,
+          "extension_nodes": 139,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004628900000170688,
+            "tactical": 0.22139340000103402,
+            "search": 0.6742175999988831
+          }
+        }
+      },
+      {
+        "ply": 34,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          9
+        ],
+        "proposed_move": [
+          3,
+          9
+        ],
+        "elapsed_seconds": 0.0046767999992880505,
+        "move": [
+          3,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0046702999989065574
+          }
+        }
+      },
+      {
+        "ply": 35,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          9
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.9000234000013734,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 193,
+          "tt_hits": 0,
+          "extension_nodes": 84,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00965360000009241,
+            "tactical": 0.4476126999998087,
+            "search": 0.44274960000075225
+          }
+        }
+      },
+      {
+        "ply": 36,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          4,
+          11
+        ],
+        "elapsed_seconds": 0.9002796999993734,
+        "move": [
+          4,
+          11
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 57,
+          "tt_hits": 0,
+          "extension_nodes": 22,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004445200000191107,
+            "tactical": 0.6340376999996806,
+            "search": 0.2617855000007694
+          }
+        }
+      },
+      {
+        "ply": 37,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          11
+        ],
+        "proposed_move": [
+          3,
+          11
+        ],
+        "elapsed_seconds": 0.9000433000001067,
+        "move": [
+          3,
+          11
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 16,
+          "tt_hits": 0,
+          "extension_nodes": 6,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.012622199999896111,
+            "tactical": 0.8140877000005275,
+            "search": 0.07332529999985127
+          }
+        }
+      },
+      {
+        "ply": 38,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          11
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.9000230000001466,
+        "move": [
+          3,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 37,
+          "tt_hits": 0,
+          "extension_nodes": 13,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004533299999820883,
+            "tactical": 0.817220199998701,
+            "search": 0.0782630000012432
+          }
+        }
+      },
+      {
+        "ply": 39,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.9000427999999374,
+        "move": [
+          4,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 51,
+          "tt_hits": 0,
+          "extension_nodes": 18,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004370200000266777,
+            "tactical": 0.7685170999993716,
+            "search": 0.1271481000003405
+          }
+        }
+      },
+      {
+        "ply": 40,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.9000570999996853,
+        "move": [
+          5,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 248,
+          "tt_hits": 0,
+          "extension_nodes": 111,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.00441549999959534,
+            "tactical": 0.0786723000001075,
+            "search": 0.8169574999992619
+          }
+        }
+      },
+      {
+        "ply": 41,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.4955508999992162,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.011488599999211146,
+            "tactical": 0.4840516000003845
+          }
+        }
+      },
+      {
+        "ply": 42,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          5
+        ],
+        "elapsed_seconds": 0.003966600001149345,
+        "move": [
+          0,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0039557999989483505
+          }
+        }
+      },
+      {
+        "ply": 43,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          0,
+          5
+        ],
+        "proposed_move": [
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.9000331000006554,
+        "move": [
+          7,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 35,
+          "tt_hits": 0,
+          "extension_nodes": 15,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.009857699998974567,
+            "tactical": 0.7361928000009357,
+            "search": 0.15397440000015195
+          }
+        }
+      },
+      {
+        "ply": 44,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          7
+        ],
+        "proposed_move": [
+          5,
+          4
+        ],
+        "elapsed_seconds": 0.90003280000019,
+        "move": [
+          5,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 58,
+          "tt_hits": 0,
+          "extension_nodes": 22,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005556800000704243,
+            "tactical": 0.21569699999963632,
+            "search": 0.678770300000906
+          }
+        }
+      },
+      {
+        "ply": 45,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 0.9000345000004017,
+        "move": [
+          5,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 6,
+          "tt_hits": 0,
+          "extension_nodes": 2,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00848730000143405,
+            "tactical": 0.8072983999991266,
+            "search": 0.08423930000026303
+          }
+        }
+      },
+      {
+        "ply": 46,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.9000493000003189,
+        "move": [
+          6,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 51,
+          "tt_hits": 0,
+          "extension_nodes": 19,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.009124100000917679,
+            "tactical": 0.4360813000002963,
+            "search": 0.4548341999998229
+          }
+        }
+      },
+      {
+        "ply": 47,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          8,
+          7
+        ],
+        "elapsed_seconds": 0.9001086999996915,
+        "move": [
+          8,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 47,
+          "tt_hits": 0,
+          "extension_nodes": 23,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004776899999342277,
+            "tactical": 0.06190150000111316,
+            "search": 0.8334185999992769
+          }
+        }
+      },
+      {
+        "ply": 48,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          7
+        ],
+        "proposed_move": [
+          8,
+          6
+        ],
+        "elapsed_seconds": 0.9000261000001046,
+        "move": [
+          8,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 1,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.013021100001424202,
+            "tactical": 0.8869887000000745,
+            "search": 9.399998816661537e-06
+          }
+        }
+      },
+      {
+        "ply": 49,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          6
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 0.9000592000011238,
+        "move": [
+          4,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 6,
+          "tt_hits": 0,
+          "extension_nodes": 2,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0042934000011882745,
+            "tactical": 0.7345986999989691,
+            "search": 0.16115720000016154
+          }
+        }
+      },
+      {
+        "ply": 50,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          7,
+          3
+        ],
+        "elapsed_seconds": 0.9001046999983373,
+        "move": [
+          7,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 64,
+          "tt_hits": 0,
+          "extension_nodes": 26,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.010583799999949406,
+            "tactical": 0.47679040000002715,
+            "search": 0.4127186999994592
+          }
+        }
+      },
+      {
+        "ply": 51,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          3
+        ],
+        "proposed_move": [
+          9,
+          7
+        ],
+        "elapsed_seconds": 0.41505660000075295,
+        "move": [
+          9,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.010694799999328097,
+            "tactical": 0.4043535000000702
+          }
+        }
+      },
+      {
+        "ply": 52,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          7
+        ],
+        "proposed_move": [
+          10,
+          7
+        ],
+        "elapsed_seconds": 0.0023586000006616814,
+        "move": [
+          10,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0023547999990114477
+          }
+        }
+      },
+      {
+        "ply": 53,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          10,
+          7
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.9000544999998965,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 22,
+          "tt_hits": 0,
+          "extension_nodes": 11,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.004354800001237891,
+            "tactical": 0.685847400000057,
+            "search": 0.20984109999881184
+          }
+        }
+      },
+      {
+        "ply": 54,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.9000347000001057,
+        "move": [
+          6,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 57,
+          "tt_hits": 0,
+          "extension_nodes": 22,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005735900000217953,
+            "tactical": 0.3138102000011713,
+            "search": 0.580478599998969
+          }
+        }
+      },
+      {
+        "ply": 55,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          6
+        ],
+        "proposed_move": [
+          9,
+          6
+        ],
+        "elapsed_seconds": 0.9000426000002335,
+        "move": [
+          9,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 9,
+          "tt_hits": 0,
+          "extension_nodes": 3,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00618410000060976,
+            "tactical": 0.7012135000004491,
+            "search": 0.19263599999976577
+          }
+        }
+      },
+      {
+        "ply": 56,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          6
+        ],
+        "proposed_move": [
+          9,
+          5
+        ],
+        "elapsed_seconds": 0.9000507000000653,
+        "move": [
+          9,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 55,
+          "tt_hits": 0,
+          "extension_nodes": 21,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.008050099999309168,
+            "tactical": 0.35241230000065116,
+            "search": 0.5395767999998498
+          }
+        }
+      },
+      {
+        "ply": 57,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          5
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 0.9000457000001916,
+        "move": [
+          7,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 3,
+          "tt_hits": 0,
+          "extension_nodes": 1,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.011163099999976112,
+            "tactical": 0.7443377999989025,
+            "search": 0.14453400000093097
+          }
+        }
+      },
+      {
+        "ply": 58,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          6,
+          13
+        ],
+        "elapsed_seconds": 0.9000525999999809,
+        "move": [
+          6,
+          13
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 15,
+          "tt_hits": 0,
+          "extension_nodes": 7,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.004450800000995514,
+            "tactical": 0.3827891999990243,
+            "search": 0.5128014000001713
+          }
+        }
+      },
+      {
+        "ply": 59,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          13
+        ],
+        "proposed_move": [
+          7,
+          14
+        ],
+        "elapsed_seconds": 0.005736400000387221,
+        "move": [
+          7,
+          14
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.005728899999667192
+          }
+        }
+      },
+      {
+        "ply": 60,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          14
+        ],
+        "proposed_move": [
+          10,
+          5
+        ],
+        "elapsed_seconds": 0.9000176000008651,
+        "move": [
+          10,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 51,
+          "tt_hits": 0,
+          "extension_nodes": 20,
+          "reason": "战术预检预算用尽，继续主搜索",
+          "phase_seconds": {
+            "preprocess": 0.009858199999143835,
+            "tactical": 0.3862047000002349,
+            "search": 0.5039494000011473
+          }
+        }
+      },
+      {
+        "ply": 61,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          10,
+          5
+        ],
+        "proposed_move": [
+          10,
+          6
+        ],
+        "elapsed_seconds": 0.9000259999993432,
+        "move": [
+          10,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 39,
+          "tt_hits": 0,
+          "extension_nodes": 18,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.004348000000391039,
+            "tactical": 0.6989255999997113,
+            "search": 0.1967464999997901
+          }
+        }
+      },
+      {
+        "ply": 62,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          10,
+          6
+        ],
+        "proposed_move": [
+          9,
+          8
+        ],
+        "elapsed_seconds": 0.9000469999991765,
+        "move": [
+          9,
+          8
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 63,
+          "tt_hits": 0,
+          "extension_nodes": 25,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004488599999604048,
+            "tactical": 0.40076890000091225,
+            "search": 0.49478329999874404
+          }
+        }
+      },
+      {
+        "ply": 63,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          8
+        ],
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.9000386999996408,
+        "move": [
+          4,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 9,
+          "tt_hits": 0,
+          "extension_nodes": 3,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00472289999925124,
+            "tactical": 0.7681947000000946,
+            "search": 0.12711250000029395
+          }
+        }
+      },
+      {
+        "ply": 64,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.31374959999993735,
+        "move": [
+          4,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.008229299999584327,
+            "tactical": 0.30551180000111344
+          }
+        }
+      },
+      {
+        "ply": 65,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          11,
+          6
+        ],
+        "elapsed_seconds": 0.900019799999427,
+        "move": [
+          11,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 21,
+          "tt_hits": 0,
+          "extension_nodes": 7,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0052961000001232605,
+            "tactical": 0.7735339999999269,
+            "search": 0.12118300000111049
+          }
+        }
+      },
+      {
+        "ply": 66,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          11,
+          6
+        ],
+        "proposed_move": [
+          12,
+          6
+        ],
+        "elapsed_seconds": 0.9000274000009085,
+        "move": [
+          12,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 34,
+          "tt_hits": 0,
+          "extension_nodes": 12,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0044047999999747844,
+            "tactical": 0.8288513000006787,
+            "search": 0.06676429999970424
+          }
+        }
+      },
+      {
+        "ply": 67,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          12,
+          6
+        ],
+        "proposed_move": [
+          10,
+          8
+        ],
+        "elapsed_seconds": 0.9000495999989653,
+        "move": [
+          10,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 33,
+          "tt_hits": 0,
+          "extension_nodes": 11,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0062552999988838565,
+            "tactical": 0.7651328000010835,
+            "search": 0.1286536999996315
+          }
+        }
+      },
+      {
+        "ply": 68,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          10,
+          8
+        ],
+        "proposed_move": [
+          8,
+          9
+        ],
+        "elapsed_seconds": 0.900023100000908,
+        "move": [
+          8,
+          9
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 151,
+          "tt_hits": 0,
+          "extension_nodes": 64,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004272599999239901,
+            "tactical": 0.19596590000037395,
+            "search": 0.6997771000005741
+          }
+        }
+      },
+      {
+        "ply": 69,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          9
+        ],
+        "proposed_move": [
+          6,
+          11
+        ],
+        "elapsed_seconds": 0.9000228000004427,
+        "move": [
+          6,
+          11
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 329,
+          "tt_hits": 0,
+          "extension_nodes": 144,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0042281999994884245,
+            "tactical": 0.06016330000056769,
+            "search": 0.8356251999994129
+          }
+        }
+      },
+      {
+        "ply": 70,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          11
+        ],
+        "proposed_move": [
+          11,
+          5
+        ],
+        "elapsed_seconds": 0.9000307000005705,
+        "move": [
+          11,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 261,
+          "tt_hits": 0,
+          "extension_nodes": 104,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0042929999999614665,
+            "tactical": 0.3210651000008511,
+            "search": 0.5746660999993765
+          }
+        }
+      },
+      {
+        "ply": 71,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          11,
+          5
+        ],
+        "proposed_move": [
+          12,
+          5
+        ],
+        "elapsed_seconds": 0.9000488000001496,
+        "move": [
+          12,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 332,
+          "tt_hits": 0,
+          "extension_nodes": 149,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004167700000834884,
+            "tactical": 0.09673509999993257,
+            "search": 0.7991375999990851
+          }
+        }
+      },
+      {
+        "ply": 72,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          12,
+          5
+        ],
+        "proposed_move": [
+          10,
+          4
+        ],
+        "elapsed_seconds": 0.9000310000010359,
+        "move": [
+          10,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 310,
+          "tt_hits": 0,
+          "extension_nodes": 130,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005778000000645989,
+            "tactical": 0.18250319999970088,
+            "search": 0.7117426000004343
+          }
+        }
+      },
+      {
+        "ply": 73,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          10,
+          4
+        ],
+        "proposed_move": [
+          9,
+          3
+        ],
+        "elapsed_seconds": 0.9000412000004872,
+        "move": [
+          9,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 115,
+          "tt_hits": 0,
+          "extension_nodes": 51,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004550099998596124,
+            "tactical": 0.07284710000021732,
+            "search": 0.8226381000004039
+          }
+        }
+      },
+      {
+        "ply": 74,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          3
+        ],
+        "proposed_move": [
+          7,
+          12
+        ],
+        "elapsed_seconds": 0.9000622999992629,
+        "move": [
+          7,
+          12
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 1,
+          "nodes": 86,
+          "tt_hits": 0,
+          "extension_nodes": 32,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004252100001394865,
+            "tactical": 0.3263904999985243,
+            "search": 0.569411600001331
+          }
+        }
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          12
+        ],
+        "proposed_move": [
+          13,
+          7
+        ],
+        "elapsed_seconds": 0.9002050999988569,
+        "move": [
+          13,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 39,
+          "tt_hits": 0,
+          "extension_nodes": 13,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.005526400000235299,
+            "tactical": 0.4522436999995989,
+            "search": 0.4424264999997831
+          }
+        }
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          13,
+          7
+        ],
+        "proposed_move": [
+          8,
+          11
+        ],
+        "elapsed_seconds": 0.9000854999994772,
+        "move": [
+          8,
+          11
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 153,
+          "tt_hits": 0,
+          "extension_nodes": 55,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004228400001011323,
+            "tactical": 0.17265020000013465,
+            "search": 0.7231981999993877
+          }
+        }
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          11
+        ],
+        "proposed_move": [
+          9,
+          10
+        ],
+        "elapsed_seconds": 0.9000916999993933,
+        "move": [
+          9,
+          10
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 3,
+          "nodes": 273,
+          "tt_hits": 0,
+          "extension_nodes": 118,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.004354299999249633,
+            "tactical": 0.08158879999973578,
+            "search": 0.8141210000012506
+          }
+        }
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          10
+        ],
+        "proposed_move": [
+          8,
+          12
+        ],
+        "elapsed_seconds": 0.0949823999999353,
+        "move": [
+          8,
+          12
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.010282100000040373,
+            "tactical": 0.08469110000078217
+          }
+        }
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          12
+        ],
+        "proposed_move": [
+          6,
+          12
+        ],
+        "elapsed_seconds": 0.7417045000001963,
+        "move": [
+          6,
+          12
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 1,
+          "nodes": 3,
+          "tt_hits": 0,
+          "extension_nodes": 1,
+          "reason": "保留未被 VCT 证明击败的着法",
+          "phase_seconds": {
+            "preprocess": 0.0043411999995441874,
+            "tactical": 0.7348221000011108,
+            "search": 0.0025342999997519655
+          }
+        }
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          12
+        ],
+        "proposed_move": [
+          8,
+          10
+        ],
+        "elapsed_seconds": 0.010353800000302726,
+        "move": [
+          8,
+          10
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.006349400000544847,
+            "tactical": 0.003996699999333941
+          }
+        }
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          10
+        ],
+        "proposed_move": [
+          8,
+          8
+        ],
+        "elapsed_seconds": 0.0006819000009272713,
+        "move": [
+          8,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "对手双威胁已形成，只能封堵一端",
+          "phase_seconds": {
+            "preprocess": 0.0006726999999955297
+          }
+        }
+      },
+      {
+        "ply": 82,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          8
+        ],
+        "proposed_move": [
+          8,
+          13
+        ],
+        "elapsed_seconds": 0.00031350000062957406,
+        "move": [
+          8,
+          13
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00030979999974078964
+          }
+        }
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 82,
+      "elapsed_seconds_by_player": {
+        "black": 31.673655999999028,
+        "white": 25.77388620000238
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "15x5:15x5-r01:True",
+    "replay_verified": true
+  }
+]

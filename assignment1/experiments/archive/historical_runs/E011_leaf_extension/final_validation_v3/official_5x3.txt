@@ -1,0 +1,110 @@
+
+=== Game 1: E011-budgeted-forcing-extension (X, 先手) vs course-random (O, 后手) | board 5x5, win 3, time 5.0s ===
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  1] E011-budgeted-forcing-extension(X) -> (2, 2)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  2] course-random(O) -> (1, 0)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  O  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  3] E011-budgeted-forcing-extension(X) -> (2, 0)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  O  .  .  .  .
+  2  X  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  4] course-random(O) -> (0, 1)  (0.00s)
+     0  1  2  3  4
+  0  .  O  .  .  .
+  1  O  .  .  .  .
+  2  X  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  5] E011-budgeted-forcing-extension(X) -> (2, 1)  (0.00s)
+     0  1  2  3  4
+  0  .  O  .  .  .
+  1  O  .  .  .  .
+  2  X  X  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+     0  1  2  3  4
+  0  .  O  .  .  .
+  1  O  .  .  .  .
+  2  X  X  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+
+=== Game 2: course-random (X, 先手) vs E011-budgeted-forcing-extension (O, 后手) | board 5x5, win 3, time 5.0s ===
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+[  1] course-random(X) -> (4, 4)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  X
+[  2] E011-budgeted-forcing-extension(O) -> (3, 3)  (0.06s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  O  .
+  4  .  .  .  .  X
+[  3] course-random(X) -> (1, 4)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  X
+  2  .  .  .  .  .
+  3  .  .  .  O  .
+  4  .  .  .  .  X
+[  4] E011-budgeted-forcing-extension(O) -> (2, 4)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  X
+  2  .  .  .  .  O
+  3  .  .  .  O  .
+  4  .  .  .  .  X
+[  5] course-random(X) -> (2, 3)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  X
+  2  .  .  .  X  O
+  3  .  .  .  O  .
+  4  .  .  .  .  X
+[  6] E011-budgeted-forcing-extension(O) -> (4, 2)  (0.00s)
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  X
+  2  .  .  .  X  O
+  3  .  .  .  O  .
+  4  .  .  O  .  X
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  X
+  2  .  .  .  X  O
+  3  .  .  .  O  .
+  4  .  .  O  .  X
+
+======================== 比赛结果 ========================
+Game 1: E011-budgeted-forcing-extension (X) vs course-random (O) -> E011-budgeted-forcing-extension wins [3-in-a-row], 5 moves
+Game 2: course-random (X) vs E011-budgeted-forcing-extension (O) -> E011-budgeted-forcing-extension wins [3-in-a-row], 6 moves
+Match score: E011-budgeted-forcing-extension 2.0 : 0.0 course-random

@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "ablation-no-remote-candidates",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950026999998954,
+    "max_seconds": 4.950026999998954,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950026999998954,
+        "max_seconds": 4.950028699997347,
+        "median_nodes": 3865,
+        "median_tactical_checks": 50771,
+        "median_completed_depth": 5,
+        "median_tt_hits": 38
+      }
+    ]
+  }
+}

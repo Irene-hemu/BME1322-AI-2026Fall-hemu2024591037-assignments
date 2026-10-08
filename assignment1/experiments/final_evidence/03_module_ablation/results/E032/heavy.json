@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "ablation-no-compound-eval",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.9500250999990385,
+    "max_seconds": 4.9500250999990385,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          1,
+          5
+        ],
+        "passed": true,
+        "median_seconds": 4.9500250999990385,
+        "max_seconds": 4.950027700004284,
+        "median_nodes": 4606,
+        "median_tactical_checks": 42950,
+        "median_completed_depth": 5,
+        "median_tt_hits": 56
+      }
+    ]
+  }
+}

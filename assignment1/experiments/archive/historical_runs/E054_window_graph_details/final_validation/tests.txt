@@ -1,0 +1,153 @@
+test_external_ai_can_import_sibling_module (test_a2.MatchRecordTests.test_external_ai_can_import_sibling_module) ... ok
+test_match_record_replays_to_same_result (test_a2.MatchRecordTests.test_match_record_replays_to_same_result) ... ok
+test_open_spiel_mcts_adapter_returns_legal_move (test_a2.MatchRecordTests.test_open_spiel_mcts_adapter_returns_legal_move) ... ok
+test_tactical_baseline_solves_first_development_set (test_a2.TacticTests.test_tactical_baseline_solves_first_development_set) ... ok
+test_all_formal_opening_books_have_twelve_legal_openings (test_evaluation.EvaluationFixtureTests.test_all_formal_opening_books_have_twelve_legal_openings) ... ok
+test_isolated_runner_forfeits_and_reclaims_hanging_ai (test_evaluation.EvaluationFixtureTests.test_isolated_runner_forfeits_and_reclaims_hanging_ai) ... ok
+test_opening_is_preserved_and_replayable (test_evaluation.EvaluationFixtureTests.test_opening_is_preserved_and_replayable) ... ok
+test_stratified_six_rule_sampling_is_reproducible_and_in_range (test_evaluation.EvaluationFixtureTests.test_stratified_six_rule_sampling_is_reproducible_and_in_range) ... ok
+test_accepts_assignment_range (test_gui.GuiConfigurationTests.test_accepts_assignment_range) ... ok
+test_canvas_size_range (test_gui.GuiConfigurationTests.test_canvas_size_range) ... ok
+test_load_puzzle_sets_blue_to_move (test_gui.GuiConfigurationTests.test_load_puzzle_sets_blue_to_move) ... ok
+test_rejects_invalid_range_and_time (test_gui.GuiConfigurationTests.test_rejects_invalid_range_and_time) ... ok
+test_bidirectional_vct_has_independent_defensive_case (test_iterations.IterationTests.test_bidirectional_vct_has_independent_defensive_case) ... ok
+test_bidirectional_vct_uses_unique_verified_defence (test_iterations.IterationTests.test_bidirectional_vct_uses_unique_verified_defence) ... ok
+test_compound_window_evaluation_avoids_recheck_turning_point (test_iterations.IterationTests.test_compound_window_evaluation_avoids_recheck_turning_point)
+多方向窗口应避开再次对弈中第八手的空间威胁。 ... ok
+test_forcing_candidates_preserve_all_wins_before_limit (test_iterations.IterationTests.test_forcing_candidates_preserve_all_wins_before_limit) ... ok
+test_forcing_extension_restores_single_block (test_iterations.IterationTests.test_forcing_extension_restores_single_block) ... ok
+test_forcing_line_obeys_unique_blocks (test_iterations.IterationTests.test_forcing_line_obeys_unique_blocks) ... ok
+test_leaf_extension_detects_double_threat_and_prioritizes_own_win (test_iterations.IterationTests.test_leaf_extension_detects_double_threat_and_prioritizes_own_win) ... ok
+test_leaf_extension_recognizes_forced_double_threat (test_iterations.IterationTests.test_leaf_extension_recognizes_forced_double_threat) ... ok
+test_local_fork_scan_matches_global_scan (test_iterations.IterationTests.test_local_fork_scan_matches_global_scan) ... ok
+test_local_win_scan_contains_constructed_wins_for_every_k (test_iterations.IterationTests.test_local_win_scan_contains_constructed_wins_for_every_k)
+固定局面覆盖四方向、端点、内部缺口、边界和 K=N。 ... ok
+test_local_win_scan_matches_global_scan (test_iterations.IterationTests.test_local_win_scan_matches_global_scan) ... ok
+test_overlapping_windows_do_not_invent_multiple_winning_points (test_iterations.IterationTests.test_overlapping_windows_do_not_invent_multiple_winning_points) ... ok
+test_pvs_matches_plain_alpha_beta_on_fixed_tree (test_iterations.IterationTests.test_pvs_matches_plain_alpha_beta_on_fixed_tree) ... ok
+test_remote_intersection_enters_root_search (test_iterations.IterationTests.test_remote_intersection_enters_root_search) ... ok
+test_remote_intersection_outside_local_neighborhood (test_iterations.IterationTests.test_remote_intersection_outside_local_neighborhood) ... ok
+test_root_alpha_keeps_value_and_move_with_fewer_nodes (test_iterations.IterationTests.test_root_alpha_keeps_value_and_move_with_fewer_nodes) ... ok
+test_root_precheck_takes_own_double_threat (test_iterations.IterationTests.test_root_precheck_takes_own_double_threat) ... ok
+test_symmetric_tt_key_and_move_round_trip (test_iterations.IterationTests.test_symmetric_tt_key_and_move_round_trip) ... FAIL
+test_timeout_in_preprocessing_restores_board_and_returns_legal (test_iterations.IterationTests.test_timeout_in_preprocessing_restores_board_and_returns_legal) ... ok
+test_tt_best_move_is_prioritized_only_when_legal_candidate (test_iterations.IterationTests.test_tt_best_move_is_prioritized_only_when_legal_candidate) ... ok
+test_user_endgame_7_matches_supplied_solution_at_five_seconds (test_iterations.IterationTests.test_user_endgame_7_matches_supplied_solution_at_five_seconds) ... ok
+test_user_endgame_8_has_three_move_forcing_line (test_iterations.IterationTests.test_user_endgame_8_has_three_move_forcing_line) ... ok
+test_user_endgames_unique_emergency_blocks (test_iterations.IterationTests.test_user_endgames_unique_emergency_blocks) ... ok
+test_vcf_attacker_can_win_before_defender (test_iterations.IterationTests.test_vcf_attacker_can_win_before_defender) ... ok
+test_vcf_cannot_ignore_defender_immediate_win (test_iterations.IterationTests.test_vcf_cannot_ignore_defender_immediate_win) ... ok
+test_vcf_extension_finds_forced_chain_and_restores_board (test_iterations.IterationTests.test_vcf_extension_finds_forced_chain_and_restores_board) ... ok
+test_vct_and_or_finds_counterattack_in_user_loss (test_iterations.IterationTests.test_vct_and_or_finds_counterattack_in_user_loss) ... ok
+test_vct_respects_defender_double_win_and_restores_board (test_iterations.IterationTests.test_vct_respects_defender_double_win_and_restores_board) ... ok
+test_vct_uses_unknown_at_depth_boundary (test_iterations.IterationTests.test_vct_uses_unknown_at_depth_boundary) ... ok
+test_verified_defense_survives_later_tactical_timeout (test_iterations.IterationTests.test_verified_defense_survives_later_tactical_timeout) ... ok
+test_board_display_contains_coordinates_and_stones (test_modes.CliHelperTests.test_board_display_contains_coordinates_and_stones) ... ok
+test_cli_configuration_matches_assignment_range (test_modes.CliHelperTests.test_cli_configuration_matches_assignment_range) ... ok
+test_parse_human_move_accepts_spaces_and_comma (test_modes.CliHelperTests.test_parse_human_move_accepts_spaces_and_comma) ... ok
+test_ai_vs_ai_finishes_under_assignment_configuration (test_modes.ModeTests.test_ai_vs_ai_finishes_under_assignment_configuration) ... ok
+test_human_vs_ai_uses_ai_first_move_then_allows_quit (test_modes.ModeTests.test_human_vs_ai_uses_ai_first_move_then_allows_quit) ... ok
+test_human_vs_human_retries_invalid_input_and_finishes (test_modes.ModeTests.test_human_vs_human_retries_invalid_input_and_finishes) ... ok
+test_every_assignment_configuration_can_create_game (test_rules.ConfigurationTests.test_every_assignment_configuration_can_create_game) ... ok
+test_rejects_invalid_configurations (test_rules.ConfigurationTests.test_rejects_invalid_configurations) ... ok
+test_random_legal_games_agree_with_official_win_check (test_rules.OfficialAgreementTests.test_random_legal_games_agree_with_official_win_check) ... ok
+test_all_four_directions_win (test_rules.RuleTests.test_all_four_directions_win) ... ok
+test_draw_and_no_moves_after_draw (test_rules.RuleTests.test_draw_and_no_moves_after_draw) ... ok
+test_gap_breaks_a_line (test_rules.RuleTests.test_gap_breaks_a_line) ... ok
+test_illegal_move_does_not_change_board (test_rules.RuleTests.test_illegal_move_does_not_change_board) ... ok
+test_last_cell_winning_move_is_a_win_not_draw (test_rules.RuleTests.test_last_cell_winning_move_is_a_win_not_draw) ... ok
+test_longer_than_k_is_still_a_win (test_rules.RuleTests.test_longer_than_k_is_still_a_win) ... ok
+test_winning_line_is_available_for_ui_highlight (test_rules.RuleTests.test_winning_line_is_available_for_ui_highlight) ... ok
+test_adaptive_time_reserve_scales_without_consuming_full_limit (test_search.ProtocolTests.test_adaptive_time_reserve_scales_without_consuming_full_limit) ... ok
+test_empty_board_returns_legal_native_int_tuple (test_search.ProtocolTests.test_empty_board_returns_legal_native_int_tuple) ... ok
+test_short_time_still_returns_legal_move (test_search.ProtocolTests.test_short_time_still_returns_legal_move) ... ok
+test_15x15_tactical_scan_catches_low_ranked_diagonal_fork (test_search.SearchCorrectnessTests.test_15x15_tactical_scan_catches_low_ranked_diagonal_fork) ... ok
+test_graph_defense_coverage_counts_shared_block (test_search.SearchCorrectnessTests.test_graph_defense_coverage_counts_shared_block) ... ok
+test_immediate_opponent_win_is_blocked (test_search.SearchCorrectnessTests.test_immediate_opponent_win_is_blocked) ... ok
+test_immediate_win_has_priority (test_search.SearchCorrectnessTests.test_immediate_win_has_priority) ... ok
+test_minimax_and_alpha_beta_return_same_value_on_same_tree (test_search.SearchCorrectnessTests.test_minimax_and_alpha_beta_return_same_value_on_same_tree) ... ok
+test_prevents_double_threat_when_a_defense_exists (test_search.SearchCorrectnessTests.test_prevents_double_threat_when_a_defense_exists) ... ok
+test_raw_and_symmetric_tt_give_same_fixed_depth_value (test_search.SearchCorrectnessTests.test_raw_and_symmetric_tt_give_same_fixed_depth_value) ... ok
+test_residual_two_graph_matches_trial_fork_detection (test_search.SearchCorrectnessTests.test_residual_two_graph_matches_trial_fork_detection) ... ok
+test_unavoidable_double_threat_is_labeled_without_stale_search_data (test_search.SearchCorrectnessTests.test_unavoidable_double_threat_is_labeled_without_stale_search_data) ... ok
+test_vcf_extension_keeps_common_defense_in_gui_replay (test_search.SearchCorrectnessTests.test_vcf_extension_keeps_common_defense_in_gui_replay) ... ok
+test_window_graph_details_match_trial_generation (test_search.SearchCorrectnessTests.test_window_graph_details_match_trial_generation) ... ok
+
+======================================================================
+FAIL: test_symmetric_tt_key_and_move_round_trip (test_iterations.IterationTests.test_symmetric_tt_key_and_move_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\assignment1\tests\test_iterations.py", line 230, in test_symmetric_tt_key_and_move_round_trip
+    self.assertEqual(key, rotated_key)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ((0, [19 chars], 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,[77 chars]), 1) != ((0, [19 chars], 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,[77 chars]), 1)
+
+First differing element 0:
+(0, 0[18 chars], 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,[73 chars]0, 0)
+(0, 0[18 chars], 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,[73 chars]0, 0)
+
+  ((0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+-   0,
+-   0,
+    0),
+   1)
+
+----------------------------------------------------------------------
+Ran 72 tests in 8.829s
+
+FAILED (failures=1)

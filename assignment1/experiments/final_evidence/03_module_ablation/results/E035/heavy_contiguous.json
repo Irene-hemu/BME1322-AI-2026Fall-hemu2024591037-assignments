@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "ablation-no-opponent-vct-defense",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950031999993371,
+    "max_seconds": 4.950031999993371,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950031999993371,
+        "max_seconds": 4.9500445000012405,
+        "median_nodes": 3607,
+        "median_tactical_checks": 47705,
+        "median_completed_depth": 5,
+        "median_tt_hits": 38
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "probes": {},
+  "by_config": {
+    "15x5": {
+      "games": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 12,
+      "candidate_calls": 34,
+      "mean_seconds": 0.521034497058923,
+      "p95_seconds": 0.9801096999945003,
+      "max_seconds": 0.9801293999989866,
+      "mean_depth": 1.4411764705882353,
+      "zero_depth_calls": 16,
+      "violations": [],
+      "unique_transcripts": 8
+    },
+    "7x3": {
+      "games": 8,
+      "wins": 7,
+      "losses": 1,
+      "draws": 0,
+      "score_rate": 0.875,
+      "mean_moves": 7.625,
+      "candidate_calls": 16,
+      "mean_seconds": 0.0006460812487603107,
+      "p95_seconds": 0.0013919999983045273,
+      "max_seconds": 0.0013919999983045273,
+      "mean_depth": 0,
+      "zero_depth_calls": 16,
+      "violations": [],
+      "unique_transcripts": 8
+    },
+    "9x4": {
+      "games": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 9,
+      "candidate_calls": 22,
+      "mean_seconds": 0.05113625909044375,
+      "p95_seconds": 0.05674690000159899,
+      "max_seconds": 0.980066900003294,
+      "mean_depth": 0.18181818181818182,
+      "zero_depth_calls": 21,
+      "violations": [],
+      "unique_transcripts": 8
+    }
+  }
+}

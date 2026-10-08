@@ -1,74 +1,101 @@
 # Assignment 1：广义五子棋
 
-日常迭代入口：[进度与实验日志](experiments/LOGBOOK.md) · [目录和操作流程](experiments/README.md) · [实验索引](experiments/INDEX.md) · [算法想法](docs/IDEAS.md)。每轮迭代完成后更新实验记录，再将有证据的结论写入报告。
+本目录是 BME1322 Assignment 1 的正式提交目录。程序实现可配置的 $N\times N$、$K$ 连珠游戏，支持人人、人机和机机三种模式。正式参赛 AI 位于 `gomoku_ai.py`，符合课程 Gomoku AI Protocol v1。
 
-当前完成 A0–A4：规则引擎、搜索 AI、三种命令行对战模式、记录、战术题与报告初稿。后续进入阶段一总评和棋力提升实验。
+## 运行环境
 
-## 当前可运行检查
+- Python 3.10 或更高版本；
+- 算法和界面仅使用 Python 标准库；
+- 图形界面使用 Python 自带的 Tkinter。
 
-在仓库根目录执行：
+`requirements.txt` 无第三方依赖。
 
-```powershell
-python -m unittest discover -s assignment1/tests -v
+## 项目目录与阅读顺序
+
+```text
+assignment1/
+├── report.md                 # 设计、关键迭代与实验结论
+├── main.py / main_cli.py     # GUI 与命令行入口
+├── gui.py                   # 棋盘交互、参数设置与对局显示
+├── gomoku_game.py            # 广义规则与终局判断
+├── gomoku_ai.py              # 可独立加载的正式 AI
+├── ai_loader.py / random_ai.py
+├── requirements.txt
+├── tests/                   # 规则、协议、搜索与界面逻辑测试
+├── experiments/
+│   ├── final_evidence/      # 基线比较、单模块与架构组消融
+│   ├── key_iterations/      # 按问题组织的七个关键阶段
+│   ├── TIMELINE.md          # 完整迭代时间线
+│   └── archive/             # 历史源码、失败尝试与原始记录
+├── evaluation/              # 配对评测工具及部分历史对局数据
+├── benchmarks/              # 战术题、性能测量与棋谱分析
+└── docs/                    # 要求对照、设计记录与早期文稿
 ```
 
-测试会读取教师随题目发布的 `assignment-1-code/arena.py`，将随机合法棋局的胜负判断与课程裁判进行对照。
+建议按下面顺序阅读：
 
-运行 A2 的两局示例，并把完整棋谱写入 JSON：
+1. **理解设计与结果**：[report.md](report.md)。先读第 1 节的问题和第 7 节的总体结果，再看算法细节。
+2. **核查证据**：[最终证据入口](experiments/final_evidence/README.md)。B0/BF 对局、战术题、单变量消融与组消融分别回答不同问题。
+3. **了解取舍**：[关键迭代](experiments/key_iterations/README.md)与[时间线](experiments/TIMELINE.md)。这里包含被撤回的方案及其原因。
+4. **运行或检查实现**：使用下方启动命令；核心算法见 [gomoku_ai.py](gomoku_ai.py)，原始历史记录按需查阅 [archive](experiments/archive/README.md)。
 
-```powershell
-python assignment1/benchmarks/run_match.py assignment1/benchmarks/opponents/tactical_baseline.py assignment1/random_ai.py --board 9 --win 4 --time 1.0 --games 2 --output assignment1/experiments/runs/E002_example/raw/a2-smoke.json
-```
+当前报告对应重构前冻结版 BF，版本身份见[冻结清单](experiments/final_evidence/BF_PRE_REFACTOR_MANIFEST.json)。历史实验使用的预算和版本会在报告中单独标明。
 
-检查战术基线在开发战术题上的选择：
+## 启动游戏
 
-```powershell
-python assignment1/benchmarks/run_tactics.py assignment1/benchmarks/opponents/tactical_baseline.py --tier A2
-```
+以下命令均从仓库根目录执行。
 
-测量固定战术题上的速度、搜索节点和正确率，并保存可比较的实验记录：
-
-```powershell
-python assignment1/benchmarks/run_performance.py assignment1/gomoku_ai.py --repeats 5 --time 1.0 --output assignment1/experiments/runs/E002_example/raw/performance-current.json
-```
-
-性能测试衡量用时与回归题；棋力测试使用 `run_match.py`，并至少交换一次先后手。每次调整搜索逻辑前先提交或保留当前版本，再比较“战术题通过率、单步最长用时、对局胜率”三项数据。
-
-## 玩一局
-
-以下命令均在仓库根目录运行；人类落子输入 `行 列`，例如 `3 7`，输入 `q` 可退出当前人类对局。
-
-```powershell
-# 人人对战
-python assignment1/main.py --mode pvp --board 9 --win 4
-
-# 人机对战：人类默认执黑；可通过 --human-player 2 执白
-python assignment1/main.py --mode pva --board 9 --win 4 --time 1.0
-
-# 机机对战：默认 A3 Alpha-Beta 对随机 AI
-python assignment1/main.py --mode ava --board 9 --win 4 --time 1.0
-```
-
-`--ai`、`--black-ai`、`--white-ai` 可指定其他符合课程协议的 AI 文件。默认 AI 路径与入口文件绑定；显式传入相对路径时，它相对于启动命令所在目录解析。
-
-## 图形界面
+### 图形界面
 
 ```powershell
 python assignment1/main.py --gui
 ```
 
-界面默认使用常规 15×15、五连胜规则，并提供更大的棋盘画布；仍可按作业要求修改 N、K、时限与 AI 路径。点击棋盘交叉点可在人类回合落子；机机模式提供“单步 AI”和“自动运行/暂停”。右侧会显示每步历史、AI 耗时、完整搜索深度与节点数，用于观察与调试。
+GUI 支持修改棋盘边长 $N$、连珠数 $K$、每步时限和双方 AI 文件，并提供人人、人机、机机三种模式。机机模式可以单步执行或自动运行。
 
-## 当前文件
+### 命令行界面
 
-- `gomoku_game.py`：棋盘、落子、胜负与和棋规则。
-- `tests/test_rules.py`：A1 规则测试。
-- `docs/REQUIREMENTS_MAP.md`：题目要求与当前证据。
-- `docs/LEARNING_NOTES.md`：MiniMax 与 Alpha-Beta 的 A0 学习材料。
-- `docs/PROJECT_PLAN.md`：完整项目计划。
-- `benchmarks/match_runner.py`：A2 对局、记录和重放。
-- `tests/fixtures/tactics_dev.json`：第一批开发战术题。
-- `main.py` 与 `main_cli.py`：三种命令行对战模式。
-- `gui.py`：Tkinter 图形界面与对局观察面板，显示本手决策原因和终局胜线。
-- `benchmarks/run_performance.py`：固定局面的速度、节点数与回归题性能测试。
-- `report.md`：当前设计与验证的报告初稿。
+```powershell
+# 人人对战
+python assignment1/main.py --mode pvp --board 9 --win 4
+
+# 人机对战；人类默认执黑
+python assignment1/main.py --mode pva --board 9 --win 4 --time 5
+
+# 机机对战；默认使用正式 AI 对随机 AI
+python assignment1/main.py --mode ava --board 9 --win 4 --time 5
+```
+
+人类落子输入 `行 列`，例如 `3 7`；输入 `q` 可退出。人机模式可用 `--human-player 2` 让人类执白。`--ai`、`--black-ai` 和 `--white-ai` 可以加载其他符合课程协议的 AI 文件。
+
+## 自动测试
+
+```powershell
+python -m unittest discover -s assignment1/tests -v
+```
+
+测试覆盖广义规则、三种对战模式、统一 AI 协议、限时返回、搜索正确性、GUI 配置逻辑和关键算法回归。
+
+## 正式文件
+
+| 文件 | 作用 |
+| --- | --- |
+| `gomoku_ai.py` | 教师裁判直接加载的最终 AI |
+| `main.py` | 统一启动入口 |
+| `main_cli.py` | 三种命令行对战模式 |
+| `gui.py` | Tkinter 图形界面 |
+| `gomoku_game.py` | 棋盘、合法落子、胜负与和棋判定 |
+| `ai_loader.py` | 按统一协议加载 AI 文件 |
+| `random_ai.py` | 随机合法落子基线 |
+| `requirements.txt` | 运行依赖说明 |
+| `report.md` | 正式实验报告 |
+
+## 报告与实验
+
+- [正式报告](report.md)
+- [实验与证据入口](experiments/README.md)
+- [最终证据](experiments/final_evidence/README.md)
+- [关键迭代主线](experiments/key_iterations/)
+- [完整实验时间线](experiments/TIMELINE.md)
+
+实验目录分为最终证据、关键迭代和历史归档。报告中的最终结论以课程空盘随机基线、B0/BF 五秒换色对局、协议检查、单模块消融和架构组消融为依据。

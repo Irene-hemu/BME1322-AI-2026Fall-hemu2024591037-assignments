@@ -1,0 +1,32 @@
+{
+  "target": {
+    "ai": "group-ablation-basic-time-control",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.0770702000008896,
+    "max_seconds": 0.0770702000008896,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.0770702000008896,
+        "max_seconds": 0.1106092000118224,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.0015037999983178452,
+          "tactical": 0.03458459999819752,
+          "vct_attack": 0.02832880000642035,
+          "vct_defense": 0.01022890000604093
+        }
+      }
+    ]
+  }
+}

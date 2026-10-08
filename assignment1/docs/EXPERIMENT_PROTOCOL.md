@@ -1,6 +1,8 @@
 # 棋力与性能实验规范
 
-记录入口：[实验日志](../experiments/LOGBOOK.md)、[目录操作说明](../experiments/README.md)、[模板](../experiments/templates/notes.md)。历史证据局限见 E001。
+记录入口：[实验日志](../experiments/archive/audit/LOGBOOK.md)、[目录操作说明](../experiments/README.md)、[模板](../experiments/archive/supporting/templates/notes.md)。历史证据局限见 E001。
+
+第一版可执行评测套件位于 [`evaluation/`](../evaluation/README.md)。它固定了四项主配置、配对开局、换色方式、版本哈希和结果产物；新的候选实验从该套件运行，旧的 A2 脚本保留用于小范围调试。
 
 补充要求：按版本身份统计胜负；相同开局交换双方 AI，记录不同开局与棋谱数量。重复确定性棋谱不增加局面覆盖。计时实验串行运行；记录每次采样、超时和错误，平均、p95、最大值从全部实际调用计算。现有脚本未完整具备这些能力，相关缺陷见 ISSUES.md。
 

@@ -1,0 +1,170 @@
+{
+  "started_utc": "2026-10-08T03:21:39.004210+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "b73b32c8dfc56fb0b747e89e4fb0e08c846076193d142907734551d12b7fa46b"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "b73b32c8dfc56fb0b747e89e4fb0e08c846076193d142907734551d12b7fa46b"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "87e425660293477aa1abd9fa91122b28fcd972422cebc5f677025148e2eaf169"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1/evaluation/run_iterations.py",
+    "assignment1/gomoku_ai.py",
+    "assignment1/gomoku_ai.py",
+    "--output",
+    "assignment1/evaluation/runs/E054_final_selfplay",
+    "--time",
+    "1.0",
+    "--openings",
+    "2",
+    "--seed",
+    "4054",
+    "--configs",
+    "7x3,9x4,15x5",
+    "--skip-probes"
+  ],
+  "budget": 1.0,
+  "seed": 4054,
+  "openings": {
+    "7x3": [
+      {
+        "id": "7x3-r06",
+        "moves": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "7x3-r12",
+        "moves": [
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "9x4": [
+      {
+        "id": "9x4-r01",
+        "moves": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "9x4-r02",
+        "moves": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    ],
+    "15x5": [
+      {
+        "id": "15x5-r01",
+        "moves": [
+          [
+            7,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            11,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "15x5-r02",
+        "moves": [
+          [
+            6,
+            3
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            9
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

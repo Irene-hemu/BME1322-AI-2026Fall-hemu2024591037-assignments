@@ -1,0 +1,578 @@
+[
+  {
+    "N": 5,
+    "K": 3,
+    "opening": {
+      "id": "5x3-r05",
+      "moves": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          3,
+          1
+        ],
+        "value": 1000000000000000000,
+        "nodes": 776,
+        "seconds": 0.07959170002141036
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          3,
+          1
+        ],
+        "value": 1000000000000000000,
+        "nodes": 93,
+        "seconds": 0.0036158000002615154
+      }
+    ]
+  },
+  {
+    "N": 5,
+    "K": 3,
+    "opening": {
+      "id": "5x3-r10",
+      "moves": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          3,
+          2
+        ],
+        "value": 1000000000000000000,
+        "nodes": 366,
+        "seconds": 0.013424400007352233
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          3,
+          2
+        ],
+        "value": 1000000000000000000,
+        "nodes": 65,
+        "seconds": 0.002756799978669733
+      }
+    ]
+  },
+  {
+    "N": 5,
+    "K": 3,
+    "opening": {
+      "id": "5x3-r11",
+      "moves": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          2,
+          3
+        ],
+        "value": 1000000000000000000,
+        "nodes": 949,
+        "seconds": 0.09514730001683347
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          2,
+          3
+        ],
+        "value": 1000000000000000000,
+        "nodes": 48,
+        "seconds": 0.0019757999980356544
+      }
+    ]
+  },
+  {
+    "N": 5,
+    "K": 4,
+    "opening": {
+      "id": "5x4-r01",
+      "moves": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          1,
+          1
+        ],
+        "value": 3780,
+        "nodes": 768,
+        "seconds": 0.07139430000097491
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          1,
+          1
+        ],
+        "value": 3780,
+        "nodes": 341,
+        "seconds": 0.024135100014973432
+      }
+    ]
+  },
+  {
+    "N": 5,
+    "K": 4,
+    "opening": {
+      "id": "5x4-r02",
+      "moves": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          1,
+          4
+        ],
+        "value": 990,
+        "nodes": 961,
+        "seconds": 0.08458220001193695
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          1,
+          4
+        ],
+        "value": 990,
+        "nodes": 425,
+        "seconds": 0.02354719999129884
+      }
+    ]
+  },
+  {
+    "N": 5,
+    "K": 4,
+    "opening": {
+      "id": "5x4-r03",
+      "moves": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          3,
+          3
+        ],
+        "value": 1940,
+        "nodes": 1068,
+        "seconds": 0.04289849998895079
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          3,
+          3
+        ],
+        "value": 1940,
+        "nodes": 518,
+        "seconds": 0.039950899983523414
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 4,
+    "opening": {
+      "id": "7x4-r01",
+      "moves": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          4,
+          2
+        ],
+        "value": 1370,
+        "nodes": 1028,
+        "seconds": 0.13917149999178946
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          4,
+          2
+        ],
+        "value": 1370,
+        "nodes": 611,
+        "seconds": 0.04937860000063665
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 4,
+    "opening": {
+      "id": "7x4-r02",
+      "moves": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          4,
+          4
+        ],
+        "value": 5730,
+        "nodes": 1281,
+        "seconds": 0.1154722000064794
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          4,
+          4
+        ],
+        "value": 5730,
+        "nodes": 414,
+        "seconds": 0.056743099994491786
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 4,
+    "opening": {
+      "id": "7x4-r03",
+      "moves": [
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          5,
+          1
+        ],
+        "value": 1000000000000000000,
+        "nodes": 1213,
+        "seconds": 0.13147749999188818
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          5,
+          1
+        ],
+        "value": 1000000000000000000,
+        "nodes": 107,
+        "seconds": 0.009532500000204891
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 5,
+    "opening": {
+      "id": "7x5-r01",
+      "moves": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          2,
+          4
+        ],
+        "value": 9530,
+        "nodes": 1182,
+        "seconds": 0.08925709998584352
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          2,
+          4
+        ],
+        "value": 9530,
+        "nodes": 379,
+        "seconds": 0.024583499995060265
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 5,
+    "opening": {
+      "id": "7x5-r02",
+      "moves": [
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          2,
+          2
+        ],
+        "value": 6920,
+        "nodes": 1336,
+        "seconds": 0.09260350000113249
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          2,
+          2
+        ],
+        "value": 6920,
+        "nodes": 522,
+        "seconds": 0.0341504999960307
+      }
+    ]
+  },
+  {
+    "N": 7,
+    "K": 5,
+    "opening": {
+      "id": "7x5-r03",
+      "moves": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "depth": 3,
+    "samples": [
+      {
+        "shared_alpha": false,
+        "move": [
+          4,
+          3
+        ],
+        "value": 9990,
+        "nodes": 787,
+        "seconds": 0.05216030002338812
+      },
+      {
+        "shared_alpha": true,
+        "move": [
+          4,
+          3
+        ],
+        "value": 9990,
+        "nodes": 311,
+        "seconds": 0.017411500011803582
+      }
+    ]
+  }
+]

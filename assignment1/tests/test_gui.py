@@ -9,7 +9,8 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR))
 
-from gui import validate_gui_config  # noqa: E402
+from gui import load_puzzle_position, validate_canvas_size, validate_gui_config  # noqa: E402
+from gomoku_game import BLACK, GomokuGame  # noqa: E402
 
 
 class GuiConfigurationTests(unittest.TestCase):
@@ -22,6 +23,22 @@ class GuiConfigurationTests(unittest.TestCase):
             with self.subTest(arguments=arguments):
                 with self.assertRaises(ValueError):
                     validate_gui_config(*arguments)
+
+    def test_canvas_size_range(self):
+        validate_canvas_size(600)
+        validate_canvas_size(1_300)
+        for canvas_size in (599, 1_301):
+            with self.subTest(canvas_size=canvas_size):
+                with self.assertRaises(ValueError):
+                    validate_canvas_size(canvas_size)
+
+    def test_load_puzzle_sets_blue_to_move(self):
+        game = GomokuGame(15, 5)
+        load_puzzle_position(game, 6)
+        self.assertEqual(game.current_player, BLACK)
+        self.assertEqual(game.board[2][7], 0)
+        self.assertGreater(game.move_count, 0)
+        self.assertFalse(game.is_finished)
 
 
 if __name__ == "__main__":

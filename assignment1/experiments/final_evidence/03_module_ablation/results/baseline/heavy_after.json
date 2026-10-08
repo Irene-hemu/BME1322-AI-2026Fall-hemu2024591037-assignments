@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "vct-and-or-search",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950028999999631,
+    "max_seconds": 4.950028999999631,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950028999999631,
+        "max_seconds": 4.950035799993202,
+        "median_nodes": 3496,
+        "median_tactical_checks": 46412,
+        "median_completed_depth": 5,
+        "median_tt_hits": 38
+      }
+    ]
+  }
+}

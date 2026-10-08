@@ -1,0 +1,1916 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 2.3100001271814108e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.9000662000034936,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000324000080582,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.475452899991069,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.15546560000802856,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.047740299996803515,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.0021412999922176823,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.04552790000161622,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0019585999980336055,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.0003769000031752512,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 0.00016789999790489674,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.0597889000055147,
+        "white": 1.4691641999961575
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 1
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 2.300000051036477e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.9000318000034895,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.900025299997651,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.484843300000648,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.1412272000015946,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.05598800000734627,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.0028755999956047162,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.041813299991190434,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0010665000008884817,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.0001674999948590994,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 8.410000009462237e-05,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.0453016999963438,
+        "white": 1.4828438999975333
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 2
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.4099990949034691e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.900023099995451,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000202000024728,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.4563657999970019,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.1442875000066124,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.050178899997263215,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.00243130000308156,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.037358100002165884,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0011174999963259324,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.00017070000467356294,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 8.910000906325877e-05,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.047959700008505,
+        "white": 1.4440965999965556
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 3
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.610000617802143e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.9000244999915594,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000247999938438,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.47668619999603834,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.17214029999740887,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.05577379999158438,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.0021678000048268586,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.03470260000904091,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0010996999917551875,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.0001956000050995499,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 0.00015900000289548188,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.0756076999969082,
+        "white": 1.4673826999933226
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 4
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 1.4399993233382702e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.9000431000022218,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000331999995979,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.46331869999994524,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.15378140000393614,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.05314409999118652,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.002515899992431514,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.035507299995515496,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0009974999993573874,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.0001598999951966107,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 9.879999561235309e-05,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.0574411999841686,
+        "white": 1.4521730999840656
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 5
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "forcing-search-turn-order",
+      "white": "forcing-search-turn-order"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": null,
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 2.2899999748915434e-05,
+        "move": [
+          4,
+          4
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.900025299997651,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.9000310999981593,
+        "move": [
+          2,
+          4
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.5513233000092441,
+        "move": [
+          3,
+          4
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.15769639999780338,
+        "move": [
+          3,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 0.054536399999051355,
+        "move": [
+          3,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.002368500005104579,
+        "move": [
+          3,
+          1
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.04070559999672696,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.0016076000028988346,
+        "move": [
+          5,
+          3
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.0001691999932518229,
+        "move": [
+          2,
+          6
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "forcing-search-turn-order",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 8.889999298844486e-05,
+        "move": [
+          6,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 1.0618153999967035,
+        "white": 1.5467597999959253
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 6
+  }
+]

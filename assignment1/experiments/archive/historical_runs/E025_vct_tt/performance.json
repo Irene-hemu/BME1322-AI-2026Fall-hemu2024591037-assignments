@@ -1,0 +1,95 @@
+{
+  "target": {
+    "ai": "vct-and-or-search",
+    "cases_passed": 6,
+    "cases_total": 6,
+    "median_seconds": 0.00020960000256309286,
+    "max_seconds": 0.9000272999983281,
+    "samples": [
+      {
+        "id": "T001-immediate-win-k3",
+        "move": [
+          0,
+          2
+        ],
+        "passed": true,
+        "median_seconds": 4.490000719670206e-05,
+        "max_seconds": 6.489999941550195e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T002-unique-block-k3",
+        "move": [
+          2,
+          2
+        ],
+        "passed": true,
+        "median_seconds": 0.000345499996910803,
+        "max_seconds": 0.0004180000105407089,
+        "median_nodes": 0,
+        "median_tactical_checks": 6,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T003-diagonal-two-endpoints-k3",
+        "move": [
+          1,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.050000279676169e-05,
+        "max_seconds": 4.959999932907522e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T004-broken-line-k4",
+        "move": [
+          0,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 7.37000082153827e-05,
+        "max_seconds": 8.450000314041972e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 0.9000272999983281,
+        "max_seconds": 0.9000301000050968,
+        "median_nodes": 1252,
+        "median_tactical_checks": 9283,
+        "median_completed_depth": 3,
+        "median_tt_hits": 1
+      },
+      {
+        "id": "T006-create-double-threat-k4",
+        "move": [
+          3,
+          3
+        ],
+        "passed": true,
+        "median_seconds": 0.0013915000017732382,
+        "max_seconds": 0.0015582999913021922,
+        "median_nodes": 0,
+        "median_tactical_checks": 16,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      }
+    ]
+  }
+}

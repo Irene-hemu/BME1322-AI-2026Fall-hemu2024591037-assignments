@@ -1,0 +1,742 @@
+[
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.470000021683518e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.2299999677197775e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.129999979340937e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 3.8499999845953425e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 5.48999996681232e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 5.400000009103678e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 5.149999969944474e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 5.109999983687885e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.9199999971751822e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.880000010918593e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.8399999791872688e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.8000000384054147e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.5600000299164094e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.519999998185085e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.5400000140507473e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.5100000129896216e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      5,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.009026300000186893,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 33,
+    "phase_seconds": {
+      "preprocess": 0.0003492000000733242,
+      "tactical": 6.000000212225132e-07,
+      "search": 0.008674499999870022
+    },
+    "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      5,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.009009399999740708,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 30,
+    "phase_seconds": {
+      "preprocess": 0.000525999999808846,
+      "tactical": 1.2000000424450263e-06,
+      "search": 0.008480500000132452
+    },
+    "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 0.01,
+    "repeat": 0,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.00029720000020461157,
+    "timeout": false,
+    "depth": 1,
+    "nodes": 3,
+    "phase_seconds": {
+      "preprocess": 0.00019049999991693767,
+      "tactical": 7.000003279244993e-07,
+      "search": 0.0001052999996318249
+    },
+    "reason": "Alpha-Beta 迭代加深"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 0.01,
+    "repeat": 1,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.0002878999998756626,
+    "timeout": false,
+    "depth": 1,
+    "nodes": 3,
+    "phase_seconds": {
+      "preprocess": 0.00018369999997958075,
+      "tactical": 4.000003173132427e-07,
+      "search": 0.00010339999971620273
+    },
+    "reason": "Alpha-Beta 迭代加深"
+  },
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.700000004551839e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.66000001829525e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.590000030977535e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.5499999992462108e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.7900000026857015e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.750000016429112e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.799999987881165e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.760000001624576e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.719999974942766e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.679999988686177e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.7299999601382297e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.6899999738816405e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.4500000108673703e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.429999995001708e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 2.4500000108673703e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 2.409999979136046e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      1,
+      5
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.09001640000042244,
+    "timeout": false,
+    "depth": 2,
+    "nodes": 108,
+    "phase_seconds": {
+      "preprocess": 0.0003277999999227177,
+      "tactical": 0.02501960000017789,
+      "search": 0.06466669999963415
+    },
+    "reason": "防止对手双威胁"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      1,
+      5
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.0900274000000536,
+    "timeout": false,
+    "depth": 2,
+    "nodes": 121,
+    "phase_seconds": {
+      "preprocess": 0.0004600000002028537,
+      "tactical": 0.021800099999836675,
+      "search": 0.0677639000000454
+    },
+    "reason": "防止对手双威胁"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 0.1,
+    "repeat": 0,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.001314000000093074,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 0.0003283999999439402,
+      "tactical": 0.00098230000003241
+    },
+    "reason": "制造双威胁"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 0.1,
+    "repeat": 1,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.001338699999905657,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 0.0003894000001309905,
+      "tactical": 0.000947499999710999
+    },
+    "reason": "制造双威胁"
+  },
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 5.400000009103678e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 5.2800000048591755e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T001-immediate-win-k3",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      0,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.979999994247919e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.8999999762600055e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 9.080000018002465e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 9.000000000014552e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T002-unique-block-k3",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      2,
+      2
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 9.030000001075678e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 8.969999998953426e-05
+    },
+    "reason": "封堵对手一步获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 5.100000043967157e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 5.030000011174707e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T003-diagonal-two-endpoints-k3",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      1,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 5.0600000122358324e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 5.0099999953090446e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.55999997939216e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.4999999772699084e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T004-broken-line-k4",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      0,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 4.549999994196696e-05,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 4.5000000227446435e-05
+    },
+    "reason": "立即获胜"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      5,
+      1
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.9000181000001248,
+    "timeout": false,
+    "depth": 3,
+    "nodes": 1629,
+    "phase_seconds": {
+      "preprocess": 0.0005843000003551424,
+      "tactical": 0.020367699999951583,
+      "search": 0.8790638000000399
+    },
+    "reason": "防止对手双威胁"
+  },
+  {
+    "case": "T005-prevent-diagonal-double-threat-k5",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      1,
+      5
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.9000265999998192,
+    "timeout": false,
+    "depth": 4,
+    "nodes": 1809,
+    "phase_seconds": {
+      "preprocess": 0.00032929999997577397,
+      "tactical": 0.01903749999974025,
+      "search": 0.880656799999997
+    },
+    "reason": "防止对手双威胁"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 1.0,
+    "repeat": 0,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.000938399999995454,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 0.0002351999996790255,
+      "tactical": 0.0007012000000941043
+    },
+    "reason": "制造双威胁"
+  },
+  {
+    "case": "T006-create-double-threat-k4",
+    "budget": 1.0,
+    "repeat": 1,
+    "move": [
+      3,
+      3
+    ],
+    "correct": true,
+    "legal": true,
+    "input_unchanged": true,
+    "seconds": 0.000812700000096811,
+    "timeout": false,
+    "depth": 0,
+    "nodes": 0,
+    "phase_seconds": {
+      "preprocess": 0.00023120000014387188,
+      "tactical": 0.0005805000000691507
+    },
+    "reason": "制造双威胁"
+  }
+]

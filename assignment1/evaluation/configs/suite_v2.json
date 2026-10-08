@@ -1,0 +1,19 @@
+{
+  "suite_id": "mnk-stratified-paired-v2",
+  "description": "每轮固定种子的六组分层随机 MNK 配置；候选限时严格执行，外部对手独立长时限并由子进程回收。",
+  "time_limit_seconds": 1.0,
+  "external_opponent_time_limit_seconds": 15.0,
+  "quick_openings_per_configuration": 2,
+  "formal_openings_per_configuration": 12,
+  "rule_sampling": {
+    "seed": 20260930,
+    "strata": [
+      {"id": "minimum-k", "n_range": [5, 15], "k": "minimum"},
+      {"id": "maximum-k", "n_range": [5, 15], "k": "maximum"},
+      {"id": "small-board", "n_range": [5, 7], "k": "intermediate"},
+      {"id": "medium-board", "n_range": [8, 11], "k": "intermediate"},
+      {"id": "large-board", "n_range": [12, 15], "k": "intermediate"},
+      {"id": "general", "n_range": [5, 15], "k": "intermediate"}
+    ]
+  }
+}

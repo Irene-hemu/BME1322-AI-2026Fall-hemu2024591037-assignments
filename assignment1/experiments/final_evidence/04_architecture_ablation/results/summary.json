@@ -1,0 +1,441 @@
+{
+  "B0_vs_BF": {
+    "first_12": {
+      "target": "candidate",
+      "wins": 9,
+      "losses": 3,
+      "draws": 0,
+      "by_config": {
+        "7x4": {
+          "wins": 2,
+          "losses": 2,
+          "draws": 0
+        },
+        "9x4": {
+          "wins": 3,
+          "losses": 1,
+          "draws": 0
+        },
+        "9x5": {
+          "wins": 4,
+          "losses": 0,
+          "draws": 0
+        }
+      },
+      "opening_pair_classes": {
+        "target_sweeps": 4,
+        "split": 1,
+        "opponent_sweeps": 1,
+        "with_draw": 0
+      },
+      "violations": 0
+    },
+    "five_openings_30": {
+      "target": "candidate",
+      "wins": 22,
+      "losses": 8,
+      "draws": 0,
+      "by_config": {
+        "7x4": {
+          "wins": 6,
+          "losses": 4,
+          "draws": 0
+        },
+        "9x4": {
+          "wins": 7,
+          "losses": 3,
+          "draws": 0
+        },
+        "9x5": {
+          "wins": 9,
+          "losses": 1,
+          "draws": 0
+        }
+      },
+      "opening_pair_classes": {
+        "target_sweeps": 7,
+        "split": 8,
+        "opponent_sweeps": 0,
+        "with_draw": 0
+      },
+      "violations": 0
+    }
+  },
+  "group_ablation": {
+    "group_evaluation": {
+      "correctness": {
+        "cases_passed": 6,
+        "cases_total": 6,
+        "move": [
+          0,
+          2
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 0,
+        "seconds": 3.4599986975081265e-05
+      },
+      "heavy": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          1,
+          5
+        ],
+        "depth": 5,
+        "nodes": 5665,
+        "tactical_checks": 54726,
+        "seconds": 4.950024999998277
+      },
+      "vct_defense": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          6,
+          8
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 2151,
+        "seconds": 0.08484060000046156
+      },
+      "paired_core_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 0,
+          "split": 2,
+          "opponent_sweeps": 0,
+          "with_draw": 0
+        },
+        "violations": 0
+      }
+    },
+    "group_move_selection": {
+      "correctness": {
+        "cases_passed": 6,
+        "cases_total": 6,
+        "move": [
+          0,
+          2
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 0,
+        "seconds": 3.480000304989517e-05
+      },
+      "heavy": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          5,
+          1
+        ],
+        "depth": 5,
+        "nodes": 6555,
+        "tactical_checks": 75501,
+        "seconds": 4.95003030000953
+      },
+      "vct_defense": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          6,
+          8
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 2151,
+        "seconds": 0.06086030000005849
+      },
+      "paired_core_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 0,
+          "split": 2,
+          "opponent_sweeps": 0,
+          "with_draw": 0
+        },
+        "violations": 0
+      },
+      "paired_extended_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 2,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x5": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 2
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 0,
+          "split": 2,
+          "opponent_sweeps": 0,
+          "with_draw": 1
+        },
+        "violations": 0
+      }
+    },
+    "group_search_acceleration": {
+      "correctness": {
+        "cases_passed": 6,
+        "cases_total": 6,
+        "move": [
+          0,
+          2
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 0,
+        "seconds": 4.389999958220869e-05
+      },
+      "heavy": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          5,
+          1
+        ],
+        "depth": 5,
+        "nodes": 3568,
+        "tactical_checks": 47215,
+        "seconds": 4.950024599995231
+      },
+      "vct_defense": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          6,
+          8
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 2151,
+        "seconds": 0.11075929999060463
+      },
+      "paired_core_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 0,
+          "split": 2,
+          "opponent_sweeps": 0,
+          "with_draw": 0
+        },
+        "violations": 0
+      }
+    },
+    "group_threat_reasoning": {
+      "correctness": {
+        "cases_passed": 6,
+        "cases_total": 6,
+        "move": [
+          0,
+          2
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 0,
+        "seconds": 3.540000761859119e-05
+      },
+      "heavy": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          5,
+          1
+        ],
+        "depth": 5,
+        "nodes": 4357,
+        "tactical_checks": 57463,
+        "seconds": 4.950024399993708
+      },
+      "vct_defense": {
+        "cases_passed": 0,
+        "cases_total": 1,
+        "move": [
+          2,
+          5
+        ],
+        "depth": 5,
+        "nodes": 3334,
+        "tactical_checks": 32811,
+        "seconds": 4.950029999992694
+      },
+      "paired_core_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 2,
+            "losses": 0,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 0,
+            "losses": 2,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 1,
+          "split": 0,
+          "opponent_sweeps": 1,
+          "with_draw": 0
+        },
+        "violations": 0
+      },
+      "paired_extended_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 3,
+        "losses": 3,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 0,
+            "losses": 2,
+            "draws": 0
+          },
+          "9x5": {
+            "wins": 2,
+            "losses": 0,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 1,
+          "split": 1,
+          "opponent_sweeps": 1,
+          "with_draw": 0
+        },
+        "violations": 0
+      }
+    },
+    "group_time_control": {
+      "correctness": {
+        "cases_passed": 6,
+        "cases_total": 6,
+        "move": [
+          0,
+          2
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 0,
+        "seconds": 3.429999924264848e-05
+      },
+      "heavy": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          5,
+          1
+        ],
+        "depth": 5,
+        "nodes": 3930,
+        "tactical_checks": 51385,
+        "seconds": 4.500022000007448
+      },
+      "vct_defense": {
+        "cases_passed": 1,
+        "cases_total": 1,
+        "move": [
+          6,
+          8
+        ],
+        "depth": 0,
+        "nodes": 0,
+        "tactical_checks": 2151,
+        "seconds": 0.0770702000008896
+      },
+      "paired_core_candidate_is_ablated": {
+        "target": "candidate",
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "by_config": {
+          "7x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          },
+          "9x4": {
+            "wins": 1,
+            "losses": 1,
+            "draws": 0
+          }
+        },
+        "opening_pair_classes": {
+          "target_sweeps": 0,
+          "split": 2,
+          "opponent_sweeps": 0,
+          "with_draw": 0
+        },
+        "violations": 0
+      }
+    }
+  }
+}

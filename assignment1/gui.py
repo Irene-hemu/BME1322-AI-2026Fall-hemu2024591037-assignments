@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import sys
 import time
 import tkinter as tk
 from pathlib import Path
@@ -10,8 +11,10 @@ from tkinter import filedialog, messagebox, ttk
 
 from ai_loader import load_ai
 from gomoku_game import BLACK, EMPTY, WHITE, GomokuGame, InvalidMoveError
+from benchmarks.endgame_puzzles import PUZZLES, board_for
 
 PROJECT_DIR = Path(__file__).resolve().parent
+OPEN_SPIEL_MCTS_PATH = PROJECT_DIR / "evaluation" / "external" / "open_spiel_mcts_ai.py"
 # 15×15 常规棋盘下仍保持约 66 像素的格距，便于人机对弈与复盘。
 CANVAS_SIZE = 1_060
 GRID_MARGIN = 70
@@ -26,6 +29,24 @@ def validate_gui_config(board_size: int, win_length: int, time_limit: float) -> 
         raise ValueError("每步时限必须大于 0")
 
 
+def validate_canvas_size(canvas_size: int) -> None:
+    if not 600 <= canvas_size <= 1_300:
+        raise ValueError("棋盘画布边长必须在 600 到 1300 像素之间")
+
+
+def load_puzzle_position(game: GomokuGame, level: int) -> None:
+    """把截图残局装入规则引擎，并固定蓝方（BLACK）先行。"""
+    board = board_for(level)
+    if game.board_size != len(board) or game.win_length != 5:
+        raise ValueError("残局需要 15×15、五连规则")
+    game.board = [row[:] for row in board]
+    game.current_player = BLACK
+    game.winner = EMPTY
+    game.move_count = sum(cell != EMPTY for row in board for cell in row)
+    game.last_move = None
+    game.winning_line = []
+
+
 class GomokuGui(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
@@ -37,8 +58,10 @@ class GomokuGui(tk.Tk):
         self.board_size_var = tk.IntVar(value=15)
         self.win_length_var = tk.IntVar(value=5)
         self.time_limit_var = tk.DoubleVar(value=1.0)
+        self.canvas_size_var = tk.IntVar(value=CANVAS_SIZE)
         self.mode_var = tk.StringVar(value="人机对战")
         self.human_player_var = tk.StringVar(value="黑棋 X")
+        self.puzzle_var = tk.StringVar(value="第 6 关 · 连环冲四")
         self.black_ai_path_var = tk.StringVar(value=str(PROJECT_DIR / "gomoku_ai.py"))
         self.white_ai_path_var = tk.StringVar(value=str(PROJECT_DIR / "random_ai.py"))
         self.status_var = tk.StringVar(value="请设置模式和参数，然后点击“新开一局”。")
@@ -49,6 +72,7 @@ class GomokuGui(tk.Tk):
         self.ai_names: dict[int, str] = {}
         self.last_moves: dict[int, tuple[int, int] | None] = {BLACK: None, WHITE: None}
         self.autoplay = False
+        self.puzzle_mode = False
         self._after_id: str | None = None
 
         self._build_layout()
@@ -63,7 +87,7 @@ class GomokuGui(tk.Tk):
 
         controls = ttk.LabelFrame(root, text="对局设置", padding=8)
         controls.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
-        for column in range(8):
+        for column in range(10):
             controls.columnconfigure(column, weight=1 if column in (5, 7) else 0)
 
         ttk.Label(controls, text="模式").grid(row=0, column=0, sticky="w")
@@ -76,6 +100,8 @@ class GomokuGui(tk.Tk):
         ttk.Spinbox(controls, from_=3, to=15, textvariable=self.win_length_var, width=5).grid(row=0, column=5, sticky="w", padx=(4, 10))
         ttk.Label(controls, text="每步秒数").grid(row=0, column=6, sticky="w")
         ttk.Spinbox(controls, from_=0.05, to=10.0, increment=0.05, textvariable=self.time_limit_var, width=6).grid(row=0, column=7, sticky="w", padx=(4, 10))
+        ttk.Label(controls, text="画布边长").grid(row=0, column=8, sticky="w")
+        ttk.Spinbox(controls, from_=600, to=1300, increment=50, textvariable=self.canvas_size_var, width=6).grid(row=0, column=9, sticky="w", padx=(4, 4))
 
         ttk.Label(controls, text="人类棋色").grid(row=1, column=0, sticky="w", pady=(8, 0))
         self.human_box = ttk.Combobox(controls, textvariable=self.human_player_var, values=("黑棋 X", "白棋 O"), state="readonly", width=10)
@@ -84,23 +110,37 @@ class GomokuGui(tk.Tk):
         self.black_ai_entry = ttk.Entry(controls, textvariable=self.black_ai_path_var, width=45)
         self.black_ai_entry.grid(row=1, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(8, 0))
         ttk.Button(controls, text="选择…", command=lambda: self._choose_ai(self.black_ai_path_var)).grid(row=1, column=6, padx=(0, 8), pady=(8, 0))
-        ttk.Button(controls, text="新开一局", command=self.start_game).grid(row=1, column=7, sticky="e", pady=(8, 0))
+        ttk.Button(controls, text="OpenSpiel MCTS", command=lambda: self._select_open_spiel(self.black_ai_path_var)).grid(row=1, column=7, pady=(8, 0))
+        ttk.Button(controls, text="应用画布", command=self.resize_canvas).grid(row=1, column=8, sticky="e", pady=(8, 0))
+        ttk.Button(controls, text="新开一局", command=self.start_game).grid(row=1, column=9, sticky="e", pady=(8, 0))
 
         ttk.Label(controls, text="白棋 AI").grid(row=2, column=2, sticky="w", pady=(6, 0))
         self.white_ai_entry = ttk.Entry(controls, textvariable=self.white_ai_path_var, width=45)
         self.white_ai_entry.grid(row=2, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(6, 0))
         ttk.Button(controls, text="选择…", command=lambda: self._choose_ai(self.white_ai_path_var)).grid(row=2, column=6, padx=(0, 8), pady=(6, 0))
+        ttk.Button(controls, text="OpenSpiel MCTS", command=lambda: self._select_open_spiel(self.white_ai_path_var)).grid(row=2, column=7, pady=(6, 0))
         button_frame = ttk.Frame(controls)
-        button_frame.grid(row=2, column=7, sticky="e", pady=(6, 0))
+        button_frame.grid(row=2, column=8, columnspan=2, sticky="e", pady=(6, 0))
         self.step_button = ttk.Button(button_frame, text="单步 AI", command=self.step_ai)
         self.step_button.pack(side="left")
         self.auto_button = ttk.Button(button_frame, text="自动运行", command=self.toggle_autoplay)
         self.auto_button.pack(side="left", padx=(6, 0))
+        ttk.Label(controls, text="残局对弈").grid(row=2, column=0, sticky="w", pady=(6, 0))
+        puzzle_values = tuple(
+            f"第 {level} 关 · {puzzle['name']}" for level, puzzle in PUZZLES.items())
+        self.puzzle_box = ttk.Combobox(
+            controls, textvariable=self.puzzle_var, values=puzzle_values,
+            state="readonly", width=18)
+        self.puzzle_box.grid(row=2, column=1, sticky="w", padx=(4, 12), pady=(6, 0))
+        ttk.Button(
+            controls, text="开始残局：你执粉方",
+            command=self.start_puzzle).grid(
+                row=3, column=0, columnspan=2, sticky="w", pady=(6, 0))
 
         board_frame = ttk.LabelFrame(root, text="棋盘：点击空格落子", padding=6)
         board_frame.grid(row=1, column=0, sticky="nsew", padx=(0, 8))
-        self.canvas = tk.Canvas(board_frame, width=CANVAS_SIZE, height=CANVAS_SIZE, bg="#E5B56C", highlightthickness=0)
-        self.canvas.pack(fill="both", expand=True)
+        self.canvas = tk.Canvas(board_frame, width=self.canvas_size_var.get(), height=self.canvas_size_var.get(), bg="#E5B56C", highlightthickness=0)
+        self.canvas.pack()
         self.canvas.bind("<Button-1>", self._on_board_click)
 
         side = ttk.Frame(root)
@@ -123,6 +163,10 @@ class GomokuGui(tk.Tk):
         if path:
             variable.set(path)
 
+    @staticmethod
+    def _select_open_spiel(variable: tk.StringVar) -> None:
+        variable.set(str(OPEN_SPIEL_MCTS_PATH))
+
     def _on_mode_change(self) -> None:
         mode = self.mode_var.get()
         self.human_box.configure(state="readonly" if mode == "人机对战" else "disabled")
@@ -136,11 +180,26 @@ class GomokuGui(tk.Tk):
         validate_gui_config(board_size, win_length, time_limit)
         return board_size, win_length, time_limit
 
+    def resize_canvas(self) -> None:
+        try:
+            canvas_size = int(self.canvas_size_var.get())
+            validate_canvas_size(canvas_size)
+            self.canvas.configure(width=canvas_size, height=canvas_size)
+            self.draw_board()
+            self.status_var.set(f"棋盘画布已调整为 {canvas_size} × {canvas_size} 像素。")
+        except ValueError as exc:
+            messagebox.showerror("画布尺寸无效", str(exc), parent=self)
+
+    def _canvas_extent(self) -> int:
+        """绘制和点击始终使用同一画布边长。"""
+        return int(self.canvas.cget("width"))
+
     def start_game(self) -> None:
         self._cancel_autoplay()
         try:
             board_size, win_length, _time_limit = self._configuration()
             self.game = GomokuGame(board_size, win_length)
+            self.puzzle_mode = False
             self.instances = {}
             self.ai_names = {}
             self.last_moves = {BLACK: None, WHITE: None}
@@ -164,6 +223,35 @@ class GomokuGui(tk.Tk):
                 self.after(100, self.step_ai)
         except (ValueError, FileNotFoundError, ImportError, AttributeError) as exc:
             messagebox.showerror("无法开始", str(exc), parent=self)
+
+    def start_puzzle(self) -> None:
+        """载入用户残局：AI 执蓝方先走，人类执粉方回应。"""
+        self._cancel_autoplay()
+        try:
+            level = int(self.puzzle_var.get().split()[1])
+            self.board_size_var.set(15)
+            self.win_length_var.set(5)
+            self.mode_var.set("人机对战")
+            self.human_player_var.set("白棋 O")
+            self._on_mode_change()
+            self.game = GomokuGame(15, 5)
+            load_puzzle_position(self.game, level)
+            ai_class, ai_name = load_ai(self.black_ai_path_var.get())
+            self.instances = {BLACK: ai_class(BLACK, 15, 5)}
+            self.ai_names = {BLACK: ai_name}
+            self.last_moves = {BLACK: None, WHITE: None}
+            self.puzzle_mode = True
+            self.history.delete(0, tk.END)
+            puzzle = PUZZLES[level]
+            self.debug_var.set(
+                f"第 {level} 关“{puzzle['name']}”已摆好；"
+                f"标注最佳 {puzzle['best']} 个蓝方回合；"
+                f"AI 按上方作业时限运行。")
+            self.draw_board()
+            self._update_status()
+            self.after(120, self.step_ai)
+        except (ValueError, FileNotFoundError, ImportError, AttributeError) as exc:
+            messagebox.showerror("无法载入残局", str(exc), parent=self)
 
     def _current_player_is_ai(self) -> bool:
         return self.game is not None and self.game.current_player in self.instances
@@ -214,7 +302,7 @@ class GomokuGui(tk.Tk):
             elapsed = time.perf_counter() - start
             if board_for_ai != before_call:
                 raise RuntimeError("AI 修改了传入棋盘")
-            if elapsed > time_limit:
+            if getattr(self.instances[player], "enforces_time_limit", True) and elapsed > time_limit:
                 raise RuntimeError(f"AI 超时：{elapsed:.3f}s > {time_limit:.3f}s")
             if not isinstance(move, tuple) or len(move) != 2 or any(type(value) is not int for value in move):
                 raise RuntimeError(f"AI 返回值不符合协议：{move!r}")
@@ -280,13 +368,17 @@ class GomokuGui(tk.Tk):
             self.status_var.set(f"游戏结束：和棋，共 {self.game.move_count} 手。")
         else:
             actor = self.ai_names.get(self.game.current_player, "人类")
-            stone = "黑棋 X" if self.game.current_player == BLACK else "白棋 O"
+            if self.puzzle_mode:
+                stone = "蓝方 AI" if self.game.current_player == BLACK else "粉方（你）"
+            else:
+                stone = "黑棋 X" if self.game.current_player == BLACK else "白棋 O"
             self.status_var.set(f"当前：{stone}（{actor}），第 {self.game.move_count + 1} 手。")
 
     def _canvas_to_move(self, x: int, y: int) -> tuple[int, int] | None:
         if self.game is None:
             return None
-        spacing = (CANVAS_SIZE - 2 * GRID_MARGIN) / (self.game.board_size - 1)
+        canvas_size = self._canvas_extent()
+        spacing = (canvas_size - 2 * GRID_MARGIN) / (self.game.board_size - 1)
         col = round((x - GRID_MARGIN) / spacing)
         row = round((y - GRID_MARGIN) / spacing)
         if not (0 <= row < self.game.board_size and 0 <= col < self.game.board_size):
@@ -300,10 +392,12 @@ class GomokuGui(tk.Tk):
     def draw_board(self) -> None:
         self.canvas.delete("all")
         if self.game is None:
-            self.canvas.create_text(CANVAS_SIZE / 2, CANVAS_SIZE / 2, text="点击“新开一局”开始", font=("Microsoft YaHei", 18), fill="#4A3320")
+            canvas_size = self._canvas_extent()
+            self.canvas.create_text(canvas_size / 2, canvas_size / 2, text="点击“新开一局”开始", font=("Microsoft YaHei", 18), fill="#4A3320")
             return
         board_size = self.game.board_size
-        spacing = (CANVAS_SIZE - 2 * GRID_MARGIN) / (board_size - 1)
+        canvas_size = self._canvas_extent()
+        spacing = (canvas_size - 2 * GRID_MARGIN) / (board_size - 1)
         end = GRID_MARGIN + spacing * (board_size - 1)
         for index in range(board_size):
             position = GRID_MARGIN + index * spacing
@@ -322,8 +416,12 @@ class GomokuGui(tk.Tk):
                 if stone == EMPTY:
                     continue
                 x, y = GRID_MARGIN + col * spacing, GRID_MARGIN + row * spacing
-                color = "#171717" if stone == BLACK else "#F4F0E5"
-                outline = "#000000" if stone == BLACK else "#8B8172"
+                if self.puzzle_mode:
+                    color = "#18CBEA" if stone == BLACK else "#F15C86"
+                    outline = "#087E9C" if stone == BLACK else "#A52851"
+                else:
+                    color = "#171717" if stone == BLACK else "#F4F0E5"
+                    outline = "#000000" if stone == BLACK else "#8B8172"
                 self.canvas.create_oval(x - radius, y - radius, x + radius, y + radius, fill=color, outline=outline, width=2)
         if self.game.winning_line:
             points = []
@@ -338,6 +436,12 @@ class GomokuGui(tk.Tk):
 
 def main() -> None:
     app = GomokuGui()
+    if len(sys.argv) == 3 and sys.argv[1] == "--puzzle":
+        level = int(sys.argv[2])
+        if level not in PUZZLES:
+            raise ValueError(f"未知残局关卡：{level}")
+        app.puzzle_var.set(f"第 {level} 关 · {PUZZLES[level]['name']}")
+        app.after(150, app.start_puzzle)
     app.mainloop()
 
 

@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "base": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+      "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+    },
+    "performance_runner": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\benchmarks\\run_performance.py",
+      "sha256": "8ea4f6dff8f00daf75a67bb5532fac0d9c602753f399d583833cf2929f1a024e"
+    },
+    "fixture": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\ablation_5s.json",
+      "sha256": "c98b29c72c5b93257717a9695f8c65747d523ade2fa0a5f5cce48d0b47501b08"
+    },
+    "tactics_fixture": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\tactics_dev.json",
+      "sha256": "dab4a59a1a495621d4eb2e674a6df1a1da613a207cc90da9a90c24dac97697cd"
+    },
+    "budget_seconds": 5.0,
+    "repeats": 3
+  }
+}

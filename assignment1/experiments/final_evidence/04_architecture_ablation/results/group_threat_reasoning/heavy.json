@@ -1,0 +1,31 @@
+{
+  "target": {
+    "ai": "group-ablation-no-threat-reasoning",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950024399993708,
+    "max_seconds": 4.950024399993708,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950024399993708,
+        "max_seconds": 4.950047999998787,
+        "median_nodes": 4357,
+        "median_tactical_checks": 57463,
+        "median_completed_depth": 5,
+        "median_tt_hits": 46,
+        "median_vct_cache_hits": 0,
+        "median_phase_seconds": {
+          "preprocess": 0.0016842999903019518,
+          "search": 4.917722699989099,
+          "tactical": 0.030527900002198294
+        }
+      }
+    ]
+  }
+}

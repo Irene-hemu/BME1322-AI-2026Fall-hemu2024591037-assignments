@@ -1,0 +1,32 @@
+{
+  "target": {
+    "ai": "group-ablation-basic-move-selection",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.06086030000005849,
+    "max_seconds": 0.06086030000005849,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.06086030000005849,
+        "max_seconds": 0.06939229999261443,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.00036959999124519527,
+          "tactical": 0.03470030000607949,
+          "vct_attack": 0.016901700000744313,
+          "vct_defense": 0.008063999994192272
+        }
+      }
+    ]
+  }
+}

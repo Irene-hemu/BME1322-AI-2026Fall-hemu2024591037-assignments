@@ -1,0 +1,296 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 1.179997343569994e-05,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.032008000009227544,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          1,
+          2
+        ],
+        "elapsed_seconds": 0.037810000008903444,
+        "move": [
+          1,
+          2
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          2
+        ],
+        "proposed_move": [
+          0,
+          2
+        ],
+        "elapsed_seconds": 9.699998190626502e-05,
+        "move": [
+          0,
+          2
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          2
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 5.2799994591623545e-05,
+        "move": [
+          3,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 5,
+      "elapsed_seconds_by_player": {
+        "black": 0.03787459997693077,
+        "white": 0.03210499999113381
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 1
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "players": {
+      "black": "a3-alpha-beta-baseline",
+      "white": "a3-alpha-beta-baseline"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": null,
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 9.09995287656784e-06,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          1,
+          1
+        ],
+        "elapsed_seconds": 0.04021629999624565,
+        "move": [
+          1,
+          1
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          1
+        ],
+        "proposed_move": [
+          1,
+          2
+        ],
+        "elapsed_seconds": 0.045342300029005855,
+        "move": [
+          1,
+          2
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          1,
+          2
+        ],
+        "proposed_move": [
+          0,
+          2
+        ],
+        "elapsed_seconds": 7.529999129474163e-05,
+        "move": [
+          0,
+          2
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "a3-alpha-beta-baseline",
+        "last_opponent_move": [
+          0,
+          2
+        ],
+        "proposed_move": [
+          3,
+          2
+        ],
+        "elapsed_seconds": 4.2199972085654736e-05,
+        "move": [
+          3,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 5,
+      "elapsed_seconds_by_player": {
+        "black": 0.04539359995396808,
+        "white": 0.040291599987540394
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_number": 2
+  }
+]

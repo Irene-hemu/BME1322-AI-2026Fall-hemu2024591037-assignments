@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-10-07T17:48:38.694729+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "48b63d62568e205f190700cb11f44e8f9d812945afba244c092ea78c8f4c1585"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E048_killer_order\\gomoku_ai_without_e048.py",
+    "sha256": "67a4da2c66d457d733108064ca9fc4309cbefa8fe2c9a67283bad4ff242c9bfe"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "87e425660293477aa1abd9fa91122b28fcd972422cebc5f677025148e2eaf169"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1/evaluation/run_iterations.py",
+    "assignment1/gomoku_ai.py",
+    "assignment1/experiments/runs/E048_killer_order/gomoku_ai_without_e048.py",
+    "--output",
+    "assignment1/evaluation/runs/E048_killer_order",
+    "--time",
+    "1.0",
+    "--openings",
+    "1",
+    "--seed",
+    "20261016",
+    "--configs",
+    "7x3,9x4,15x5",
+    "--skip-probes"
+  ],
+  "budget": 1.0,
+  "seed": 20261016,
+  "openings": {
+    "7x3": [
+      {
+        "id": "7x3-r04",
+        "moves": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      }
+    ],
+    "9x4": [
+      {
+        "id": "9x4-r01",
+        "moves": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      }
+    ],
+    "15x5": [
+      {
+        "id": "15x5-r01",
+        "moves": [
+          [
+            10,
+            8
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            11,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

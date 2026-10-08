@@ -1,0 +1,3607 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 7,
+      "win_length": 3
+    },
+    "players": {
+      "black": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+      "white": "gomoku_ai:b6281d89e227"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          0,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          2,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.0008409000001847744,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.00018119998276233673,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.00011110000195913017,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          5
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0009520000021439046,
+        "white": 0.00018119998276233673
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "7x3:7x3-r01:candidate-black",
+    "opening_id": "7x3-r01"
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 7,
+      "win_length": 3
+    },
+    "players": {
+      "black": "gomoku_ai:b6281d89e227",
+      "white": "E034-defensive:gomoku_ai_defensive:01c3db590f22"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          0,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          2,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.0008100999984890223,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          3
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 0.00017780001508072019,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          2
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.00018550001550465822,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          5
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0009956000139936805,
+        "white": 0.00017780001508072019
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "7x3:7x3-r01:candidate-white",
+    "opening_id": "7x3-r01"
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+      "white": "gomoku_ai:b6281d89e227"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.0014608000055886805,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          1,
+          6
+        ],
+        "elapsed_seconds": 0.0004715000104624778,
+        "time_limit_seconds": 1.0,
+        "move": [
+          1,
+          6
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          1,
+          6
+        ],
+        "proposed_move": [
+          5,
+          2
+        ],
+        "elapsed_seconds": 0.00016789999790489674,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0016287000034935772,
+        "white": 0.0004715000104624778
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "9x4:9x4-r01:candidate-black",
+    "opening_id": "9x4-r01"
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 9,
+      "win_length": 4
+    },
+    "players": {
+      "black": "gomoku_ai:b6281d89e227",
+      "white": "E034-defensive:gomoku_ai_defensive:01c3db590f22"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.0014842999808024615,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          5
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          1,
+          6
+        ],
+        "elapsed_seconds": 0.00023400000645779073,
+        "time_limit_seconds": 1.0,
+        "move": [
+          1,
+          6
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          1,
+          6
+        ],
+        "proposed_move": [
+          5,
+          2
+        ],
+        "elapsed_seconds": 0.00013760000001639128,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          2
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0016218999808188528,
+        "white": 0.00023400000645779073
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "9x4:9x4-r01:candidate-white",
+    "opening_id": "9x4-r01"
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "players": {
+      "black": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+      "white": "gomoku_ai:b6281d89e227"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          6
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          8,
+          10
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          9
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          9,
+          9
+        ],
+        "elapsed_seconds": 0.9003241999889724,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          9
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          9
+        ],
+        "proposed_move": [
+          8,
+          8
+        ],
+        "elapsed_seconds": 0.900202699995134,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          8
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          8,
+          8
+        ],
+        "proposed_move": [
+          8,
+          9
+        ],
+        "elapsed_seconds": 0.9004789000027813,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          9
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          9
+        ],
+        "proposed_move": [
+          7,
+          9
+        ],
+        "elapsed_seconds": 0.9003210000228137,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          9
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          9
+        ],
+        "proposed_move": [
+          7,
+          10
+        ],
+        "elapsed_seconds": 0.9003360000206158,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          10
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          10
+        ],
+        "proposed_move": [
+          9,
+          7
+        ],
+        "elapsed_seconds": 0.9003513999923598,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          7
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          7
+        ],
+        "proposed_move": [
+          6,
+          10
+        ],
+        "elapsed_seconds": 0.900254699983634,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          10
+        ]
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          6,
+          10
+        ],
+        "proposed_move": [
+          6,
+          8
+        ],
+        "elapsed_seconds": 0.9002079000056256,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          8
+        ]
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          8
+        ],
+        "proposed_move": [
+          5,
+          7
+        ],
+        "elapsed_seconds": 0.9003520000260323,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          7
+        ]
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          5,
+          7
+        ],
+        "proposed_move": [
+          7,
+          8
+        ],
+        "elapsed_seconds": 0.9002786000201013,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          8
+        ]
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          8
+        ],
+        "proposed_move": [
+          5,
+          8
+        ],
+        "elapsed_seconds": 0.900409399997443,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          8
+        ]
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          5,
+          8
+        ],
+        "proposed_move": [
+          8,
+          11
+        ],
+        "elapsed_seconds": 0.9003354999877047,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          11
+        ]
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          8,
+          11
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 0.9003023999975994,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          6
+        ]
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          9,
+          11
+        ],
+        "elapsed_seconds": 0.9003241999889724,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          11
+        ]
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          11
+        ],
+        "proposed_move": [
+          10,
+          12
+        ],
+        "elapsed_seconds": 0.011431699997046962,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          12
+        ]
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          12
+        ],
+        "proposed_move": [
+          5,
+          9
+        ],
+        "elapsed_seconds": 0.9004195999877993,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          9
+        ]
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          9
+        ],
+        "proposed_move": [
+          9,
+          8
+        ],
+        "elapsed_seconds": 0.900368399976287,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          8
+        ]
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          8
+        ],
+        "proposed_move": [
+          6,
+          11
+        ],
+        "elapsed_seconds": 0.9003587000188418,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          11
+        ]
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          11
+        ],
+        "proposed_move": [
+          7,
+          11
+        ],
+        "elapsed_seconds": 0.9003133000223897,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          11
+        ]
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          11
+        ],
+        "proposed_move": [
+          4,
+          7
+        ],
+        "elapsed_seconds": 0.90042310001445,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          7
+        ]
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          7
+        ],
+        "proposed_move": [
+          7,
+          6
+        ],
+        "elapsed_seconds": 0.9002621999825351,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          6
+        ]
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          6
+        ],
+        "proposed_move": [
+          8,
+          6
+        ],
+        "elapsed_seconds": 0.9002923000080045,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          6
+        ]
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          8,
+          6
+        ],
+        "proposed_move": [
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.900454799993895,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          7
+        ]
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          7
+        ],
+        "proposed_move": [
+          5,
+          5
+        ],
+        "elapsed_seconds": 0.9005002000194509,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          5
+        ]
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          8,
+          7
+        ],
+        "elapsed_seconds": 0.9004317999933846,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          7
+        ]
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          7
+        ],
+        "proposed_move": [
+          10,
+          9
+        ],
+        "elapsed_seconds": 0.9006593000085559,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          9
+        ]
+      },
+      {
+        "ply": 31,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          10,
+          9
+        ],
+        "proposed_move": [
+          4,
+          8
+        ],
+        "elapsed_seconds": 0.9003397000196856,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          8
+        ]
+      },
+      {
+        "ply": 32,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          4,
+          8
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 0.9003312999848276,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          5
+        ]
+      },
+      {
+        "ply": 33,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          10,
+          8
+        ],
+        "elapsed_seconds": 0.9003901999967638,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          8
+        ]
+      },
+      {
+        "ply": 34,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          8
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.900334500009194,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          5
+        ]
+      },
+      {
+        "ply": 35,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          8,
+          5
+        ],
+        "elapsed_seconds": 0.9004938000289258,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          5
+        ]
+      },
+      {
+        "ply": 36,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          5
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.9008566999982577,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          6
+        ]
+      },
+      {
+        "ply": 37,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.9005600000091363,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          4
+        ]
+      },
+      {
+        "ply": 38,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          9,
+          10
+        ],
+        "elapsed_seconds": 0.9003302000055555,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          10
+        ]
+      },
+      {
+        "ply": 39,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          10
+        ],
+        "proposed_move": [
+          11,
+          8
+        ],
+        "elapsed_seconds": 0.9004175000009127,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          8
+        ]
+      },
+      {
+        "ply": 40,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          8
+        ],
+        "proposed_move": [
+          10,
+          7
+        ],
+        "elapsed_seconds": 0.9005494000157341,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          7
+        ]
+      },
+      {
+        "ply": 41,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          10,
+          7
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 0.9005646000150591,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          5
+        ]
+      },
+      {
+        "ply": 42,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          5,
+          10
+        ],
+        "elapsed_seconds": 0.9003472000185866,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          10
+        ]
+      },
+      {
+        "ply": 43,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          10
+        ],
+        "proposed_move": [
+          7,
+          12
+        ],
+        "elapsed_seconds": 0.9003219000005629,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          12
+        ]
+      },
+      {
+        "ply": 44,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          12
+        ],
+        "proposed_move": [
+          12,
+          8
+        ],
+        "elapsed_seconds": 0.9003159000130836,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          8
+        ]
+      },
+      {
+        "ply": 45,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          12,
+          8
+        ],
+        "proposed_move": [
+          8,
+          12
+        ],
+        "elapsed_seconds": 0.9003211999952327,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          12
+        ]
+      },
+      {
+        "ply": 46,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          12
+        ],
+        "proposed_move": [
+          9,
+          12
+        ],
+        "elapsed_seconds": 0.9003674999985378,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          12
+        ]
+      },
+      {
+        "ply": 47,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          12
+        ],
+        "proposed_move": [
+          10,
+          10
+        ],
+        "elapsed_seconds": 0.9003094999934547,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          10
+        ]
+      },
+      {
+        "ply": 48,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          10
+        ],
+        "proposed_move": [
+          9,
+          13
+        ],
+        "elapsed_seconds": 0.9002875000005588,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          13
+        ]
+      },
+      {
+        "ply": 49,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          13
+        ],
+        "proposed_move": [
+          9,
+          14
+        ],
+        "elapsed_seconds": 0.006362700019963086,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          14
+        ]
+      },
+      {
+        "ply": 50,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          14
+        ],
+        "proposed_move": [
+          3,
+          9
+        ],
+        "elapsed_seconds": 0.9003181000007316,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          9
+        ]
+      },
+      {
+        "ply": 51,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          3,
+          9
+        ],
+        "proposed_move": [
+          11,
+          7
+        ],
+        "elapsed_seconds": 0.9004698999924585,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          7
+        ]
+      },
+      {
+        "ply": 52,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          7
+        ],
+        "proposed_move": [
+          12,
+          6
+        ],
+        "elapsed_seconds": 0.900655099976575,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          6
+        ]
+      },
+      {
+        "ply": 53,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          12,
+          6
+        ],
+        "proposed_move": [
+          11,
+          6
+        ],
+        "elapsed_seconds": 0.900375700002769,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          6
+        ]
+      },
+      {
+        "ply": 54,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          6
+        ],
+        "proposed_move": [
+          11,
+          5
+        ],
+        "elapsed_seconds": 0.9004038000130095,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          5
+        ]
+      },
+      {
+        "ply": 55,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          11,
+          5
+        ],
+        "proposed_move": [
+          10,
+          6
+        ],
+        "elapsed_seconds": 0.010311299993190914,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          6
+        ]
+      },
+      {
+        "ply": 56,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          6
+        ],
+        "proposed_move": [
+          12,
+          7
+        ],
+        "elapsed_seconds": 0.9005304000165779,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          7
+        ]
+      },
+      {
+        "ply": 57,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          12,
+          7
+        ],
+        "proposed_move": [
+          12,
+          9
+        ],
+        "elapsed_seconds": 0.9002946999971755,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          9
+        ]
+      },
+      {
+        "ply": 58,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          12,
+          9
+        ],
+        "proposed_move": [
+          9,
+          5
+        ],
+        "elapsed_seconds": 0.9003318999893963,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          5
+        ]
+      },
+      {
+        "ply": 59,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          5
+        ],
+        "proposed_move": [
+          10,
+          5
+        ],
+        "elapsed_seconds": 0.9003035000059754,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          5
+        ]
+      },
+      {
+        "ply": 60,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          5
+        ],
+        "proposed_move": [
+          10,
+          4
+        ],
+        "elapsed_seconds": 0.9002567999996245,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          4
+        ]
+      },
+      {
+        "ply": 61,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          10,
+          4
+        ],
+        "proposed_move": [
+          9,
+          3
+        ],
+        "elapsed_seconds": 0.9005430999968667,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          3
+        ]
+      },
+      {
+        "ply": 62,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          3
+        ],
+        "proposed_move": [
+          9,
+          4
+        ],
+        "elapsed_seconds": 0.900461000012001,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          4
+        ]
+      },
+      {
+        "ply": 63,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          4
+        ],
+        "proposed_move": [
+          13,
+          7
+        ],
+        "elapsed_seconds": 0.9003293999994639,
+        "time_limit_seconds": 1.0,
+        "move": [
+          13,
+          7
+        ]
+      },
+      {
+        "ply": 64,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          13,
+          7
+        ],
+        "proposed_move": [
+          11,
+          4
+        ],
+        "elapsed_seconds": 0.9005241999984719,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          4
+        ]
+      },
+      {
+        "ply": 65,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          11,
+          4
+        ],
+        "proposed_move": [
+          12,
+          4
+        ],
+        "elapsed_seconds": 0.9004817999957595,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          4
+        ]
+      },
+      {
+        "ply": 66,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          12,
+          4
+        ],
+        "proposed_move": [
+          4,
+          9
+        ],
+        "elapsed_seconds": 0.9003942000272218,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          9
+        ]
+      },
+      {
+        "ply": 67,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          9
+        ],
+        "proposed_move": [
+          11,
+          3
+        ],
+        "elapsed_seconds": 0.9003590999927837,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          3
+        ]
+      },
+      {
+        "ply": 68,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          3
+        ],
+        "proposed_move": [
+          3,
+          8
+        ],
+        "elapsed_seconds": 0.9004874000092968,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          8
+        ]
+      },
+      {
+        "ply": 69,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          3,
+          8
+        ],
+        "proposed_move": [
+          2,
+          7
+        ],
+        "elapsed_seconds": 0.01418929998180829,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          7
+        ]
+      },
+      {
+        "ply": 70,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          2,
+          7
+        ],
+        "proposed_move": [
+          3,
+          10
+        ],
+        "elapsed_seconds": 0.9004576999868732,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          10
+        ]
+      },
+      {
+        "ply": 71,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          3,
+          10
+        ],
+        "proposed_move": [
+          3,
+          11
+        ],
+        "elapsed_seconds": 0.9003344000084326,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          11
+        ]
+      },
+      {
+        "ply": 72,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          3,
+          11
+        ],
+        "proposed_move": [
+          4,
+          10
+        ],
+        "elapsed_seconds": 0.9003502999839839,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          10
+        ]
+      },
+      {
+        "ply": 73,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          10
+        ],
+        "proposed_move": [
+          7,
+          13
+        ],
+        "elapsed_seconds": 0.9003727000090294,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          13
+        ]
+      },
+      {
+        "ply": 74,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          13
+        ],
+        "proposed_move": [
+          7,
+          14
+        ],
+        "elapsed_seconds": 0.00922300000092946,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          14
+        ]
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          14
+        ],
+        "proposed_move": [
+          11,
+          9
+        ],
+        "elapsed_seconds": 0.8293150000099558,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          9
+        ]
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          9
+        ],
+        "proposed_move": [
+          11,
+          10
+        ],
+        "elapsed_seconds": 0.0048248000093735754,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          10
+        ]
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          11,
+          10
+        ],
+        "proposed_move": [
+          2,
+          9
+        ],
+        "elapsed_seconds": 0.3654155999829527,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          9
+        ]
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          2,
+          9
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 0.18592330001411028,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          7
+        ]
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.004436799994437024,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          6
+        ]
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          2,
+          8
+        ],
+        "elapsed_seconds": 0.05929859998286702,
+        "time_limit_seconds": 1.0,
+        "move": [
+          2,
+          8
+        ]
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          2,
+          8
+        ],
+        "proposed_move": [
+          1,
+          9
+        ],
+        "elapsed_seconds": 0.013707700010854751,
+        "time_limit_seconds": 1.0,
+        "move": [
+          1,
+          9
+        ]
+      },
+      {
+        "ply": 82,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          1,
+          9
+        ],
+        "proposed_move": [
+          5,
+          11
+        ],
+        "elapsed_seconds": 0.007660100003704429,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          11
+        ]
+      },
+      {
+        "ply": 83,
+        "player": 1,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          11
+        ],
+        "proposed_move": [
+          1,
+          7
+        ],
+        "elapsed_seconds": 0.0013838000013493001,
+        "time_limit_seconds": 1.0,
+        "move": [
+          1,
+          7
+        ]
+      },
+      {
+        "ply": 84,
+        "player": 2,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          1,
+          7
+        ],
+        "proposed_move": [
+          6,
+          12
+        ],
+        "elapsed_seconds": 0.0008227000071201473,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          12
+        ]
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 84,
+      "elapsed_seconds_by_player": {
+        "black": 29.168424700037576,
+        "white": 30.881318100146018
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "15x5:15x5-r01:candidate-black",
+    "opening_id": "15x5-r01"
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "players": {
+      "black": "gomoku_ai:b6281d89e227",
+      "white": "E034-defensive:gomoku_ai_defensive:01c3db590f22"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          6
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          8,
+          10
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          9
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          9,
+          9
+        ],
+        "elapsed_seconds": 0.900222099997336,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          9
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          9,
+          9
+        ],
+        "proposed_move": [
+          8,
+          8
+        ],
+        "elapsed_seconds": 0.9004891000222415,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          8
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          8
+        ],
+        "proposed_move": [
+          8,
+          9
+        ],
+        "elapsed_seconds": 0.9003639000002295,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          9
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          8,
+          9
+        ],
+        "proposed_move": [
+          7,
+          9
+        ],
+        "elapsed_seconds": 0.9003645000047982,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          9
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          7,
+          9
+        ],
+        "proposed_move": [
+          7,
+          10
+        ],
+        "elapsed_seconds": 0.9002994000038598,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          10
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          10
+        ],
+        "proposed_move": [
+          9,
+          7
+        ],
+        "elapsed_seconds": 0.9003581000142731,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          7
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          7
+        ],
+        "proposed_move": [
+          6,
+          10
+        ],
+        "elapsed_seconds": 0.9004141000041272,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          10
+        ]
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          6,
+          10
+        ],
+        "proposed_move": [
+          6,
+          8
+        ],
+        "elapsed_seconds": 0.9002496000030078,
+        "time_limit_seconds": 1.0,
+        "move": [
+          6,
+          8
+        ]
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          6,
+          8
+        ],
+        "proposed_move": [
+          5,
+          7
+        ],
+        "elapsed_seconds": 0.9003400999936275,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          7
+        ]
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          7
+        ],
+        "proposed_move": [
+          10,
+          6
+        ],
+        "elapsed_seconds": 0.9003116000094451,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          6
+        ]
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          6
+        ],
+        "proposed_move": [
+          11,
+          5
+        ],
+        "elapsed_seconds": 0.009748699987540022,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          5
+        ]
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          11,
+          5
+        ],
+        "proposed_move": [
+          9,
+          11
+        ],
+        "elapsed_seconds": 0.9003750999982003,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          11
+        ]
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          11
+        ],
+        "proposed_move": [
+          10,
+          12
+        ],
+        "elapsed_seconds": 0.010314100014511496,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          12
+        ]
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          10,
+          12
+        ],
+        "proposed_move": [
+          10,
+          7
+        ],
+        "elapsed_seconds": 0.9002245999872684,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          7
+        ]
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          7
+        ],
+        "proposed_move": [
+          5,
+          8
+        ],
+        "elapsed_seconds": 0.900261100003263,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          8
+        ]
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          8
+        ],
+        "proposed_move": [
+          8,
+          7
+        ],
+        "elapsed_seconds": 0.9002916000026744,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          7
+        ]
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          8,
+          7
+        ],
+        "proposed_move": [
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.014326000004075468,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          7
+        ]
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          7
+        ],
+        "proposed_move": [
+          11,
+          7
+        ],
+        "elapsed_seconds": 0.9003585999889765,
+        "time_limit_seconds": 1.0,
+        "move": [
+          11,
+          7
+        ]
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          11,
+          7
+        ],
+        "proposed_move": [
+          12,
+          7
+        ],
+        "elapsed_seconds": 0.01248249999480322,
+        "time_limit_seconds": 1.0,
+        "move": [
+          12,
+          7
+        ]
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          12,
+          7
+        ],
+        "proposed_move": [
+          4,
+          7
+        ],
+        "elapsed_seconds": 0.9003694000130054,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          7
+        ]
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          4,
+          7
+        ],
+        "proposed_move": [
+          8,
+          11
+        ],
+        "elapsed_seconds": 0.11337030000868253,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          11
+        ]
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          8,
+          11
+        ],
+        "proposed_move": [
+          9,
+          12
+        ],
+        "elapsed_seconds": 0.007213199976831675,
+        "time_limit_seconds": 1.0,
+        "move": [
+          9,
+          12
+        ]
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          9,
+          12
+        ],
+        "proposed_move": [
+          5,
+          9
+        ],
+        "elapsed_seconds": 0.07208519999403507,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          9
+        ]
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          9
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 0.21753920000628568,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          6
+        ]
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          5,
+          10
+        ],
+        "elapsed_seconds": 0.13970279999193735,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          10
+        ]
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          5,
+          10
+        ],
+        "proposed_move": [
+          5,
+          11
+        ],
+        "elapsed_seconds": 0.006217199988896027,
+        "time_limit_seconds": 1.0,
+        "move": [
+          5,
+          11
+        ]
+      },
+      {
+        "ply": 31,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          5,
+          11
+        ],
+        "proposed_move": [
+          4,
+          10
+        ],
+        "elapsed_seconds": 0.08632259999285452,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          10
+        ]
+      },
+      {
+        "ply": 32,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          10
+        ],
+        "proposed_move": [
+          3,
+          10
+        ],
+        "elapsed_seconds": 0.006281700014369562,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          10
+        ]
+      },
+      {
+        "ply": 33,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          3,
+          10
+        ],
+        "proposed_move": [
+          4,
+          8
+        ],
+        "elapsed_seconds": 0.051246299990452826,
+        "time_limit_seconds": 1.0,
+        "move": [
+          4,
+          8
+        ]
+      },
+      {
+        "ply": 34,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          4,
+          8
+        ],
+        "proposed_move": [
+          10,
+          8
+        ],
+        "elapsed_seconds": 0.15921899999375455,
+        "time_limit_seconds": 1.0,
+        "move": [
+          10,
+          8
+        ]
+      },
+      {
+        "ply": 35,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          10,
+          8
+        ],
+        "proposed_move": [
+          7,
+          11
+        ],
+        "elapsed_seconds": 0.004593599995132536,
+        "time_limit_seconds": 1.0,
+        "move": [
+          7,
+          11
+        ]
+      },
+      {
+        "ply": 36,
+        "player": 2,
+        "player_id": "E034-defensive:gomoku_ai_defensive:01c3db590f22",
+        "last_opponent_move": [
+          7,
+          11
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 0.0009372000058647245,
+        "time_limit_seconds": 1.0,
+        "move": [
+          3,
+          7
+        ]
+      },
+      {
+        "ply": 37,
+        "player": 1,
+        "player_id": "gomoku_ai:b6281d89e227",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          8,
+          12
+        ],
+        "elapsed_seconds": 0.0004963999963365495,
+        "time_limit_seconds": 1.0,
+        "move": [
+          8,
+          12
+        ]
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 37,
+      "elapsed_seconds_by_player": {
+        "black": 5.916589199972805,
+        "white": 9.400799700029893
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "evaluation_game_id": "15x5:15x5-r01:candidate-white",
+    "opening_id": "15x5-r01"
+  }
+]

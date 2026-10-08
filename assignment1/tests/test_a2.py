@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,6 +17,33 @@ from benchmarks.match_runner import play_match, replay_record  # noqa: E402
 
 
 class MatchRecordTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("pyspiel"), "未安装可选依赖 open_spiel")
+    def test_open_spiel_mcts_adapter_returns_legal_move(self):
+        ai_class, name = load_ai(PROJECT_DIR / "evaluation" / "external" / "open_spiel_mcts_ai.py")
+        ai = ai_class(2, 5, 3)
+        board = [[0] * 5 for _ in range(5)]
+        board[2][2] = 1
+        move = ai.get_move(board, (2, 2), 1.0)
+        self.assertEqual(name, "OpenSpiel MCTS（外部）")
+        self.assertTrue(0 <= move[0] < 5 and 0 <= move[1] < 5)
+        self.assertEqual(board[move[0]][move[1]], 0)
+
+    def test_external_ai_can_import_sibling_module(self):
+        with tempfile.TemporaryDirectory() as directory:
+            external_dir = Path(directory)
+            (external_dir / "helper.py").write_text("MOVE = (0, 0)\n", encoding="utf-8")
+            (external_dir / "external_ai.py").write_text(
+                "from helper import MOVE\n"
+                "NAME = 'external-with-helper'\n"
+                "class GomokuAI:\n"
+                "    def __init__(self, player_id, board_size, win_length): pass\n"
+                "    def get_move(self, board, last_opponent_move, time_limit): return MOVE\n",
+                encoding="utf-8",
+            )
+            ai_class, name = load_ai(external_dir / "external_ai.py")
+            self.assertEqual(name, "external-with-helper")
+            self.assertEqual(ai_class(1, 5, 3).get_move([[0] * 5 for _ in range(5)], None, 1.0), (0, 0))
+
     def test_match_record_replays_to_same_result(self):
         records = play_match(
             PROJECT_DIR / "benchmarks" / "opponents" / "tactical_baseline.py",

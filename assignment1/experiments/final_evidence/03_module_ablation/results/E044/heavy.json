@@ -1,0 +1,25 @@
+{
+  "target": {
+    "ai": "ablation-global-win-scan",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.950040900002932,
+    "max_seconds": 4.950040900002932,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.950040900002932,
+        "max_seconds": 4.95005300000048,
+        "median_nodes": 2116,
+        "median_tactical_checks": 24265,
+        "median_completed_depth": 4,
+        "median_tt_hits": 1
+      }
+    ]
+  }
+}

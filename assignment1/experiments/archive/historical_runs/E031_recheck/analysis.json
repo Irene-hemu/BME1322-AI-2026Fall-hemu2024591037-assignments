@@ -1,0 +1,1181 @@
+{
+  "second_game_matches_previous_prefix": true,
+  "games": [
+    {
+      "name": "recheck_1_ai_white_black_win_27",
+      "plies": 27,
+      "ai_color": 2,
+      "first_win": [
+        27,
+        1
+      ],
+      "first_opponent_vct": {
+        "after_ply": 9,
+        "proved": true,
+        "root": [
+          5,
+          9
+        ],
+        "timed_out": false,
+        "seconds": 0.001096
+      },
+      "decisions": [
+        {
+          "ply": 2,
+          "recorded": [
+            6,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 4,
+            "nodes": 1058,
+            "seconds": 0.900026
+          },
+          "without_vct": {
+            "move": [
+              6,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 4,
+            "nodes": 1084,
+            "seconds": 0.900026
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.000679
+          }
+        },
+        {
+          "ply": 4,
+          "recorded": [
+            5,
+            7
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 1029,
+            "seconds": 0.900016
+          },
+          "without_vct": {
+            "move": [
+              5,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 1032,
+            "seconds": 0.900042
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.008139
+          }
+        },
+        {
+          "ply": 6,
+          "recorded": [
+            7,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              7,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 687,
+            "seconds": 0.900017
+          },
+          "without_vct": {
+            "move": [
+              7,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 609,
+            "seconds": 0.900047
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.04091
+          }
+        },
+        {
+          "ply": 8,
+          "recorded": [
+            4,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 650,
+            "seconds": 0.900016
+          },
+          "without_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 611,
+            "seconds": 0.900024
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.150049
+          }
+        },
+        {
+          "ply": 10,
+          "recorded": [
+            5,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 4,
+            "nodes": 423,
+            "seconds": 0.900017
+          },
+          "without_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 4,
+            "nodes": 452,
+            "seconds": 0.900029
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              5,
+              9
+            ],
+            "timed_out": false,
+            "seconds": 0.001096
+          }
+        },
+        {
+          "ply": 12,
+          "recorded": [
+            5,
+            9
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              9
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 425,
+            "seconds": 0.90004
+          },
+          "without_vct": {
+            "move": [
+              5,
+              9
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 394,
+            "seconds": 0.900032
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              5,
+              9
+            ],
+            "timed_out": false,
+            "seconds": 0.000999
+          }
+        },
+        {
+          "ply": 14,
+          "recorded": [
+            4,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 267,
+            "seconds": 0.900036
+          },
+          "without_vct": {
+            "move": [
+              4,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 267,
+            "seconds": 0.900112
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.150456
+          }
+        },
+        {
+          "ply": 16,
+          "recorded": [
+            10,
+            4
+          ],
+          "with_vct": {
+            "move": [
+              10,
+              4
+            ],
+            "reason": "封堵对手一步获胜",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.007963
+          },
+          "without_vct": {
+            "move": [
+              10,
+              4
+            ],
+            "reason": "封堵对手一步获胜",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.009526
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              10,
+              4
+            ],
+            "timed_out": false,
+            "seconds": 0.000161
+          }
+        },
+        {
+          "ply": 18,
+          "recorded": [
+            3,
+            9
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 2,
+            "nodes": 168,
+            "seconds": 0.90002
+          },
+          "without_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 2,
+            "nodes": 168,
+            "seconds": 0.90002
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              6,
+              4
+            ],
+            "timed_out": false,
+            "seconds": 0.001131
+          }
+        },
+        {
+          "ply": 20,
+          "recorded": [
+            10,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 2,
+            "nodes": 186,
+            "seconds": 0.900033
+          },
+          "without_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 2,
+            "nodes": 186,
+            "seconds": 0.900024
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              6,
+              4
+            ],
+            "timed_out": false,
+            "seconds": 0.001377
+          }
+        },
+        {
+          "ply": 22,
+          "recorded": [
+            8,
+            5
+          ],
+          "with_vct": {
+            "move": [
+              8,
+              5
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 185,
+            "seconds": 0.900028
+          },
+          "without_vct": {
+            "move": [
+              8,
+              5
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 185,
+            "seconds": 0.900024
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              8,
+              7
+            ],
+            "timed_out": false,
+            "seconds": 0.002415
+          }
+        },
+        {
+          "ply": 24,
+          "recorded": [
+            7,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              7,
+              8
+            ],
+            "reason": "封堵对手一步获胜",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.0072
+          },
+          "without_vct": {
+            "move": [
+              7,
+              8
+            ],
+            "reason": "封堵对手一步获胜",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.010367
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              7,
+              8
+            ],
+            "timed_out": false,
+            "seconds": 0.000132
+          }
+        },
+        {
+          "ply": 26,
+          "recorded": [
+            9,
+            4
+          ],
+          "with_vct": {
+            "move": [
+              9,
+              4
+            ],
+            "reason": "对手双威胁已形成，只能封堵一端",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.000435
+          },
+          "without_vct": {
+            "move": [
+              9,
+              4
+            ],
+            "reason": "对手双威胁已形成，只能封堵一端",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.000906
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              4
+            ],
+            "timed_out": false,
+            "seconds": 0.000129
+          }
+        }
+      ]
+    },
+    {
+      "name": "recheck_2_ai_black_prefix_39",
+      "plies": 39,
+      "ai_color": 1,
+      "first_win": null,
+      "first_opponent_vct": {
+        "after_ply": 24,
+        "proved": true,
+        "root": [
+          8,
+          5
+        ],
+        "timed_out": false,
+        "seconds": 0.059322
+      },
+      "decisions": [
+        {
+          "ply": 1,
+          "recorded": [
+            7,
+            7
+          ],
+          "with_vct": {
+            "move": [
+              7,
+              7
+            ],
+            "reason": "开局中心启发式",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 8.9e-05
+          },
+          "without_vct": {
+            "move": [
+              7,
+              7
+            ],
+            "reason": "开局中心启发式",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 9.5e-05
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.001386
+          }
+        },
+        {
+          "ply": 3,
+          "recorded": [
+            5,
+            7
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 4,
+            "nodes": 983,
+            "seconds": 0.90002
+          },
+          "without_vct": {
+            "move": [
+              5,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 928,
+            "seconds": 0.900026
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.001654
+          }
+        },
+        {
+          "ply": 5,
+          "recorded": [
+            5,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 740,
+            "seconds": 0.900021
+          },
+          "without_vct": {
+            "move": [
+              5,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 949,
+            "seconds": 0.900021
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.012957
+          }
+        },
+        {
+          "ply": 7,
+          "recorded": [
+            6,
+            5
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              5
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 796,
+            "seconds": 0.900037
+          },
+          "without_vct": {
+            "move": [
+              6,
+              5
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 3,
+            "nodes": 685,
+            "seconds": 0.900045
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.008077
+          }
+        },
+        {
+          "ply": 9,
+          "recorded": [
+            4,
+            7
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 524,
+            "seconds": 0.900033
+          },
+          "without_vct": {
+            "move": [
+              4,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 538,
+            "seconds": 0.900023
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.082103
+          }
+        },
+        {
+          "ply": 11,
+          "recorded": [
+            7,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              7,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 448,
+            "seconds": 0.90002
+          },
+          "without_vct": {
+            "move": [
+              7,
+              6
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 542,
+            "seconds": 0.90002
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.082466
+          }
+        },
+        {
+          "ply": 13,
+          "recorded": [
+            7,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              7,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 595,
+            "seconds": 0.900025
+          },
+          "without_vct": {
+            "move": [
+              7,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 656,
+            "seconds": 0.900026
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.053384
+          }
+        },
+        {
+          "ply": 15,
+          "recorded": [
+            6,
+            4
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 406,
+            "seconds": 0.900026
+          },
+          "without_vct": {
+            "move": [
+              6,
+              4
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 418,
+            "seconds": 0.900022
+          },
+          "opponent_vct_before_move": {
+            "proved": false,
+            "root": null,
+            "timed_out": false,
+            "seconds": 0.092376
+          }
+        },
+        {
+          "ply": 17,
+          "recorded": [
+            5,
+            9
+          ],
+          "with_vct": {
+            "move": [
+              5,
+              9
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 314,
+            "seconds": 0.900019
+          },
+          "without_vct": {
+            "move": [
+              5,
+              9
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 320,
+            "seconds": 0.900035
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.150062
+          }
+        },
+        {
+          "ply": 19,
+          "recorded": [
+            6,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 277,
+            "seconds": 0.900035
+          },
+          "without_vct": {
+            "move": [
+              6,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 303,
+            "seconds": 0.900019
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.150481
+          }
+        },
+        {
+          "ply": 21,
+          "recorded": [
+            3,
+            7
+          ],
+          "with_vct": {
+            "move": [
+              3,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 1,
+            "nodes": 120,
+            "seconds": 0.900052
+          },
+          "without_vct": {
+            "move": [
+              3,
+              7
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 1,
+            "nodes": 122,
+            "seconds": 0.900021
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.15005
+          }
+        },
+        {
+          "ply": 23,
+          "recorded": [
+            4,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 172,
+            "seconds": 0.900023
+          },
+          "without_vct": {
+            "move": [
+              4,
+              8
+            ],
+            "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+            "depth": 2,
+            "nodes": 203,
+            "seconds": 0.900022
+          },
+          "opponent_vct_before_move": {
+            "proved": null,
+            "root": null,
+            "timed_out": true,
+            "seconds": 0.150045
+          }
+        },
+        {
+          "ply": 25,
+          "recorded": [
+            4,
+            5
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              5
+            ],
+            "reason": "战术预检预算用尽，继续主搜索",
+            "depth": 1,
+            "nodes": 55,
+            "seconds": 0.900025
+          },
+          "without_vct": {
+            "move": [
+              4,
+              5
+            ],
+            "reason": "战术预检预算用尽，继续主搜索",
+            "depth": 1,
+            "nodes": 59,
+            "seconds": 0.900036
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              8,
+              5
+            ],
+            "timed_out": false,
+            "seconds": 0.059322
+          }
+        },
+        {
+          "ply": 27,
+          "recorded": [
+            3,
+            8
+          ],
+          "with_vct": {
+            "move": [
+              3,
+              8
+            ],
+            "reason": "VCT 强制攻击",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.307711
+          },
+          "without_vct": {
+            "move": [
+              9,
+              6
+            ],
+            "reason": "战术预检预算用尽，继续主搜索",
+            "depth": 1,
+            "nodes": 62,
+            "seconds": 0.900022
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              6
+            ],
+            "timed_out": false,
+            "seconds": 0.001637
+          }
+        },
+        {
+          "ply": 29,
+          "recorded": [
+            4,
+            10
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              10
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 2,
+            "nodes": 167,
+            "seconds": 0.900023
+          },
+          "without_vct": {
+            "move": [
+              9,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 1,
+            "nodes": 70,
+            "seconds": 0.900018
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              6
+            ],
+            "timed_out": false,
+            "seconds": 0.001119
+          }
+        },
+        {
+          "ply": 31,
+          "recorded": [
+            2,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              2,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 304,
+            "seconds": 0.90002
+          },
+          "without_vct": {
+            "move": [
+              2,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 293,
+            "seconds": 0.900025
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              6
+            ],
+            "timed_out": false,
+            "seconds": 0.001095
+          }
+        },
+        {
+          "ply": 33,
+          "recorded": [
+            4,
+            9
+          ],
+          "with_vct": {
+            "move": [
+              4,
+              9
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 366,
+            "seconds": 0.900042
+          },
+          "without_vct": {
+            "move": [
+              4,
+              9
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 390,
+            "seconds": 0.900022
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              6
+            ],
+            "timed_out": false,
+            "seconds": 0.001282
+          }
+        },
+        {
+          "ply": 35,
+          "recorded": [
+            9,
+            6
+          ],
+          "with_vct": {
+            "move": [
+              9,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 94,
+            "seconds": 0.164908
+          },
+          "without_vct": {
+            "move": [
+              9,
+              6
+            ],
+            "reason": "防止对手双威胁",
+            "depth": 3,
+            "nodes": 94,
+            "seconds": 0.173286
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              9,
+              6
+            ],
+            "timed_out": false,
+            "seconds": 0.001142
+          }
+        },
+        {
+          "ply": 37,
+          "recorded": [
+            6,
+            11
+          ],
+          "with_vct": {
+            "move": [
+              6,
+              11
+            ],
+            "reason": "候选范围内未找到完全防守",
+            "depth": 1,
+            "nodes": 36,
+            "seconds": 0.169606
+          },
+          "without_vct": {
+            "move": [
+              6,
+              11
+            ],
+            "reason": "候选范围内未找到完全防守",
+            "depth": 1,
+            "nodes": 36,
+            "seconds": 0.087122
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              6,
+              11
+            ],
+            "timed_out": false,
+            "seconds": 0.001114
+          }
+        },
+        {
+          "ply": 39,
+          "recorded": [
+            3,
+            13
+          ],
+          "with_vct": {
+            "move": [
+              3,
+              13
+            ],
+            "reason": "对手双威胁已形成，只能封堵一端",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.00066
+          },
+          "without_vct": {
+            "move": [
+              3,
+              13
+            ],
+            "reason": "对手双威胁已形成，只能封堵一端",
+            "depth": 0,
+            "nodes": 0,
+            "seconds": 0.000572
+          },
+          "opponent_vct_before_move": {
+            "proved": true,
+            "root": [
+              3,
+              13
+            ],
+            "timed_out": false,
+            "seconds": 0.00011
+          }
+        }
+      ]
+    }
+  ]
+}

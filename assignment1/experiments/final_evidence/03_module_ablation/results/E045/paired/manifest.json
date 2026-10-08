@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-10-08T10:57:21.044106+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E045_vct_transposition\\current_ablation_5s.py",
+    "sha256": "c1fecce87c982bbf1c3ac9716cc854ec701ba5f36171c9ba6b0e82ab89ceb9ee"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "7368b9160e47cc346a5a1a66a3bb76c9ddd22505b43800bb177fd397429c0cf7"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E045_vct_transposition\\current_ablation_5s.py",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "--output",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\unified_5s_ablation\\E045\\paired",
+    "--time",
+    "5.0",
+    "--openings",
+    "1",
+    "--seed",
+    "20261012",
+    "--configs",
+    "7x3,9x4",
+    "--skip-probes"
+  ],
+  "budget": 5.0,
+  "seed": 20261012,
+  "openings": {
+    "7x3": [
+      {
+        "id": "7x3-empty-01",
+        "moves": []
+      }
+    ],
+    "9x4": [
+      {
+        "id": "9x4-r02",
+        "moves": [
+          [
+            5,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

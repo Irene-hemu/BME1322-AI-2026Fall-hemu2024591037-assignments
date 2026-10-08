@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "id": "E045",
+    "source": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E045_vct_transposition\\current_ablation_5s.py",
+      "sha256": "c1fecce87c982bbf1c3ac9716cc854ec701ba5f36171c9ba6b0e82ab89ceb9ee"
+    },
+    "runner": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+      "sha256": "7368b9160e47cc346a5a1a66a3bb76c9ddd22505b43800bb177fd397429c0cf7"
+    },
+    "fixture": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\ablation_5s.json",
+      "sha256": "c98b29c72c5b93257717a9695f8c65747d523ade2fa0a5f5cce48d0b47501b08"
+    },
+    "seed": 20261012,
+    "budget_seconds": 5.0,
+    "openings": 1,
+    "configs": [
+      "7x3",
+      "9x4"
+    ],
+    "toggle": "vct_transposition"
+  },
+  "expected_outputs": "preserve completed hash-matching paired result"
+}

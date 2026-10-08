@@ -1,0 +1,37 @@
+{
+  "probes": {},
+  "by_config": {
+    "7x3": {
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 5,
+      "candidate_calls": 5,
+      "mean_seconds": 0.001732599997194484,
+      "p95_seconds": 0.007536499993875623,
+      "max_seconds": 0.007536499993875623,
+      "mean_depth": 0.2,
+      "zero_depth_calls": 4,
+      "violations": [],
+      "unique_transcripts": 1
+    },
+    "9x4": {
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 14,
+      "candidate_calls": 10,
+      "mean_seconds": 0.24772755000012694,
+      "p95_seconds": 1.415485700010322,
+      "max_seconds": 1.415485700010322,
+      "mean_depth": 1.9,
+      "zero_depth_calls": 6,
+      "violations": [],
+      "unique_transcripts": 1
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "target": {
+    "ai": "vct-and-or-search",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.07529100000101607,
+    "max_seconds": 0.07529100000101607,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.07529100000101607,
+        "max_seconds": 0.07544219998817425,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.0014688000082969666,
+          "tactical": 0.03510959999402985,
+          "vct_attack": 0.02777139999670908,
+          "vct_defense": 0.010370799995143898
+        }
+      }
+    ]
+  },
+  "reference": {
+    "ai": "ablation-uncapped-opponent-vct-defense-only",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.07332579999638256,
+    "max_seconds": 0.07332579999638256,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.07332579999638256,
+        "max_seconds": 0.07342030000290833,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.0014558999973814934,
+          "tactical": 0.03455989999929443,
+          "vct_attack": 0.02659500000299886,
+          "vct_defense": 0.010109000009833835
+        }
+      }
+    ]
+  }
+}

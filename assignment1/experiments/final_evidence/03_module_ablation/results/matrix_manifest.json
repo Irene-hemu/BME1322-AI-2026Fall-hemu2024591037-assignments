@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-10-08T11:10:23.602994+00:00",
+  "budget_seconds": 5.0,
+  "seed": 20261012,
+  "openings": 1,
+  "configs": [
+    "7x3",
+    "9x4"
+  ],
+  "source_runner_fixture_hashes": {
+    "base": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+      "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+    },
+    "runner": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+      "sha256": "7368b9160e47cc346a5a1a66a3bb76c9ddd22505b43800bb177fd397429c0cf7"
+    },
+    "performance_runner_current": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\benchmarks\\run_performance.py",
+      "sha256": "8ea4f6dff8f00daf75a67bb5532fac0d9c602753f399d583833cf2929f1a024e"
+    },
+    "performance_runner_used_for_core_matrix": {
+      "sha256": "e2e00e182fe827ad63267eb474233048bcb9b2d4a64ac4d5312be6b38c7bf2ac",
+      "note": "固定题、连续重型批次均在增加阶段遥测字段前生成；计算逻辑未变"
+    },
+    "fixture": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\ablation_5s.json",
+      "sha256": "c98b29c72c5b93257717a9695f8c65747d523ade2fa0a5f5cce48d0b47501b08"
+    },
+    "tactics_fixture": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\tactics_dev.json",
+      "sha256": "dab4a59a1a495621d4eb2e674a6df1a1da613a207cc90da9a90c24dac97697cd"
+    }
+  },
+  "environment": {
+    "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "cwd": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1",
+    "pid": 18144
+  },
+  "variants": [
+    {
+      "id": "E032",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E032_compound_eval\\current_ablation_5s.py",
+        "sha256": "aeebb0bd69f1cd4871a334351e8d26eb69afbb176181d3685aee67e0cad294ab"
+      },
+      "toggle": "use_compound_evaluation=false"
+    },
+    {
+      "id": "E035",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E035_bidirectional_vct\\current_ablation_5s.py",
+        "sha256": "66eda33413e02956aca5b08d05a3050109cc10734226f6170c6477607a13ddbf"
+      },
+      "toggle": "use_opponent_vct_defense=false"
+    },
+    {
+      "id": "E038",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E038_remote_intersections\\current_ablation_5s.py",
+        "sha256": "569b18c9582d6a7b00d6d4314ba52f6615c17f148ae3394544c33b24b75f51de"
+      },
+      "toggle": "use_remote_candidates=false"
+    },
+    {
+      "id": "E044",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E044_global_local_win_scan\\current_ablation_5s.py",
+        "sha256": "0ded663937986317d3835b56f3b1579e16983dd2de0dbd24bcb0a1150a798105"
+      },
+      "toggle": "global_local_win_scan"
+    },
+    {
+      "id": "E045",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E045_vct_transposition\\current_ablation_5s.py",
+        "sha256": "c1fecce87c982bbf1c3ac9716cc854ec701ba5f36171c9ba6b0e82ab89ceb9ee"
+      },
+      "toggle": "vct_transposition"
+    },
+    {
+      "id": "E046",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E046_compound_candidate_order\\current_ablation_5s.py",
+        "sha256": "e44c2cc4609fce72d652a9c86cd4e4f348bab2345fc85b8753031c2f47854108"
+      },
+      "toggle": "compound_candidate_order"
+    },
+    {
+      "id": "E050-forks-only",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E050_window_graph_forks\\gomoku_ai_forks_only.py",
+        "sha256": "52691f70e4611ba8039f386c161f7a2f7c40e53ff418243d258c87b1a5453788"
+      },
+      "toggle": "use_window_graph_forks=false;use_window_graph_details=true"
+    },
+    {
+      "id": "E050-details-only",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E050_window_graph_forks\\gomoku_ai_details_only.py",
+        "sha256": "9afdd8c9bd4f0fb96c1cdecb93657b63cd20059cdd700a21dfefae3c571b8f74"
+      },
+      "toggle": "use_window_graph_forks=true;use_window_graph_details=false"
+    },
+    {
+      "id": "E055-tactical",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E055_five_second_adaptation\\gomoku_ai_tactical_cap.py",
+        "sha256": "4c94eba18615fbf7089990fec96a082b5c97b3978332f81aa3f3abae16fe0712"
+      },
+      "toggle": "tactical_cap_seconds=inf"
+    },
+    {
+      "id": "E055-own-vct",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E055_five_second_adaptation\\gomoku_ai_own_vct_cap.py",
+        "sha256": "69844aea7cb8af12a7c7d616f8476b3d2acb357b7dbad6b714b93c3c04a96e1c"
+      },
+      "toggle": "vct_attack_cap_seconds=inf"
+    },
+    {
+      "id": "E055-opponent-vct-defense",
+      "source": {
+        "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E055_five_second_adaptation\\gomoku_ai_opponent_vct_cap.py",
+        "sha256": "bd182ee8f8c31211db79e2eb0e1e9e2fedcb47f58e43dde8ca088ecafac9f7dd"
+      },
+      "toggle": "vct_defense_cap_seconds=inf"
+    }
+  ]
+}

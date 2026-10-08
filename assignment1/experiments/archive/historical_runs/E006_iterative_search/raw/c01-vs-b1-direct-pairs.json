@@ -1,0 +1,11 @@
+{
+  "baseline": "git HEAD:assignment1/gomoku_ai.py (B1)",
+  "candidate": "working tree C01",
+  "time_limit_seconds": 1.0,
+  "pairs": [
+    {"configuration": "5x3", "candidate_black": {"winner": 1, "moves": 5, "candidate_score": 1.0, "candidate_seconds": 0.025, "baseline_seconds": 0.011}, "candidate_white": {"winner": 1, "moves": 5, "candidate_score": 0.0, "candidate_seconds": 0.031, "baseline_seconds": 0.025}, "pair_score_rate": 0.5},
+    {"configuration": "9x5", "candidate_black": {"winner": 1, "moves": 21, "candidate_score": 1.0, "candidate_seconds": 7.03, "baseline_seconds": 0.469}, "candidate_white": {"winner": 2, "moves": 34, "candidate_score": 1.0, "candidate_seconds": 11.855, "baseline_seconds": 2.423}, "pair_score_rate": 1.0},
+    {"configuration": "15x3", "candidate_black": {"winner": 1, "moves": 5, "candidate_score": 1.0, "candidate_seconds": 0.152, "baseline_seconds": 0.049}, "candidate_white": {"winner": 1, "moves": 5, "candidate_score": 0.0, "candidate_seconds": 0.512, "baseline_seconds": 0.165}, "pair_score_rate": 0.5}
+  ],
+  "interpretation": "三组各一对，样本过小；9x5 有正向信号，K=3 未显示优势。"
+}

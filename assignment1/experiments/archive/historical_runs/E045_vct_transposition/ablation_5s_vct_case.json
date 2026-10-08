@@ -1,0 +1,62 @@
+{
+  "target": {
+    "ai": "vct-and-or-search",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.07612080000399146,
+    "max_seconds": 0.07612080000399146,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.07612080000399146,
+        "max_seconds": 0.09329520000028424,
+        "median_nodes": 0,
+        "median_tactical_checks": 2151,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 1,
+        "median_phase_seconds": {
+          "preprocess": 0.0016995999903883785,
+          "tactical": 0.03508270000747871,
+          "vct_attack": 0.029013000006671064,
+          "vct_defense": 0.010323499998776242
+        }
+      }
+    ]
+  },
+  "reference": {
+    "ai": "ablation-no-vct-tt",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 0.09414870000910014,
+    "max_seconds": 0.09414870000910014,
+    "samples": [
+      {
+        "id": "VCT-defense-independent-k4",
+        "move": [
+          6,
+          8
+        ],
+        "passed": true,
+        "median_seconds": 0.09414870000910014,
+        "max_seconds": 0.10522189999755938,
+        "median_nodes": 0,
+        "median_tactical_checks": 2549,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0,
+        "median_vct_cache_hits": 0,
+        "median_phase_seconds": {
+          "preprocess": 0.001426200004061684,
+          "tactical": 0.036404700003913604,
+          "vct_attack": 0.04397159999643918,
+          "vct_defense": 0.01213439999264665
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-10-08T14:33:30.760811+00:00",
+  "purpose": "B0/BF strict five-second validation before refactoring",
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1\\evaluation\\run_b0_bf_validation.py",
+    "--output",
+    "assignment1\\experiments\\runs\\B0_BF_5s_validation",
+    "--time",
+    "5",
+    "--repeats",
+    "3",
+    "--openings",
+    "1",
+    "--configs",
+    "5x3,7x4,9x4",
+    "--seed",
+    "20261008",
+    "--skip-matches"
+  ],
+  "budget_seconds": 5.0,
+  "tactic_repeats": 3,
+  "match_openings": 1,
+  "match_configs": "5x3,7x4,9x4",
+  "seed": 20261008,
+  "versions": {
+    "B0": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\baselines\\B0_early_alpha_beta.py",
+      "sha256": "24f62a62a4aae71faf34f26739a186ccffc2ea1163b1b8602ac698fb15f16fd1"
+    },
+    "BF": {
+      "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\baselines\\BF_current_hybrid.py",
+      "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+    }
+  },
+  "runner": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_b0_bf_validation.py",
+    "sha256": "8954f40a7cb4aebc52c6eb2aaa9c20043ed5dc6db7a68436f799ac33b618cf78"
+  },
+  "tactics_fixture": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\tactics_dev.json",
+    "sha256": "dab4a59a1a495621d4eb2e674a6df1a1da613a207cc90da9a90c24dac97697cd"
+  },
+  "vct_fixture": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\tests\\fixtures\\vct_defense_5s.json",
+    "sha256": "8d092759f53c2fc711871980ea4c3716cc1ee541d0b0ea2c6ae7e7d24b9c9ccd"
+  },
+  "final_ablation_manifest": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\unified_5s_ablation\\matrix_manifest.json",
+    "sha256": "2c42aa619a46d75c060b378794b8e75732bd50e072ad85582bcf8b67ad98e3fd"
+  },
+  "final_ablation_summary": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\unified_5s_ablation\\matrix_summary.json",
+    "sha256": "214f912a6b6d5860a2026c350c9293d4e78b26acb9cd793832e98797630dc8eb"
+  },
+  "finished_utc": "2026-10-08T14:33:53.778271+00:00"
+}

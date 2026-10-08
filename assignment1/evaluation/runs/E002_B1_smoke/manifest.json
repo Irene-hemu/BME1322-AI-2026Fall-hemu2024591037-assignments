@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "label": "B1_smoke",
+  "suite": "mnk-paired-v1",
+  "quick": true,
+  "started_at_utc": "2026-09-30T13:39:03.997266+00:00",
+  "time_limit_seconds": 1.0,
+  "candidate": {
+    "name": "a3-alpha-beta-baseline",
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "13a6edaae337a9780178eea16b90a4742a16a82fbcba62a6051691460c21ef34",
+    "id": "B1_smoke:gomoku_ai:13a6edaae337"
+  },
+  "opponent": {
+    "name": "tactical-baseline-a2",
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\benchmarks\\opponents\\tactical_baseline.py",
+    "sha256": "65694ae77c2cff6de198fd3e11232aa4a6cfc066f17613ab74a6c086b49288af",
+    "id": "tactical_baseline:65694ae77c2c"
+  },
+  "suite_path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\configs\\suite_v1.json",
+  "suite_sha256": "7b73a0540189f6613ee88f1dedf92e958a6725799f20f1240be5949a6eb7ba51",
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0"
+}

@@ -1,0 +1,383 @@
+{
+  "compliance": {
+    "B0": {
+      "samples": 176,
+      "violations": 1,
+      "max_seconds": 0.045309900000575
+    },
+    "BF": {
+      "samples": 176,
+      "violations": 0,
+      "max_seconds": 0.04859479999868199
+    }
+  },
+  "tactics": {
+    "B0": {
+      "passed_samples": 15,
+      "total_samples": 21,
+      "violations": 0,
+      "by_case": {
+        "T001-immediate-win-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "median_seconds": 3.0199997127056122e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T002-unique-block-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "median_seconds": 4.430000262800604e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T003-diagonal-two-endpoints-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "median_seconds": 2.7000001864507794e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T004-broken-line-k4": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "median_seconds": 2.3800006601959467e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T005-prevent-diagonal-double-threat-k5": {
+          "passed": 0,
+          "samples": 3,
+          "moves": [
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "median_seconds": 0.203299100001459,
+          "median_depth": 3,
+          "median_nodes": 1591
+        },
+        "T006-create-double-threat-k4": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "median_seconds": 0.11022590000357013,
+          "median_depth": 3,
+          "median_nodes": 1156
+        },
+        "VCT-defense-independent-k4": {
+          "passed": 0,
+          "samples": 3,
+          "moves": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "median_seconds": 0.14926000000559725,
+          "median_depth": 3,
+          "median_nodes": 1395
+        }
+      }
+    },
+    "BF": {
+      "passed_samples": 21,
+      "total_samples": 21,
+      "violations": 0,
+      "by_case": {
+        "T001-immediate-win-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "median_seconds": 3.409999771974981e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T002-unique-block-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "median_seconds": 0.00016650000179652125,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T003-diagonal-two-endpoints-k3": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "median_seconds": 3.2099997042678297e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T004-broken-line-k4": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "median_seconds": 2.8699985705316067e-05,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "T005-prevent-diagonal-double-threat-k5": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "median_seconds": 4.950034699999378,
+          "median_depth": 4,
+          "median_nodes": 2918
+        },
+        "T006-create-double-threat-k4": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "median_seconds": 0.003459499988821335,
+          "median_depth": 0,
+          "median_nodes": 0
+        },
+        "VCT-defense-independent-k4": {
+          "passed": 3,
+          "samples": 3,
+          "moves": [
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "median_seconds": 0.10093090000736993,
+          "median_depth": 0,
+          "median_nodes": 0
+        }
+      }
+    }
+  },
+  "matches": {
+    "probes": {},
+    "by_config": {
+      "5x3": {
+        "games": 2,
+        "wins": 1,
+        "losses": 1,
+        "draws": 0,
+        "score_rate": 0.5,
+        "mean_moves": 5,
+        "candidate_calls": 5,
+        "mean_seconds": 0.0013091200031340121,
+        "p95_seconds": 0.005926900004851632,
+        "max_seconds": 0.005926900004851632,
+        "mean_depth": 0.2,
+        "zero_depth_calls": 4,
+        "violations": [],
+        "unique_transcripts": 1
+      },
+      "7x4": {
+        "games": 2,
+        "wins": 1,
+        "losses": 1,
+        "draws": 0,
+        "score_rate": 0.5,
+        "mean_moves": 9,
+        "candidate_calls": 5,
+        "mean_seconds": 0.006458899998688139,
+        "p95_seconds": 0.023223199998028576,
+        "max_seconds": 0.023223199998028576,
+        "mean_depth": 0,
+        "zero_depth_calls": 5,
+        "violations": [],
+        "unique_transcripts": 2
+      },
+      "9x4": {
+        "games": 2,
+        "wins": 1,
+        "losses": 1,
+        "draws": 0,
+        "score_rate": 0.5,
+        "mean_moves": 13,
+        "candidate_calls": 9,
+        "mean_seconds": 0.1932755555527466,
+        "p95_seconds": 1.056229900001199,
+        "max_seconds": 1.056229900001199,
+        "mean_depth": 1.6666666666666667,
+        "zero_depth_calls": 5,
+        "violations": [],
+        "unique_transcripts": 2
+      }
+    }
+  },
+  "final_ablation": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\unified_5s_ablation",
+    "base_hash_matches_BF": true,
+    "matrix_summary": "../unified_5s_ablation/matrix_summary.json"
+  },
+  "match_evidence": "paired_matches"
+}

@@ -1,0 +1,2670 @@
+[
+  {
+    "game_id": "5x3:5x3-r14:False",
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.005808599991723895,
+        "white": 6.469999789260328e-05
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 1,
+        "player": 1,
+        "move": [
+          1,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          ".....",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "move": [
+          2,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "move": [
+          3,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "move": [
+          3,
+          0
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "move": [
+          2,
+          3
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "move": [
+          0,
+          1
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".O...",
+          "..X..",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          1,
+          4
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".O...",
+          "..X.X",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "5x3:5x3-r14:True",
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.004444699996383861,
+        "white": 9.009998757392168e-05
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 1,
+        "player": 1,
+        "move": [
+          1,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          ".....",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "move": [
+          2,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "move": [
+          3,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "move": [
+          3,
+          0
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..O..",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "move": [
+          2,
+          3
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          "..X..",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "move": [
+          0,
+          1
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".O...",
+          "..X..",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          1,
+          4
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          ".O...",
+          "..X.X",
+          "..OX.",
+          "O.X..",
+          "....."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "5x3:5x3-r16:False",
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0027070000069215894,
+        "white": 5.599998985417187e-05
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 1,
+        "player": 1,
+        "move": [
+          2,
+          3
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          ".....",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "move": [
+          0,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".....",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "move": [
+          1,
+          1
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "move": [
+          2,
+          1
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          ".O.X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "move": [
+          2,
+          2
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          ".OXX.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [
+          [
+            0,
+            1
+          ]
+        ],
+        "board": [
+          "O.O..",
+          ".X...",
+          ".OXX.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          2,
+          4
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [
+          [
+            0,
+            1
+          ]
+        ],
+        "board": [
+          "O.O..",
+          ".X...",
+          ".OXXX",
+          ".....",
+          "....."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "5x3:5x3-r16:True",
+    "config": {
+      "board_size": 5,
+      "win_length": 3
+    },
+    "result": {
+      "winner": 1,
+      "reason": "3-in-a-row",
+      "moves": 7,
+      "elapsed_seconds_by_player": {
+        "black": 0.0033183000050485134,
+        "white": 5.9399986639618874e-05
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 1,
+        "player": 1,
+        "move": [
+          2,
+          3
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".....",
+          ".....",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "move": [
+          0,
+          2
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".....",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "move": [
+          1,
+          1
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          "...X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "move": [
+          2,
+          1
+        ],
+        "reason": null,
+        "depth": null,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          ".O.X.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "move": [
+          2,
+          2
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "..O..",
+          ".X...",
+          ".OXX.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [
+          [
+            0,
+            1
+          ]
+        ],
+        "board": [
+          "O.O..",
+          ".X...",
+          ".OXX.",
+          ".....",
+          "....."
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          2,
+          4
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            3,
+            3
+          ]
+        ],
+        "white_winning_points": [
+          [
+            0,
+            1
+          ]
+        ],
+        "board": [
+          "O.O..",
+          ".X...",
+          ".OXXX",
+          ".....",
+          "....."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "9x5:9x5-r01:False",
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 0,
+      "reason": "board_full",
+      "moves": 81,
+      "elapsed_seconds_by_player": {
+        "black": 3.0781354999926407,
+        "white": 2.6742433000181336
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 74,
+        "player": 2,
+        "move": [
+          8,
+          6
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OOXOX.XO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OX.OXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OX.OXOOOO",
+          ".OXOOXO.."
+        ]
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "move": [
+          8,
+          7
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OOXOX.XO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OX.OXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OX.OXOOOO",
+          ".OXOOXOX."
+        ]
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "move": [
+          3,
+          2
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 6,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OOXOX.XO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OX.OXOOOO",
+          ".OXOOXOX."
+        ]
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "move": [
+          7,
+          2
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OOXOX.XO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OXXOXOOOO",
+          ".OXOOXOX."
+        ]
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "move": [
+          0,
+          6
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OOXOXOXO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OXXOXOOOO",
+          ".OXOOXOX."
+        ]
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 3,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOOXOXOXO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OXXOXOOOO",
+          ".OXOOXOX."
+        ]
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "move": [
+          8,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOOXOXOXO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OXXOXOOOO",
+          "OOXOOXOX."
+        ]
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "move": [
+          8,
+          8
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOOXOXOXO",
+          "OXXXOOXOO",
+          "XXOXXXOXO",
+          "OXOOXXOXX",
+          "XOOOOXXXO",
+          "OOXXXXOOX",
+          "XOXOXOXXX",
+          "OXXOXOOOO",
+          "OOXOOXOXX"
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "9x5:9x5-r01:True",
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 0,
+      "reason": "board_full",
+      "moves": 81,
+      "elapsed_seconds_by_player": {
+        "black": 3.229353100003209,
+        "white": 2.915642600040883
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 74,
+        "player": 2,
+        "move": [
+          3,
+          2
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 6,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXX.OXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "O.OXXXOX.",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXO.X"
+        ]
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "move": [
+          0,
+          4
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 7,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXXXOXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "O.OXXXOX.",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXO.X"
+        ]
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "move": [
+          5,
+          1
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 6,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXXXOXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOX.",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXO.X"
+        ]
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "move": [
+          5,
+          8
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXXXOXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOXX",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXO.X"
+        ]
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "move": [
+          8,
+          7
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXXXOXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOXX",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXOOX"
+        ]
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 3,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXXXOXO.",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOXX",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXOOX"
+        ]
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "move": [
+          0,
+          8
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXXXOXOO",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOXX",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          ".OXOOXOOX"
+        ]
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "move": [
+          8,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXXXOXOO",
+          "OXXOOOXOO",
+          "XXOXXXOXX",
+          "OOOOXXOOO",
+          "XXXOOXXXX",
+          "OOOXXXOXX",
+          "XOXXXOOXO",
+          "XXOOXOOOO",
+          "XOXOOXOOX"
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "9x5:9x5-r02:False",
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 0,
+      "reason": "board_full",
+      "moves": 81,
+      "elapsed_seconds_by_player": {
+        "black": 3.1722396000113804,
+        "white": 2.962462500028778
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 74,
+        "player": 2,
+        "move": [
+          7,
+          8
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXX.O",
+          "XOXXXOOOO",
+          "OX.OOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "move": [
+          5,
+          2
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXX.O",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "move": [
+          3,
+          7
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 6,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "move": [
+          0,
+          5
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "move": [
+          8,
+          7
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 3,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "move": [
+          0,
+          8
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXOO",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "move": [
+          8,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXOO",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          "XXOXXXOOO"
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "9x5:9x5-r02:True",
+    "config": {
+      "board_size": 9,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 0,
+      "reason": "board_full",
+      "moves": 81,
+      "elapsed_seconds_by_player": {
+        "black": 3.1917312000878155,
+        "white": 2.9472145999898203
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 74,
+        "player": 2,
+        "move": [
+          7,
+          8
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXX.O",
+          "XOXXXOOOO",
+          "OX.OOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 75,
+        "player": 1,
+        "move": [
+          5,
+          2
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXX.O",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 76,
+        "player": 2,
+        "move": [
+          3,
+          7
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 6,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOX.XO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 77,
+        "player": 1,
+        "move": [
+          0,
+          5
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 5,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXO.O"
+        ]
+      },
+      {
+        "ply": 78,
+        "player": 2,
+        "move": [
+          8,
+          7
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 4,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          ".OXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 79,
+        "player": 1,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 3,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXO.",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 80,
+        "player": 2,
+        "move": [
+          0,
+          8
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXOO",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          ".XOXXXOOO"
+        ]
+      },
+      {
+        "ply": 81,
+        "player": 1,
+        "move": [
+          8,
+          0
+        ],
+        "reason": "Alpha-Beta 迭代加深",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "XOXOXXXOO",
+          "OXOOOXOOO",
+          "XOXXXOXXX",
+          "XOOOOXXOO",
+          "XOXXXOOOO",
+          "OXXOOXOXO",
+          "XOOXXOXXX",
+          "OXXOXXOXO",
+          "XXOXXXOOO"
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "15x5:15x5-r01:False",
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 31,
+      "elapsed_seconds_by_player": {
+        "black": 1.0204980999988038,
+        "white": 0.7238168999901973
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 24,
+        "player": 2,
+        "move": [
+          5,
+          12
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "........XO..O..",
+          ".......O.X.X...",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......O.O.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "move": [
+          4,
+          7
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [
+          [
+            3,
+            6
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......O.X.X...",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......O.O.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "move": [
+          3,
+          6
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......O.X.X...",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......O.O.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "move": [
+          6,
+          10
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......O.XXX...",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......O.O.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "move": [
+          10,
+          8
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......O.XXX...",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......OOO.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "move": [
+          6,
+          12
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            13
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......O.XXXX..",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......OOO.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "move": [
+          6,
+          8
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            6,
+            13
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......OOXXXX..",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......OOO.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 31,
+        "player": 1,
+        "move": [
+          6,
+          13
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            6,
+            14
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "......O........",
+          ".....X.X.......",
+          "........XO..O..",
+          ".......OOXXXXX.",
+          "......OXXXXO...",
+          ".......OOX.O...",
+          ".......OXX.....",
+          ".......OOO.....",
+          ".......O.......",
+          ".......X.......",
+          "...............",
+          "..............."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "15x5:15x5-r01:True",
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 14,
+      "elapsed_seconds_by_player": {
+        "black": 0.36120499996468425,
+        "white": 0.30240559997037053
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          7,
+          8
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "........X......",
+          ".......O.X.....",
+          "......OX.......",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "move": [
+          8,
+          5
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "........X......",
+          ".....O.O.X.....",
+          "......OX.......",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "move": [
+          7,
+          4
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          ".....O.O.X.....",
+          "......OX.......",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "move": [
+          8,
+          6
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          ".....OOO.X.....",
+          "......OX.......",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "move": [
+          9,
+          10
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          ".....OOO.X.....",
+          "......OX..X....",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "move": [
+          8,
+          4
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          "....OOOO.X.....",
+          "......OX..X....",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "move": [
+          8,
+          3
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [
+          [
+            8,
+            8
+          ]
+        ],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          "...XOOOO.X.....",
+          "......OX..X....",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "move": [
+          8,
+          8
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".....X.........",
+          "...............",
+          "...............",
+          "....X...X......",
+          "...XOOOOOX.....",
+          "......OX..X....",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "15x5:15x5-r02:False",
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 23,
+      "elapsed_seconds_by_player": {
+        "black": 0.6617075000249315,
+        "white": 0.542849700053921
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 16,
+        "player": 2,
+        "move": [
+          10,
+          8
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.X.......",
+          "......XXXO.....",
+          ".......XO......",
+          "......O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "move": [
+          6,
+          5
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 2,
+        "black_winning_points": [
+          [
+            6,
+            4
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.X.......",
+          ".....XXXXO.....",
+          ".......XO......",
+          "......O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "move": [
+          6,
+          4
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [
+          [
+            7,
+            5
+          ]
+        ],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".......XO......",
+          "......O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "move": [
+          7,
+          5
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".....X.XO......",
+          "......O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "move": [
+          4,
+          5
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....OO.O.......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".....X.XO......",
+          "......O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "move": [
+          8,
+          4
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            4,
+            8
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....OO.O.......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".....X.XO......",
+          "....X.O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "move": [
+          4,
+          8
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            9,
+            3
+          ]
+        ],
+        "white_winning_points": [
+          [
+            4,
+            6
+          ]
+        ],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....OO.OO......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".....X.XO......",
+          "....X.O.X..X...",
+          ".......O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "move": [
+          9,
+          3
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            10,
+            2
+          ]
+        ],
+        "white_winning_points": [
+          [
+            4,
+            6
+          ]
+        ],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....OO.OO......",
+          ".....X.X.......",
+          "....OXXXXO.....",
+          ".....X.XO......",
+          "....X.O.X..X...",
+          "...X...O.O.....",
+          "........O......",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      }
+    ]
+  },
+  {
+    "game_id": "15x5:15x5-r02:True",
+    "config": {
+      "board_size": 15,
+      "win_length": 5
+    },
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 13,
+      "elapsed_seconds_by_player": {
+        "black": 0.302202099992428,
+        "white": 0.27123469999060035
+      }
+    },
+    "critical_plies": [
+      {
+        "ply": 6,
+        "player": 2,
+        "move": [
+          7,
+          8
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...............",
+          "........X......",
+          "........O......",
+          "........X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "move": [
+          7,
+          7
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...............",
+          "........X......",
+          ".......XO......",
+          "........X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "move": [
+          8,
+          6
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...............",
+          "........X......",
+          ".......XO......",
+          "......O.X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "move": [
+          6,
+          6
+        ],
+        "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+        "depth": 2,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...............",
+          "......X.X......",
+          ".......XO......",
+          "......O.X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "move": [
+          7,
+          5
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          "...............",
+          "......X.X......",
+          ".....O.XO......",
+          "......O.X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "move": [
+          5,
+          5
+        ],
+        "reason": "战术预检预算用尽，继续主搜索",
+        "depth": 1,
+        "black_winning_points": [
+          [
+            4,
+            4
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          ".......O.......",
+          ".....X.........",
+          "......X.X......",
+          ".....O.XO......",
+          "......O.X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "move": [
+          4,
+          4
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            9,
+            9
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.........",
+          "......X.X......",
+          ".....O.XO......",
+          "......O.X..X...",
+          ".......O.......",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "move": [
+          9,
+          9
+        ],
+        "reason": "立即获胜",
+        "depth": 0,
+        "black_winning_points": [
+          [
+            10,
+            10
+          ]
+        ],
+        "white_winning_points": [],
+        "board": [
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "....O..O.......",
+          ".....X.........",
+          "......X.X......",
+          ".....O.XO......",
+          "......O.X..X...",
+          ".......O.X.....",
+          "...............",
+          "...............",
+          "...............",
+          "...............",
+          "..............."
+        ]
+      }
+    ]
+  }
+]

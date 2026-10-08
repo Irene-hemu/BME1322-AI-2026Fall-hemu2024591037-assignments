@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "label": "E033-compound",
+  "suite": "compound-eval-generalization",
+  "quick": false,
+  "started_at_utc": "2026-10-07T12:13:30.993739+00:00",
+  "time_limit_seconds": 1.0,
+  "opponent_time_limit_seconds": 1.0,
+  "opponent_kind": "project",
+  "candidate": {
+    "name": "vct-and-or-search",
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "ce6a0486973584a49a035ef139df9d488ddf583ff503e14c30aa71e8cabb6d02",
+    "id": "E033-compound:gomoku_ai:ce6a04869735"
+  },
+  "opponent": {
+    "name": "vct-no-compound-eval",
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E033_generalization\\gomoku_ai_no_compound.py",
+    "sha256": "2327ee91e69892fdcb92ba95b641e0e582d280d4ba49116a8ea837ccd394374f",
+    "id": "gomoku_ai_no_compound:2327ee91e698"
+  },
+  "suite_path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\runs\\E033_generalization\\suite.json",
+  "suite_sha256": "27355501ef8db84b13a8e233ae660e7fae2a17e679e182955e15dc5b3e46156f",
+  "sampled_configurations": [
+    {
+      "board_size": 7,
+      "win_length": 3,
+      "stratum": "short-k"
+    },
+    {
+      "board_size": 9,
+      "win_length": 4,
+      "stratum": "middle"
+    },
+    {
+      "board_size": 15,
+      "win_length": 5,
+      "stratum": "assignment-main"
+    }
+  ],
+  "openings": {
+    "7x3": [
+      {
+        "id": "7x3-r01",
+        "moves": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      }
+    ],
+    "9x4": [
+      {
+        "id": "9x4-r01",
+        "moves": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    ],
+    "15x5": [
+      {
+        "id": "15x5-r01",
+        "moves": [
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      }
+    ]
+  },
+  "preflight": {
+    "passed": true,
+    "cases_passed": 6,
+    "cases_total": 6
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0"
+}

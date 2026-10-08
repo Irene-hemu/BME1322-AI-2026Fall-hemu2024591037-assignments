@@ -1,0 +1,81 @@
+{
+  "target": {
+    "ai": "a3-alpha-beta-baseline",
+    "cases_passed": 5,
+    "cases_total": 5,
+    "median_seconds": 2.7300033252686262e-05,
+    "max_seconds": 0.9004895000252873,
+    "samples": [
+      {
+        "id": "T001-immediate-win-k3",
+        "move": [
+          0,
+          2
+        ],
+        "passed": true,
+        "median_seconds": 2.7300033252686262e-05,
+        "max_seconds": 3.590004052966833e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T002-unique-block-k3",
+        "move": [
+          2,
+          2
+        ],
+        "passed": true,
+        "median_seconds": 4.579999949783087e-05,
+        "max_seconds": 4.680000711232424e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T003-diagonal-two-endpoints-k3",
+        "move": [
+          1,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 2.5600020308047533e-05,
+        "max_seconds": 2.600002335384488e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T004-broken-line-k4",
+        "move": [
+          0,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 2.269999822601676e-05,
+        "max_seconds": 2.300000051036477e-05,
+        "median_nodes": 0,
+        "median_tactical_checks": 0,
+        "median_completed_depth": 0,
+        "median_tt_hits": 0
+      },
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 0.9004895000252873,
+        "max_seconds": 0.9006584000308067,
+        "median_nodes": 5521,
+        "median_tactical_checks": 488,
+        "median_completed_depth": 5,
+        "median_tt_hits": 177
+      }
+    ]
+  }
+}

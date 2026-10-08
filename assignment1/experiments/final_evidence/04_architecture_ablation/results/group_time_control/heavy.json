@@ -1,0 +1,31 @@
+{
+  "target": {
+    "ai": "group-ablation-basic-time-control",
+    "cases_passed": 1,
+    "cases_total": 1,
+    "median_seconds": 4.500022000007448,
+    "max_seconds": 4.500022000007448,
+    "samples": [
+      {
+        "id": "T005-prevent-diagonal-double-threat-k5",
+        "move": [
+          5,
+          1
+        ],
+        "passed": true,
+        "median_seconds": 4.500022000007448,
+        "max_seconds": 4.500030600000173,
+        "median_nodes": 3930,
+        "median_tactical_checks": 51385,
+        "median_completed_depth": 5,
+        "median_tt_hits": 38,
+        "median_vct_cache_hits": 0,
+        "median_phase_seconds": {
+          "preprocess": 0.0016813999973237514,
+          "search": 4.483795699998154,
+          "tactical": 0.01468340000428725
+        }
+      }
+    ]
+  }
+}

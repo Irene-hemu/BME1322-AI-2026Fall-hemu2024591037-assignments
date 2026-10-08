@@ -27,6 +27,10 @@ def measure(ai_file: str, cases: list[dict], repeats: int, time_limit: float) ->
         case_times = []
         case_nodes = []
         case_tactical_checks = []
+        case_depths = []
+        case_tt_hits = []
+        case_vct_cache_hits = []
+        case_phases = []
         chosen_move = None
         for _ in range(repeats):
             ai = ai_class(case["player_to_move"], case["board_size"], case["win_length"])
@@ -40,6 +44,16 @@ def measure(ai_file: str, cases: list[dict], repeats: int, time_limit: float) ->
             tactical_checks = getattr(ai, "tactical_checks", None)
             if isinstance(tactical_checks, int):
                 case_tactical_checks.append(tactical_checks)
+            depth = getattr(ai, "last_completed_depth", None)
+            if isinstance(depth, int):
+                case_depths.append(depth)
+            tt_hits = getattr(ai, "tt_hits", None)
+            if isinstance(tt_hits, int):
+                case_tt_hits.append(tt_hits)
+            vct_cache_hits = getattr(ai, "vct_cache_hits", None)
+            if isinstance(vct_cache_hits, int):
+                case_vct_cache_hits.append(vct_cache_hits)
+            case_phases.append(dict(getattr(ai, "phase_seconds", {})))
         accepted = list(chosen_move) in case["acceptable_moves"]
         correct += accepted
         samples.append(
@@ -51,6 +65,13 @@ def measure(ai_file: str, cases: list[dict], repeats: int, time_limit: float) ->
                 "max_seconds": max(case_times),
                 "median_nodes": statistics.median(case_nodes) if case_nodes else None,
                 "median_tactical_checks": statistics.median(case_tactical_checks) if case_tactical_checks else None,
+                "median_completed_depth": statistics.median(case_depths) if case_depths else None,
+                "median_tt_hits": statistics.median(case_tt_hits) if case_tt_hits else None,
+                "median_vct_cache_hits": statistics.median(case_vct_cache_hits) if case_vct_cache_hits else None,
+                "median_phase_seconds": {
+                    phase: statistics.median(row.get(phase, 0.0) for row in case_phases)
+                    for phase in sorted({phase for row in case_phases for phase in row})
+                },
             }
         )
     all_times = [sample["median_seconds"] for sample in samples]

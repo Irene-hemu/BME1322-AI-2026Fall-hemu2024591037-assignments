@@ -46,6 +46,7 @@ def play_one_game(
     time_limit: float,
     black_id: str,
     white_id: str,
+    opening_moves: list[tuple[int, int]] | None = None,
 ) -> dict[str, Any]:
     """运行一局并返回可 JSON 序列化的完整记录。
 
@@ -61,6 +62,21 @@ def play_one_game(
     last_moves: dict[int, tuple[int, int] | None] = {BLACK: None, WHITE: None}
     elapsed_by_player = {BLACK: 0.0, WHITE: 0.0}
     events: list[dict[str, Any]] = []
+
+    # 开局只由评测配置提供。它在交换候选 AI 的黑白身份时保持原棋子颜色，
+    # 因而两局从完全相同的局面、相同的行棋方继续。
+    for opening_ply, move in enumerate(opening_moves or [], start=1):
+        if not isinstance(move, (tuple, list)) or len(move) != 2:
+            raise ValueError(f"开局第 {opening_ply} 手格式错误")
+        row, col = move
+        player = game.current_player
+        if not game.is_legal_move(row, col):
+            raise ValueError(f"开局第 {opening_ply} 手非法: {move}")
+        game.play_move(row, col)
+        last_moves[player] = (row, col)
+        events.append({"ply": opening_ply, "player": player, "player_id": "opening-book", "move": [row, col], "opening": True})
+        if game.is_finished:
+            raise ValueError("开局不能已经结束")
 
     while not game.is_finished:
         player = game.current_player
@@ -138,6 +154,7 @@ def play_match(
     win_length: int = 5,
     time_limit: float = 5.0,
     games: int = 2,
+    opening_moves: list[tuple[int, int]] | None = None,
 ) -> list[dict[str, Any]]:
     """加载两份协议 AI，连续比赛并在偶数局交换先后手。"""
     if games < 1:
@@ -158,6 +175,7 @@ def play_match(
             time_limit=time_limit,
             black_id=black_id,
             white_id=white_id,
+            opening_moves=opening_moves,
         )
         record["game_number"] = game_number + 1
         records.append(record)
