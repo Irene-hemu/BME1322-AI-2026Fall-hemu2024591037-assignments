@@ -24,7 +24,7 @@ from reportlab.platypus import (
 )
 from reportlab.pdfgen.canvas import Canvas
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "report.md"
 OUTPUT = ROOT / "report.pdf"
 FONT = ROOT / "_report_font.ttf"
@@ -43,8 +43,9 @@ small = ParagraphStyle("SmallCN", parent=body, fontSize=7.8, leading=10.5, textC
 h1 = ParagraphStyle("H1CN", parent=body, fontSize=18, leading=23, spaceBefore=16, spaceAfter=9, textColor=colors.HexColor("#17324D"), keepWithNext=True)
 h2 = ParagraphStyle("H2CN", parent=body, fontSize=13, leading=18, spaceBefore=12, spaceAfter=6, textColor=colors.HexColor("#2D6A9F"), keepWithNext=True)
 h3 = ParagraphStyle("H3CN", parent=body, fontSize=10.5, leading=15, spaceBefore=9, spaceAfter=4, textColor=colors.HexColor("#3E596E"), keepWithNext=True)
-code = ParagraphStyle("CodeCN", parent=body, fontName="Courier", fontSize=7.2, leading=9.3, backColor=colors.HexColor("#F1F4F6"), leftIndent=7, rightIndent=7, borderPadding=5)
-formula = ParagraphStyle("FormulaCN", parent=body, fontName="Courier", fontSize=8.2, leading=12, alignment=TA_CENTER, backColor=colors.HexColor("#F7F9FA"), borderColor=colors.HexColor("#D5E0E8"), borderWidth=.4, borderPadding=7, spaceBefore=3, spaceAfter=8)
+h4 = ParagraphStyle("H4CN", parent=body, fontSize=9.8, leading=14, spaceBefore=7, spaceAfter=4, textColor=colors.HexColor("#52616D"), keepWithNext=True)
+code = ParagraphStyle("CodeCN", parent=body, fontName="SimHei", fontSize=7.2, leading=10.2, backColor=colors.HexColor("#F1F4F6"), leftIndent=7, rightIndent=7, borderPadding=5, wordWrap="CJK")
+formula = ParagraphStyle("FormulaCN", parent=body, fontName="SimHei", fontSize=8.2, leading=12, alignment=TA_CENTER, backColor=colors.HexColor("#F7F9FA"), borderColor=colors.HexColor("#D5E0E8"), borderWidth=.4, borderPadding=7, spaceBefore=3, spaceAfter=8)
 caption = ParagraphStyle("CaptionCN", parent=small, alignment=TA_CENTER, spaceBefore=3, spaceAfter=10)
 
 
@@ -52,8 +53,15 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
+def normalize_cjk(text: str) -> str:
+    text = re.sub(r'([，。；：！？、）】》”’])([A-Za-z0-9])', lambda m: m.group(1) + '\u200b' + m.group(2), text)
+    text = re.sub(r'([A-Za-z0-9])([，。；：！？、（【《“‘])', lambda m: m.group(1) + '\u200b' + m.group(2), text)
+    return text
+
+
 def inline(text: str) -> str:
-    text = re.sub(r'<!--.*?-->', '', text)
+    text = normalize_cjk(text)
+    text = re.sub(r'\$\$?([^$]+)\$\$?', lambda m: m.group(1).replace('\\sum', 'Σ').replace('\\max', 'max').replace('\\min', 'min').replace('\\times', '×'), text)
     text = esc(text)
     text = re.sub(r'`([^`]+)`', r'<font name="Courier">\1</font>', text)
     text = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', text)
@@ -120,10 +128,10 @@ def build_story():
         if not line.strip():
             i += 1
             continue
-        heading = re.match(r'^(#{1,3})\s+(.*)', line)
+        heading = re.match(r'^(#{1,4})\s+(.*)', line)
         if heading:
             level = len(heading.group(1))
-            story.append(Paragraph((''.join(f'<a name="{anchor}"/>' for anchor in pending_anchors) if pending_anchors else '') + inline(heading.group(2)), [h1, h2, h3][level - 1]))
+            story.append(Paragraph((''.join(f'<a name="{anchor}"/>' for anchor in pending_anchors) if pending_anchors else '') + inline(heading.group(2)), [h1, h2, h3, h4][level - 1]))
             pending_anchors.clear()
             i += 1
             continue
@@ -144,7 +152,7 @@ def build_story():
             while i < len(lines) and lines[i].strip() != '$$':
                 buf.append(lines[i]); i += 1
             i += 1
-            story.append(Paragraph(esc(' '.join(buf)), formula)); continue
+            story.append(Paragraph(inline(' '.join(buf)), formula)); continue
         if line.startswith('|'):
             block = []
             while i < len(lines) and lines[i].startswith('|'):
@@ -155,7 +163,7 @@ def build_story():
         if re.match(r'^\d+\.\s+', line):
             story.append(Paragraph(inline(line), body)); i += 1; continue
         buf = [line]; i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(#{1,3}\s|```|\$\$|\||!\[|[-*]\s+|\d+\.\s+|<a\s+id=)', lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(#{1,4}\s|```|\$\$|\||!\[|[-*]\s+|\d+\.\s+|<a\s+id=)', lines[i]):
             buf.append(lines[i]); i += 1
         story.append(Paragraph(inline(' '.join(buf)), body))
     return story
