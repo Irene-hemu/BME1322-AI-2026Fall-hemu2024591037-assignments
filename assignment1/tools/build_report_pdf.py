@@ -59,9 +59,26 @@ def normalize_cjk(text: str) -> str:
     return text
 
 
+def math_plain(text: str) -> str:
+    replacements = {
+        r'\\sum': 'sum', r'\\max': 'max', r'\\min': 'min', r'\\cup': ' union ',
+        r'\\setminus': ' minus ', r'\\in': ' in ', r'\\ceil': 'ceil', r'\\floor': 'floor',
+        r'\\alpha': 'alpha', r'\\beta': 'beta', r'\\leq': '<=', r'\\geq': '>=',
+        r'\\times': '*', r'\\cdot': '*', r'\\mid': '|', r'\\quad': ' ',
+    }
+    for source, target in replacements.items():
+        text = text.replace(source, target)
+    text = re.sub(r'\\[A-Za-z]+', '', text)
+    text = text.replace('^', '**').replace('_', '_')
+    text = re.sub(r'[{}]', '', text)
+    return text
+
+
 def inline(text: str) -> str:
+    text = re.sub(r'<!--.*?-->', '', text)
+    text = re.sub(r'\$\$?([^$]+)\$\$?', lambda m: math_plain(m.group(1)), text)
+    text = math_plain(text)
     text = normalize_cjk(text)
-    text = re.sub(r'\$\$?([^$]+)\$\$?', lambda m: m.group(1).replace('\\sum', 'Σ').replace('\\max', 'max').replace('\\min', 'min').replace('\\times', '×'), text)
     text = esc(text)
     text = re.sub(r'`([^`]+)`', r'<font name="Courier">\1</font>', text)
     text = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', text)
@@ -152,7 +169,7 @@ def build_story():
             while i < len(lines) and lines[i].strip() != '$$':
                 buf.append(lines[i]); i += 1
             i += 1
-            story.append(Paragraph(inline(' '.join(buf)), formula)); continue
+            story.append(Paragraph(math_plain(' '.join(buf)), formula)); continue
         if line.startswith('|'):
             block = []
             while i < len(lines) and lines[i].startswith('|'):
