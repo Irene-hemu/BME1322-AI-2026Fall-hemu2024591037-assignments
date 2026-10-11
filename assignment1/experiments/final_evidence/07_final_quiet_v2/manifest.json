@@ -1,0 +1,27 @@
+{
+  "budget": 5,
+  "seed": 20261011,
+  "overall_configs": [
+    "7x4",
+    "9x4",
+    "9x5"
+  ],
+  "overall_openings_per_config": 5,
+  "paired_configs": [
+    "7x4",
+    "9x4"
+  ],
+  "paired_openings_per_config": 1,
+  "performance_repeats": 3,
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "execution": "serial",
+  "identities": {
+    "assignment1\\experiments\\final_evidence\\07_final_quiet_v2\\sources\\final_ai.py": "4a40b816ecec05579aa2e5c013c1634e9389cb8c35582feca8f5d5f8862cdac0",
+    "assignment1\\experiments\\final_evidence\\07_final_quiet_v2\\sources\\b0.py": "24f62a62a4aae71faf34f26739a186ccffc2ea1163b1b8602ac698fb15f16fd1",
+    "assignment1\\evaluation\\opening_safety.py": "d7eb490beca498235051f5811d3e21cb2bab46057e09186abc626a2bbf3ee36d",
+    "assignment1\\evaluation\\run_iterations.py": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb",
+    "assignment1\\evaluation\\run_final_report_study.py": "175e1876dc65dc6139c486c87211854da7c9c86b09273738f71515e1a52d4ead"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0"
+}

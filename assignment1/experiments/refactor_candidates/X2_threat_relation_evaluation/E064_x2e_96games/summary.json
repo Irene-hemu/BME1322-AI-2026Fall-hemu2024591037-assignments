@@ -1,0 +1,354 @@
+{
+  "probes": {
+    "0.01": {
+      "correct": 12,
+      "samples": 12,
+      "timeouts": 0,
+      "max_seconds": 0.009017599979415536
+    },
+    "0.1": {
+      "correct": 12,
+      "samples": 12,
+      "timeouts": 0,
+      "max_seconds": 0.09702169999945909
+    },
+    "1.0": {
+      "correct": 12,
+      "samples": 12,
+      "timeouts": 0,
+      "max_seconds": 0.9700347999751102
+    }
+  },
+  "by_config": {
+    "11x5": {
+      "games": 8,
+      "wins": 2,
+      "losses": 4,
+      "draws": 2,
+      "score_rate": 0.375,
+      "mean_moves": 45,
+      "candidate_calls": 156,
+      "mean_seconds": 3.3891056128204817,
+      "p95_seconds": 4.9501029000093695,
+      "max_seconds": 4.9502241000009235,
+      "mean_depth": 3.0256410256410255,
+      "zero_depth_calls": 40,
+      "violations": [],
+      "unique_transcripts": 6,
+      "decision_label_counts": {
+        "unclassified": 85,
+        "defend_double_threat": 18,
+        "mandatory_block": 25,
+        "vct_defense": 11,
+        "regular_search": 11,
+        "vct_unknown_retained": 2,
+        "unavoidable_double_threat": 2,
+        "immediate_win": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "13x6": {
+      "games": 8,
+      "wins": 2,
+      "losses": 2,
+      "draws": 4,
+      "score_rate": 0.5,
+      "mean_moves": 90,
+      "candidate_calls": 332,
+      "mean_seconds": 4.554460292169228,
+      "p95_seconds": 4.950108599994564,
+      "max_seconds": 4.95034150002175,
+      "mean_depth": 3.816265060240964,
+      "zero_depth_calls": 9,
+      "violations": [],
+      "unique_transcripts": 6,
+      "decision_label_counts": {
+        "unclassified": 297,
+        "defend_double_threat": 6,
+        "mandatory_block": 6,
+        "vct_defense": 1,
+        "regular_search": 20,
+        "immediate_win": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "15x5": {
+      "games": 8,
+      "wins": 3,
+      "losses": 5,
+      "draws": 0,
+      "score_rate": 0.375,
+      "mean_moves": 32.125,
+      "candidate_calls": 104,
+      "mean_seconds": 2.7175400586549165,
+      "p95_seconds": 4.950061599985929,
+      "max_seconds": 4.95009879997815,
+      "mean_depth": 2.0673076923076925,
+      "zero_depth_calls": 43,
+      "violations": [],
+      "unique_transcripts": 5,
+      "decision_label_counts": {
+        "unclassified": 43,
+        "vct_attack": 3,
+        "create_double_threat": 1,
+        "immediate_win": 3,
+        "defend_double_threat": 16,
+        "unavoidable_double_threat": 3,
+        "regular_search": 1,
+        "mandatory_block": 23,
+        "vct_defense": 10,
+        "vct_unknown_retained": 1
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 3,
+        "candidate_swept": 1
+      }
+    },
+    "5x3": {
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 6,
+      "candidate_calls": 16,
+      "mean_seconds": 0.0010623124999256106,
+      "p95_seconds": 0.007752500008791685,
+      "max_seconds": 0.007752500008791685,
+      "mean_depth": 0.125,
+      "zero_depth_calls": 14,
+      "violations": [],
+      "unique_transcripts": 3,
+      "decision_label_counts": {
+        "opening_heuristic": 2,
+        "create_double_threat": 4,
+        "immediate_win": 4,
+        "unclassified": 2,
+        "unavoidable_double_threat": 4
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "5x5": {
+      "games": 8,
+      "wins": 2,
+      "losses": 2,
+      "draws": 4,
+      "score_rate": 0.5,
+      "mean_moves": 17,
+      "candidate_calls": 44,
+      "mean_seconds": 2.4370995272706337,
+      "p95_seconds": 4.950060400005896,
+      "max_seconds": 4.950168699986534,
+      "mean_depth": 5.590909090909091,
+      "zero_depth_calls": 2,
+      "violations": [],
+      "unique_transcripts": 4,
+      "decision_label_counts": {
+        "unclassified": 20,
+        "regular_search": 22,
+        "immediate_win": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "6x4": {
+      "games": 8,
+      "wins": 3,
+      "losses": 3,
+      "draws": 2,
+      "score_rate": 0.5,
+      "mean_moves": 15.75,
+      "candidate_calls": 47,
+      "mean_seconds": 1.4070113808525964,
+      "p95_seconds": 4.950054300017655,
+      "max_seconds": 4.950064799981192,
+      "mean_depth": 3.382978723404255,
+      "zero_depth_calls": 19,
+      "violations": [],
+      "unique_transcripts": 4,
+      "decision_label_counts": {
+        "defend_double_threat": 12,
+        "mandatory_block": 9,
+        "create_double_threat": 3,
+        "immediate_win": 3,
+        "vct_attack": 1,
+        "unavoidable_double_threat": 3,
+        "regular_search": 10,
+        "unclassified": 6
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "7x3": {
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 5,
+      "candidate_calls": 12,
+      "mean_seconds": 0.002172074996148391,
+      "p95_seconds": 0.011694699991494417,
+      "max_seconds": 0.011694699991494417,
+      "mean_depth": 0.16666666666666666,
+      "zero_depth_calls": 10,
+      "violations": [],
+      "unique_transcripts": 3,
+      "decision_label_counts": {
+        "opening_heuristic": 2,
+        "create_double_threat": 2,
+        "immediate_win": 4,
+        "unclassified": 2,
+        "unavoidable_double_threat": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "7x4": {
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 8.5,
+      "candidate_calls": 18,
+      "mean_seconds": 0.011761588886858791,
+      "p95_seconds": 0.08298500001546927,
+      "max_seconds": 0.08298500001546927,
+      "mean_depth": 0.5,
+      "zero_depth_calls": 15,
+      "violations": [],
+      "unique_transcripts": 4,
+      "decision_label_counts": {
+        "defend_double_threat": 3,
+        "create_double_threat": 4,
+        "immediate_win": 4,
+        "vct_attack": 2,
+        "unavoidable_double_threat": 4,
+        "mandatory_block": 1
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "7x6": {
+      "games": 8,
+      "wins": 2,
+      "losses": 2,
+      "draws": 4,
+      "score_rate": 0.5,
+      "mean_moves": 30,
+      "candidate_calls": 92,
+      "mean_seconds": 3.807444846740944,
+      "p95_seconds": 4.950084199983394,
+      "max_seconds": 4.950117200001841,
+      "mean_depth": 4.945652173913044,
+      "zero_depth_calls": 2,
+      "violations": [],
+      "unique_transcripts": 4,
+      "decision_label_counts": {
+        "unclassified": 68,
+        "regular_search": 22,
+        "immediate_win": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "9x4": {
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "draws": 0,
+      "score_rate": 0.5,
+      "mean_moves": 9,
+      "candidate_calls": 20,
+      "mean_seconds": 0.011405604999163188,
+      "p95_seconds": 0.07920700000249781,
+      "max_seconds": 0.07920700000249781,
+      "mean_depth": 0.15,
+      "zero_depth_calls": 19,
+      "violations": [],
+      "unique_transcripts": 4,
+      "decision_label_counts": {
+        "vct_attack": 6,
+        "create_double_threat": 4,
+        "immediate_win": 4,
+        "mandatory_block": 1,
+        "unavoidable_double_threat": 4,
+        "defend_double_threat": 1
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    },
+    "9x5": {
+      "games": 8,
+      "wins": 2,
+      "losses": 2,
+      "draws": 4,
+      "score_rate": 0.5,
+      "mean_moves": 45,
+      "candidate_calls": 156,
+      "mean_seconds": 3.8143149179493028,
+      "p95_seconds": 4.950109499972314,
+      "max_seconds": 4.950212299998384,
+      "mean_depth": 3.730769230769231,
+      "zero_depth_calls": 18,
+      "violations": [],
+      "unique_transcripts": 6,
+      "decision_label_counts": {
+        "unclassified": 103,
+        "vct_defense": 6,
+        "mandatory_block": 10,
+        "defend_double_threat": 15,
+        "regular_search": 20,
+        "immediate_win": 2
+      },
+      "paired_openings": 4,
+      "paired_outcomes": {
+        "candidate_sweeps": 0,
+        "split": 4,
+        "candidate_swept": 0
+      }
+    }
+  }
+}

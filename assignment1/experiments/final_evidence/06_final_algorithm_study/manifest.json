@@ -1,0 +1,17 @@
+{
+  "final_sha256": "4a40b816ecec05579aa2e5c013c1634e9389cb8c35582feca8f5d5f8862cdac0",
+  "b0_sha256": "24f62a62a4aae71faf34f26739a186ccffc2ea1163b1b8602ac698fb15f16fd1",
+  "budget": 5,
+  "overall_configs": [
+    "7x4",
+    "9x4",
+    "9x5"
+  ],
+  "overall_openings_per_config": 5,
+  "seed": 20261011,
+  "ablation_repeats": 3,
+  "note": "Serial execution; frozen sources; no legacy E035 safety labels.",
+  "runner_sha256": "40a9f07d3e2c4a0a2082219e3cf7fcfd8b135cb2ace256d47f4501c227bac35c",
+  "match_runner_sha256": "0a8dd7e0b1ec7132fc32e07ece656bc6e80a4f7698bc3c9d92873f772b682f88",
+  "protocol": "30 F-vs-B0 games, 3 configs x 5 quiet openings x color swap; 11 single-variable ablations, 6 tactical cases and heavy case, 3 repetitions at 5s, baseline measured before/after; each variant also 4 paired games against F in 7x4 and 9x4. All serial. Graph/scan repair retained."
+}

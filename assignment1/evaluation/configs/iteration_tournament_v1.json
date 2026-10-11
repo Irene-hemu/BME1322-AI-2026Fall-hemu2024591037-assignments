@@ -1,0 +1,29 @@
+{
+  "suite_id": "bf-iteration-tournament-v1",
+  "purpose": "后续 BF 候选版本的统一五秒配对对局与可复盘逐手记录。",
+  "time_limit_seconds": 5.0,
+  "quick_openings_per_configuration": 2,
+  "development_openings_per_configuration": 2,
+  "validation_openings_per_configuration": 2,
+  "development_configs": ["5x3", "5x5", "6x4", "7x3", "7x4", "7x6", "9x4", "9x5", "11x5", "13x6", "15x5", "15x7"],
+  "generalization_configs": [],
+  "standard_match_count": 96,
+  "standard_match_formula": "12 configurations × 2 quiet openings × 2 tactical openings × 2 colors",
+  "standard_opening_modes": ["quiet", "tactical"],
+  "standard_color_swaps": true,
+  "standard_completion_rule": "must finish all configured games; do not stop because total runtime is long",
+  "opening_policy": {
+    "type": "quiet_and_tactical_generated_openings",
+    "quiet_filters": ["no_immediate_win_for_either_side", "no_one_move_double_threat_for_side_to_move", "no_rotation_or_reflection_duplicate"],
+    "tactical_filters": ["at_least_one_immediate_win_or_one_move_double_threat", "legal_alternating_prefix", "no_rotation_or_reflection_duplicate"],
+    "development_seed": 20261020,
+    "validation_seed": 20261021
+  },
+  "recording": {
+    "save_full_game_record": true,
+    "save_source_hashes": true,
+    "save_per_move_telemetry": true,
+    "automatic_labels": ["decision_path", "vct_status", "completed_depth", "budget_exhaustion", "phase_time"],
+    "optional_future_diagnostics": ["root_candidate_list", "candidate_source", "root_score_and_bound", "principal_variation"]
+  }
+}

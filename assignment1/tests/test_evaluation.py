@@ -16,6 +16,7 @@ from benchmarks.opponents.tactical_baseline import GomokuAI  # noqa: E402
 from evaluation.isolated_match import play_one_game_isolated  # noqa: E402
 from evaluation.run_suite import _openings_for, _sample_configurations  # noqa: E402
 from evaluation.run_iterations import (  # noqa: E402
+    decision_labels,
     has_one_move_double_threat,
     immediate_wins,
     quiet_openings,
@@ -24,6 +25,24 @@ from gomoku_game import GomokuGame  # noqa: E402
 
 
 class EvaluationFixtureTests(unittest.TestCase):
+    def test_iteration_tournament_suite_has_stratified_development_and_holdout_configs(self):
+        suite = json.loads((PROJECT_DIR / "evaluation" / "configs" / "iteration_tournament_v1.json").read_text(encoding="utf-8"))
+        development = [tuple(map(int, item.split("x"))) for item in suite["development_configs"]]
+        generalization = [tuple(map(int, item.split("x"))) for item in suite["generalization_configs"]]
+        self.assertEqual(len(development), 12)
+        self.assertEqual(len(set(development)), 12)
+        self.assertFalse(set(development) & set(generalization))
+        self.assertTrue(all(5 <= n <= 15 and 3 <= k <= n for n, k in development + generalization))
+        self.assertEqual(suite["time_limit_seconds"], 5.0)
+        self.assertEqual(suite["standard_match_count"], 96)
+
+    def test_decision_labels_classify_paths_without_inferring_quality(self):
+        self.assertIn("vct_defense", decision_labels("切断对手 VCT", 0, 5.0))
+        self.assertIn("regular_search", decision_labels("迭代加深 Alpha-Beta", 4, 5.0))
+        fallback = decision_labels("预处理达到时限，返回合法候选", 0, 5.0)
+        self.assertIn("fallback_timeout", fallback)
+        self.assertIn("budget_exhausted", fallback)
+
     def test_all_formal_opening_books_have_twelve_legal_openings(self):
         root = PROJECT_DIR / "evaluation" / "openings"
         for path in sorted(root.glob("openings_*.json")):

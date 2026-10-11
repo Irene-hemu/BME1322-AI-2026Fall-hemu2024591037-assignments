@@ -1,0 +1,4495 @@
+[
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 4.950058899994474,
+        "move": [
+          5,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 8530,
+          "tt_hits": 77,
+          "extension_nodes": 3647,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.002394699986325577,
+            "tactical": 0.003392600017832592,
+            "vct_attack": 0.0012659999774768949,
+            "search": 4.942982800013851
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.03374829998938367,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          6,
+          7
+        ],
+        "elapsed_seconds": 4.950046499987366,
+        "move": [
+          6,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 6378,
+          "tt_hits": 33,
+          "extension_nodes": 2716,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0053020000050310045,
+            "tactical": 0.010170299996389076,
+            "vct_attack": 0.024983899988001212,
+            "search": 4.90957790001994
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.023952499992446974,
+        "move": [
+          4,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          3,
+          4
+        ],
+        "elapsed_seconds": 0.0037687000003643334,
+        "move": [
+          3,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0031453999981749803,
+            "tactical": 0.0006119000026956201
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          2,
+          3
+        ],
+        "elapsed_seconds": 0.0002418000076431781,
+        "move": [
+          2,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          3
+        ],
+        "proposed_move": [
+          7,
+          8
+        ],
+        "elapsed_seconds": 0.00015070001245476305,
+        "move": [
+          7,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00014600000577047467
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 9.904024799994659,
+        "white": 0.05794259998947382
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r01:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          6,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 0.022421400004532188,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 4.950051200023154,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 5620,
+          "tt_hits": 32,
+          "extension_nodes": 2506,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.002577400009613484,
+            "tactical": 0.00384619997930713,
+            "vct_attack": 0.0007121000089682639,
+            "vct_defense": 0.0017155999958049506,
+            "search": 4.94118670001626
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.024367700010770932,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.001146900001913309,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0011346000246703625
+          },
+          "decision_labels": [
+            "mandatory_block"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.02938019999419339,
+        "move": [
+          6,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          6
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 4.950026400008937,
+        "move": [
+          3,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 5587,
+          "tt_hits": 28,
+          "extension_nodes": 2408,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0023956999939400703,
+            "tactical": 0.005645199998980388,
+            "vct_attack": 0.02601390000199899,
+            "search": 4.91596019998542
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.024776200007181615,
+        "move": [
+          2,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 4.9500402999983635,
+        "move": [
+          7,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 3846,
+          "tt_hits": 20,
+          "extension_nodes": 1631,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003411000012420118,
+            "tactical": 0.009763599984580651,
+            "vct_attack": 0.5002308000111952,
+            "search": 4.436622200009879
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          2,
+          3
+        ],
+        "elapsed_seconds": 0.02389519999269396,
+        "move": [
+          2,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          3
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.0033648999815341085,
+        "move": [
+          4,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.002734800014877692,
+            "tactical": 0.0006206999823916703
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.00023929998860694468,
+        "move": [
+          3,
+          1
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          8,
+          6
+        ],
+        "elapsed_seconds": 0.00015100001473911107,
+        "move": [
+          8,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00014640000881627202
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 16,
+      "elapsed_seconds_by_player": {
+        "black": 0.12507999999797903,
+        "white": 14.854780700028641
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r01:True",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 4.950071700004628,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 6649,
+          "tt_hits": 34,
+          "extension_nodes": 2889,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0025886000075843185,
+            "tactical": 0.004118500015465543,
+            "vct_attack": 0.0009699999936856329,
+            "search": 4.942376799997874
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          6,
+          3
+        ],
+        "elapsed_seconds": 0.027638200001092628,
+        "move": [
+          6,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 4.9500304000102915,
+        "move": [
+          7,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 5831,
+          "tt_hits": 59,
+          "extension_nodes": 2490,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004424199985805899,
+            "tactical": 0.005727200012188405,
+            "vct_attack": 0.19149209998431616,
+            "search": 4.748375900002429
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 0.024827900022501126,
+        "move": [
+          6,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          6
+        ],
+        "proposed_move": [
+          4,
+          2
+        ],
+        "elapsed_seconds": 0.003495799988741055,
+        "move": [
+          4,
+          2
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.002933900017524138,
+            "tactical": 0.0005523999861907214
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          2
+        ],
+        "proposed_move": [
+          3,
+          1
+        ],
+        "elapsed_seconds": 0.00021810000180266798,
+        "move": [
+          3,
+          1
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          1
+        ],
+        "proposed_move": [
+          8,
+          6
+        ],
+        "elapsed_seconds": 0.00013749999925494194,
+        "move": [
+          8,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.0001336999994236976
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 11,
+      "elapsed_seconds_by_player": {
+        "black": 9.903735400002915,
+        "white": 0.05268420002539642
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r02:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          3
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          7
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          3,
+          4
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          4
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.03338209999492392,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          7,
+          5
+        ],
+        "elapsed_seconds": 4.950074099993799,
+        "move": [
+          7,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 5,
+          "nodes": 5536,
+          "tt_hits": 50,
+          "extension_nodes": 2300,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00502270000288263,
+            "tactical": 0.00897860000259243,
+            "vct_attack": 0.0025782999873626977,
+            "search": 4.933479100000113
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          5
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.02558879999560304,
+        "move": [
+          6,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          6,
+          6
+        ],
+        "elapsed_seconds": 4.950038499984657,
+        "move": [
+          6,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 5198,
+          "tt_hits": 39,
+          "extension_nodes": 2171,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0032801000052131712,
+            "tactical": 0.006094200012739748,
+            "vct_attack": 0.0013829999952577055,
+            "search": 4.939269399998011
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          6
+        ],
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.028493599995272234,
+        "move": [
+          4,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          3,
+          5
+        ],
+        "elapsed_seconds": 4.950049900013255,
+        "move": [
+          3,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 3938,
+          "tt_hits": 49,
+          "extension_nodes": 1735,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003270599991083145,
+            "tactical": 0.005273199989460409,
+            "vct_attack": 0.002792400016915053,
+            "vct_defense": 0.47439699998358265,
+            "search": 4.464301100000739
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          5
+        ],
+        "proposed_move": [
+          3,
+          3
+        ],
+        "elapsed_seconds": 0.0334560000046622,
+        "move": [
+          3,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          3
+        ],
+        "proposed_move": [
+          4,
+          3
+        ],
+        "elapsed_seconds": 4.950037400005385,
+        "move": [
+          4,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 3334,
+          "tt_hits": 39,
+          "extension_nodes": 1470,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0032540000102017075,
+            "tactical": 0.0073785000131465495,
+            "vct_attack": 0.004428899992490187,
+            "vct_defense": 0.4215016999805812,
+            "search": 4.513462900009472
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          3
+        ],
+        "proposed_move": [
+          5,
+          2
+        ],
+        "elapsed_seconds": 0.022659000009298325,
+        "move": [
+          5,
+          2
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          2
+        ],
+        "proposed_move": [
+          4,
+          5
+        ],
+        "elapsed_seconds": 4.950032099994132,
+        "move": [
+          4,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 2535,
+          "tt_hits": 14,
+          "extension_nodes": 1103,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003211899980669841,
+            "tactical": 0.0071505000232718885,
+            "vct_attack": 0.004489499988267198,
+            "vct_defense": 0.007952799991471693,
+            "search": 4.9272148000018205
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          5
+        ],
+        "proposed_move": [
+          6,
+          2
+        ],
+        "elapsed_seconds": 0.023575799976242706,
+        "move": [
+          6,
+          2
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          2
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 4.950044099998195,
+        "move": [
+          5,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 1547,
+          "tt_hits": 37,
+          "extension_nodes": 617,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.002693000016734004,
+            "tactical": 0.01999739999882877,
+            "vct_attack": 0.5013407999940682,
+            "vct_defense": 1.3486534999974538,
+            "search": 3.0773468000115827
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          6,
+          7
+        ],
+        "elapsed_seconds": 0.02326870002434589,
+        "move": [
+          6,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          7,
+          6
+        ],
+        "elapsed_seconds": 4.950032200023998,
+        "move": [
+          7,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 736,
+          "tt_hits": 0,
+          "extension_nodes": 331,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0029245000041555613,
+            "tactical": 0.08983069998794235,
+            "vct_attack": 0.5000893000105862,
+            "vct_defense": 1.5000297999940813,
+            "search": 2.857146800000919
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          6
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.030378099996596575,
+        "move": [
+          4,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          2,
+          3
+        ],
+        "elapsed_seconds": 4.950032499997178,
+        "move": [
+          2,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 496,
+          "tt_hits": 0,
+          "extension_nodes": 226,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.004819400026462972,
+            "tactical": 0.2006878999818582,
+            "vct_attack": 0.5000729000021238,
+            "vct_defense": 1.5001715999969747,
+            "search": 2.744267600006424
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          3
+        ],
+        "proposed_move": [
+          1,
+          2
+        ],
+        "elapsed_seconds": 0.00021769999875687063,
+        "move": [
+          1,
+          2
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          2
+        ],
+        "proposed_move": [
+          2,
+          2
+        ],
+        "elapsed_seconds": 4.95004379999591,
+        "move": [
+          2,
+          2
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 672,
+          "tt_hits": 0,
+          "extension_nodes": 314,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0032538999803364277,
+            "tactical": 0.06779000000096858,
+            "vct_attack": 0.5001875000016298,
+            "vct_defense": 1.50021420000121,
+            "search": 2.878587300016079
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          2
+        ],
+        "proposed_move": [
+          6,
+          3
+        ],
+        "elapsed_seconds": 0.037307499995222315,
+        "move": [
+          6,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          6,
+          1
+        ],
+        "elapsed_seconds": 0.0019933999865315855,
+        "move": [
+          6,
+          1
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0019826999923679978
+          },
+          "decision_labels": [
+            "mandatory_block"
+          ]
+        }
+      },
+      {
+        "ply": 25,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          1
+        ],
+        "proposed_move": [
+          7,
+          4
+        ],
+        "elapsed_seconds": 0.025847599987173453,
+        "move": [
+          7,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 26,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          4
+        ],
+        "proposed_move": [
+          2,
+          5
+        ],
+        "elapsed_seconds": 0.00924680000753142,
+        "move": [
+          2,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "强制攻击链",
+          "phase_seconds": {
+            "preprocess": 0.0025612000026740134,
+            "tactical": 0.006674000003840774
+          },
+          "decision_labels": [
+            "vcf_attack"
+          ]
+        }
+      },
+      {
+        "ply": 27,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          5
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.00021170001127757132,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 28,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          2,
+          4
+        ],
+        "elapsed_seconds": 0.0029503999976441264,
+        "move": [
+          2,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0023111999907996505,
+            "tactical": 0.0006342999986372888
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 29,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          4
+        ],
+        "proposed_move": [
+          2,
+          1
+        ],
+        "elapsed_seconds": 0.00018989999080076814,
+        "move": [
+          2,
+          1
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 30,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          2,
+          1
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 0.00011740002082660794,
+        "move": [
+          2,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00011389999417588115
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 30,
+      "elapsed_seconds_by_player": {
+        "black": 0.28457649998017587,
+        "white": 44.56469260001904
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r02:True",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "candidate",
+      "white": "reference"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          7,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          8
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          5,
+          4
+        ],
+        "elapsed_seconds": 4.950055900000734,
+        "move": [
+          5,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 6956,
+          "tt_hits": 39,
+          "extension_nodes": 3026,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0026385000091977417,
+            "tactical": 0.004105900006834418,
+            "vct_attack": 0.003368999983649701,
+            "search": 4.939922999998089
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          8,
+          5
+        ],
+        "elapsed_seconds": 0.03277180000441149,
+        "move": [
+          8,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          5
+        ],
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 4.9500543999893125,
+        "move": [
+          4,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 3922,
+          "tt_hits": 20,
+          "extension_nodes": 1738,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.003017900016857311,
+            "tactical": 0.006004800001392141,
+            "vct_attack": 0.02424030000111088,
+            "vct_defense": 0.0028688999882433563,
+            "search": 4.913907200010726
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.04711050001787953,
+        "move": [
+          4,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 4.950086299999384,
+        "move": [
+          3,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 2710,
+          "tt_hits": 12,
+          "extension_nodes": 1190,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.006002700014505535,
+            "tactical": 0.016587199992500246,
+            "vct_attack": 0.5001160000101663,
+            "vct_defense": 0.5957466999825556,
+            "search": 3.8316095000191126
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.0625964000064414,
+        "move": [
+          6,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          9,
+          5
+        ],
+        "elapsed_seconds": 0.0036808000004384667,
+        "move": [
+          9,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "封堵对手一步获胜",
+          "phase_seconds": {
+            "preprocess": 0.0036540000000968575
+          },
+          "decision_labels": [
+            "mandatory_block"
+          ]
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          9,
+          5
+        ],
+        "proposed_move": [
+          6,
+          4
+        ],
+        "elapsed_seconds": 0.0441047000058461,
+        "move": [
+          6,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          6,
+          4
+        ],
+        "proposed_move": [
+          6,
+          3
+        ],
+        "elapsed_seconds": 1.3309279999812134,
+        "move": [
+          6,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.0055890000076033175,
+            "tactical": 0.016768299974501133,
+            "vct_attack": 0.500298400002066,
+            "vct_defense": 0.808258900011424
+          },
+          "decision_labels": [
+            "vct_defense"
+          ]
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          3
+        ],
+        "proposed_move": [
+          3,
+          6
+        ],
+        "elapsed_seconds": 0.023891499993624166,
+        "move": [
+          3,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          6
+        ],
+        "proposed_move": [
+          2,
+          6
+        ],
+        "elapsed_seconds": 4.950045000005048,
+        "move": [
+          2,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 4,
+          "nodes": 2015,
+          "tt_hits": 16,
+          "extension_nodes": 867,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0030607999942731112,
+            "tactical": 0.014840099989669397,
+            "vct_attack": 0.5002769000129774,
+            "vct_defense": 1.5000579000043217,
+            "search": 2.931796899996698
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          2,
+          6
+        ],
+        "proposed_move": [
+          5,
+          3
+        ],
+        "elapsed_seconds": 0.02397529999143444,
+        "move": [
+          5,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          3
+        ],
+        "proposed_move": [
+          1,
+          5
+        ],
+        "elapsed_seconds": 0.003575999988242984,
+        "move": [
+          1,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0029304000199772418,
+            "tactical": 0.0006345000001601875
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "reference",
+        "last_opponent_move": [
+          1,
+          5
+        ],
+        "proposed_move": [
+          0,
+          4
+        ],
+        "elapsed_seconds": 0.00022680000984109938,
+        "move": [
+          0,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          0,
+          4
+        ],
+        "proposed_move": [
+          5,
+          9
+        ],
+        "elapsed_seconds": 0.00014310001279227436,
+        "move": [
+          5,
+          9
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00013880000915378332
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "moves": 19,
+      "elapsed_seconds_by_player": {
+        "black": 21.138569499977166,
+        "white": 0.23467700002947822
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r03:False",
+    "replay_verified": true
+  },
+  {
+    "schema_version": 1,
+    "config": {
+      "board_size": 11,
+      "win_length": 5
+    },
+    "players": {
+      "black": "reference",
+      "white": "candidate"
+    },
+    "events": [
+      {
+        "ply": 1,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 2,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          7,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 3,
+        "player": 1,
+        "player_id": "opening-book",
+        "move": [
+          4,
+          8
+        ],
+        "opening": true
+      },
+      {
+        "ply": 4,
+        "player": 2,
+        "player_id": "opening-book",
+        "move": [
+          5,
+          5
+        ],
+        "opening": true
+      },
+      {
+        "ply": 5,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          5
+        ],
+        "proposed_move": [
+          4,
+          6
+        ],
+        "elapsed_seconds": 0.024150999990524724,
+        "move": [
+          4,
+          6
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 6,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          6
+        ],
+        "proposed_move": [
+          4,
+          7
+        ],
+        "elapsed_seconds": 4.950048500002595,
+        "move": [
+          4,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 5,
+          "nodes": 6025,
+          "tt_hits": 68,
+          "extension_nodes": 2619,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "防止对手双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0026362999924458563,
+            "tactical": 0.012539200019091368,
+            "search": 4.934857899992494
+          },
+          "decision_labels": [
+            "defend_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 7,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          4,
+          7
+        ],
+        "proposed_move": [
+          4,
+          4
+        ],
+        "elapsed_seconds": 0.054058600013377145,
+        "move": [
+          4,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 8,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          4,
+          4
+        ],
+        "proposed_move": [
+          5,
+          7
+        ],
+        "elapsed_seconds": 4.950040100025944,
+        "move": [
+          5,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 4979,
+          "tt_hits": 16,
+          "extension_nodes": 2314,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0031555999885313213,
+            "tactical": 0.004673300019931048,
+            "vct_attack": 0.0020509999885689467,
+            "vct_defense": 0.0018028999911621213,
+            "search": 4.938342000008561
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 9,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          7
+        ],
+        "proposed_move": [
+          5,
+          4
+        ],
+        "elapsed_seconds": 0.02456479999818839,
+        "move": [
+          5,
+          4
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 10,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          4
+        ],
+        "proposed_move": [
+          6,
+          7
+        ],
+        "elapsed_seconds": 4.950043899996672,
+        "move": [
+          6,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 4,
+          "nodes": 2841,
+          "tt_hits": 20,
+          "extension_nodes": 1275,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.00288169999839738,
+            "tactical": 0.007233499985886738,
+            "vct_attack": 0.04059760001837276,
+            "vct_defense": 1.5001156999787781,
+            "search": 3.3992045000195503
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 11,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          7
+        ],
+        "proposed_move": [
+          3,
+          7
+        ],
+        "elapsed_seconds": 0.024419199995463714,
+        "move": [
+          3,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 12,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          7
+        ],
+        "proposed_move": [
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.5599422999948729,
+        "move": [
+          7,
+          7
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.0033909000048879534,
+            "tactical": 0.012447599990991876,
+            "vct_attack": 0.17475810000905767,
+            "vct_defense": 0.3693329999805428
+          },
+          "decision_labels": [
+            "vct_defense"
+          ]
+        }
+      },
+      {
+        "ply": 13,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          7
+        ],
+        "proposed_move": [
+          8,
+          7
+        ],
+        "elapsed_seconds": 0.00023669999791309237,
+        "move": [
+          8,
+          7
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 14,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          8,
+          7
+        ],
+        "proposed_move": [
+          7,
+          6
+        ],
+        "elapsed_seconds": 4.950050899991766,
+        "move": [
+          7,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 3,
+          "nodes": 1312,
+          "tt_hits": 0,
+          "extension_nodes": 575,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "Alpha-Beta 搜索超时，返回当前最佳着",
+          "phase_seconds": {
+            "preprocess": 0.0027384999848436564,
+            "tactical": 0.007443400012562051,
+            "vct_attack": 0.5013050999841653,
+            "vct_defense": 1.5000664000108372,
+            "search": 2.9384828000038397
+          },
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 15,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          6
+        ],
+        "proposed_move": [
+          7,
+          8
+        ],
+        "elapsed_seconds": 0.04535589998704381,
+        "move": [
+          7,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 16,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          8
+        ],
+        "proposed_move": [
+          7,
+          4
+        ],
+        "elapsed_seconds": 1.7557527000026312,
+        "move": [
+          7,
+          4
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "切断对手 VCT",
+          "phase_seconds": {
+            "preprocess": 0.004933999996865168,
+            "tactical": 0.03200559999095276,
+            "vct_attack": 0.5006037999992259,
+            "vct_defense": 1.218183399992995
+          },
+          "decision_labels": [
+            "vct_defense"
+          ]
+        }
+      },
+      {
+        "ply": 17,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          7,
+          4
+        ],
+        "proposed_move": [
+          7,
+          3
+        ],
+        "elapsed_seconds": 0.00037789999623782933,
+        "move": [
+          7,
+          3
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 18,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          7,
+          3
+        ],
+        "proposed_move": [
+          8,
+          5
+        ],
+        "elapsed_seconds": 0.08222199999727309,
+        "move": [
+          8,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "VCT 强制攻击",
+          "phase_seconds": {
+            "preprocess": 0.004463799996301532,
+            "tactical": 0.009352199995191768,
+            "vct_attack": 0.06839040000340901
+          },
+          "decision_labels": [
+            "vct_attack"
+          ]
+        }
+      },
+      {
+        "ply": 19,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          8,
+          5
+        ],
+        "proposed_move": [
+          5,
+          8
+        ],
+        "elapsed_seconds": 0.036852599994745106,
+        "move": [
+          5,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 20,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          5,
+          8
+        ],
+        "proposed_move": [
+          6,
+          5
+        ],
+        "elapsed_seconds": 0.0197111000015866,
+        "move": [
+          6,
+          5
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "强制攻击链",
+          "phase_seconds": {
+            "preprocess": 0.00456490000942722,
+            "tactical": 0.015132100001210347
+          },
+          "decision_labels": [
+            "vcf_attack"
+          ]
+        }
+      },
+      {
+        "ply": 21,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          6,
+          5
+        ],
+        "proposed_move": [
+          9,
+          5
+        ],
+        "elapsed_seconds": 0.0002778000198304653,
+        "move": [
+          9,
+          5
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 22,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          9,
+          5
+        ],
+        "proposed_move": [
+          5,
+          6
+        ],
+        "elapsed_seconds": 0.004271600017091259,
+        "move": [
+          5,
+          6
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "制造双威胁",
+          "phase_seconds": {
+            "preprocess": 0.0027760000084526837,
+            "tactical": 0.0014732999843545258
+          },
+          "decision_labels": [
+            "create_double_threat"
+          ]
+        }
+      },
+      {
+        "ply": 23,
+        "player": 1,
+        "player_id": "reference",
+        "last_opponent_move": [
+          5,
+          6
+        ],
+        "proposed_move": [
+          3,
+          8
+        ],
+        "elapsed_seconds": 0.00024009999469853938,
+        "move": [
+          3,
+          8
+        ],
+        "telemetry": {
+          "player": 1,
+          "depth": 2,
+          "nodes": 168,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "",
+          "phase_seconds": {},
+          "decision_labels": [
+            "unclassified"
+          ]
+        }
+      },
+      {
+        "ply": 24,
+        "player": 2,
+        "player_id": "candidate",
+        "last_opponent_move": [
+          3,
+          8
+        ],
+        "proposed_move": [
+          8,
+          3
+        ],
+        "elapsed_seconds": 0.00014200000441633165,
+        "move": [
+          8,
+          3
+        ],
+        "telemetry": {
+          "player": 2,
+          "depth": 0,
+          "nodes": 0,
+          "tt_hits": 0,
+          "extension_nodes": 0,
+          "shared_state_updates": 0,
+          "shared_state_full_rebuilds": 0,
+          "leaf_vct_calls": 0,
+          "leaf_vct_wins": 0,
+          "leaf_vct_seconds": 0.0,
+          "reason": "立即获胜",
+          "phase_seconds": {
+            "preprocess": 0.00013760000001639128
+          },
+          "decision_labels": [
+            "immediate_win"
+          ]
+        }
+      }
+    ],
+    "result": {
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "moves": 24,
+      "elapsed_seconds_by_player": {
+        "black": 0.21053459998802282,
+        "white": 22.222225100034848
+      }
+    },
+    "final_board": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_id": "11x5:11x5-r03:True",
+    "replay_verified": true
+  }
+]

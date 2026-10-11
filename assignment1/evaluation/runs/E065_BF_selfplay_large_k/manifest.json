@@ -1,0 +1,180 @@
+{
+  "started_utc": "2026-10-10T18:56:35.622766+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1\\evaluation\\run_iterations.py",
+    "assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "--output",
+    "assignment1\\evaluation\\runs\\E065_BF_selfplay_large_k",
+    "--time",
+    "1.0",
+    "--openings",
+    "2",
+    "--seed",
+    "4065",
+    "--configs",
+    "9x5,11x5,13x6",
+    "--skip-probes"
+  ],
+  "budget": 1.0,
+  "seed": 4065,
+  "openings": {
+    "9x5": [
+      {
+        "id": "9x5-r01",
+        "moves": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x5-r02",
+        "moves": [
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "11x5": [
+      {
+        "id": "11x5-r01",
+        "moves": [
+          [
+            8,
+            6
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "11x5-r02",
+        "moves": [
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "13x6": [
+      {
+        "id": "13x6-r01",
+        "moves": [
+          [
+            3,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "13x6-r02",
+        "moves": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ]
+  },
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "opening_modes": [
+    "quiet"
+  ],
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

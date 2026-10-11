@@ -1,0 +1,380 @@
+{
+  "started_utc": "2026-10-10T09:13:48.098258+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\07_final_quiet_v2\\sources\\final_ai.py",
+    "sha256": "4a40b816ecec05579aa2e5c013c1634e9389cb8c35582feca8f5d5f8862cdac0"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\07_final_quiet_v2\\sources\\b0.py",
+    "sha256": "24f62a62a4aae71faf34f26739a186ccffc2ea1163b1b8602ac698fb15f16fd1"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1/evaluation/run_iterations.py",
+    "assignment1/experiments/final_evidence/07_final_quiet_v2/sources/final_ai.py",
+    "assignment1/experiments/final_evidence/07_final_quiet_v2/sources/b0.py",
+    "--output",
+    "assignment1/experiments/final_evidence/07_final_quiet_v2/overall",
+    "--time",
+    "5",
+    "--openings",
+    "5",
+    "--configs",
+    "7x4,9x4,9x5",
+    "--opening-modes",
+    "quiet",
+    "--seed",
+    "20261011",
+    "--skip-probes"
+  ],
+  "budget": 5.0,
+  "seed": 20261011,
+  "openings": {
+    "7x4": [
+      {
+        "id": "7x4-r15",
+        "moves": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "7x4-r41",
+        "moves": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "7x4-r57",
+        "moves": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "7x4-r74",
+        "moves": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "7x4-r124",
+        "moves": [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "9x4": [
+      {
+        "id": "9x4-r59",
+        "moves": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x4-r73",
+        "moves": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x4-r90",
+        "moves": [
+          [
+            7,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x4-r102",
+        "moves": [
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x4-r121",
+        "moves": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "9x5": [
+      {
+        "id": "9x5-r01",
+        "moves": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x5-r02",
+        "moves": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x5-r03",
+        "moves": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x5-r04",
+        "moves": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x5-r05",
+        "moves": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ]
+  },
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "opening_modes": [
+    "quiet"
+  ],
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

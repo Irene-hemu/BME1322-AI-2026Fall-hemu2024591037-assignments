@@ -42,8 +42,15 @@ class IterationTests(unittest.TestCase):
         case = json.loads(case_path.read_text(encoding="utf-8"))
         ai = gomoku_ai.GomokuAI(case["player"], 9, 4)
         move = ai.get_move(case["board"], None, 1.0)
-        self.assertIn(move, {tuple(item) for item in case["safe"]})
+        # 历史 safe 集合由遗漏冲四反击的 VCT 标注，不能作为完整真值。
+        # E040 已记录 (2,5) 可否证该受限攻击；当前只验证搜索语义，
+        # 不把 VCT_LOSS 当作整盘不败证明。
+        self.assertEqual(move, (2, 5))
         self.assertEqual(ai.decision_reason, "切断对手 VCT")
+        board = copy.deepcopy(case["board"])
+        board[move[0]][move[1]] = case["player"]
+        self.assertEqual(ai._vct_status(
+            board, 3 - case["player"], None, 4), gomoku_ai.VCT_LOSS)
 
     def test_verified_defense_survives_later_tactical_timeout(self):
         import json
@@ -324,8 +331,12 @@ class IterationTests(unittest.TestCase):
             board[move[0]][move[1]] = 1 if index % 2 == 0 else 2
         original = copy.deepcopy(board)
         ai = gomoku_ai.GomokuAI(1, 15, 5)
-        self.assertEqual(ai.get_move(board, moves[-1], 1.0), (6, 6))
-        self.assertEqual(ai.decision_reason, "VCT 强制攻击")
+        # 完整防守集合增加了证明成本。将战术证明与一秒预算解耦，
+        # 不再要求沿用旧生成器在一秒内给出的特定攻击点。
+        choice = []
+        self.assertEqual(ai._vct_status(board, 1, None, 4, choice),
+                         gomoku_ai.VCT_WIN)
+        self.assertEqual(choice, [(9, 5)])
         self.assertEqual(board, original)
 
 

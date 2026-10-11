@@ -1,0 +1,14 @@
+{
+  "Pid": 53588,
+  "State": "running",
+  "ResultDirectory": "assignment1/evaluation/runs/E064_BF_selfplay_results",
+  "Started": "2026-10-11T02:50:27.5349784+08:00",
+  "Source": "BF_current_hybrid.py",
+  "BudgetSeconds": 1.0,
+  "Configurations": [
+    "7x3",
+    "9x4",
+    "15x5"
+  ],
+  "GamesPerConfiguration": 4
+}

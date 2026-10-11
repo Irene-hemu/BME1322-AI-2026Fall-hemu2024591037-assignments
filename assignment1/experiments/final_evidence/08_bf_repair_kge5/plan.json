@@ -1,0 +1,41 @@
+{
+  "candidate": "修复版 F",
+  "reference": "修复前 BF",
+  "budget_seconds": 5,
+  "seed": 20261012,
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "configs": [
+    {
+      "config": "9x4",
+      "openings": 1
+    },
+    {
+      "config": "9x5",
+      "openings": 3
+    },
+    {
+      "config": "11x5",
+      "openings": 3
+    },
+    {
+      "config": "15x5",
+      "openings": 3
+    },
+    {
+      "config": "13x6",
+      "openings": 3
+    },
+    {
+      "config": "15x7",
+      "openings": 3
+    }
+  ],
+  "total_games": 32,
+  "k_ge_5_games": 30,
+  "execution": "serial detached background",
+  "sources": {
+    "after_bf.py": "4a40b816ecec05579aa2e5c013c1634e9389cb8c35582feca8f5d5f8862cdac0",
+    "before_bf.py": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "python": "D:\\conda_data\\python.exe"
+}

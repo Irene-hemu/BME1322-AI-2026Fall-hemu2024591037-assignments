@@ -34,12 +34,12 @@ assignment1/
 
 建议按下面顺序阅读：
 
-1. **理解设计与结果**：[report.md](report.md)。先读第 1 节的问题和第 7 节的总体结果，再看算法细节。
+1. **理解设计与结果**：[report.md](report.md)。先读第 1 节的问题和第 3 节的实验结果，再看算法细节。
 2. **核查证据**：[最终证据入口](experiments/final_evidence/README.md)。B0/BF 对局、战术题、单变量消融与组消融分别回答不同问题。
 3. **了解取舍**：[关键迭代](experiments/key_iterations/README.md)与[时间线](experiments/TIMELINE.md)。这里包含被撤回的方案及其原因。
 4. **运行或检查实现**：使用下方启动命令；核心算法见 [gomoku_ai.py](gomoku_ai.py)，原始历史记录按需查阅 [archive](experiments/archive/README.md)。
 
-当前报告对应重构前冻结版 BF，版本身份见[冻结清单](experiments/final_evidence/BF_PRE_REFACTOR_MANIFEST.json)。历史实验使用的预算和版本会在报告中单独标明。
+正式提交采用 **BF 修复版（F）**，唯一 AI 入口为 `assignment1/gomoku_ai.py`，身份见 [FINAL_SUBMISSION.json](FINAL_SUBMISSION.json)。旧 BF、B0 与 R1/D1/X 系列保存在实验目录，不作为其他提交入口。版本目录与实验快照说明见 [版本管理](docs/VERSION_MANAGEMENT.md)。
 
 ## 启动游戏
 

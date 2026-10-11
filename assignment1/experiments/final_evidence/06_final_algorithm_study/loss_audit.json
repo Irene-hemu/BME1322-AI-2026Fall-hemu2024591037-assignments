@@ -1,0 +1,496 @@
+[
+  {
+    "id": "7x4:7x4-r01:True",
+    "moves": 9,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          2,
+          1
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          5,
+          1
+        ],
+        "BF_reason": "VCT 强制攻击",
+        "BF_seconds": 0.015717800008133054
+      },
+      {
+        "ply": 8,
+        "move": [
+          0,
+          2
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7x4:7x4-r03:True",
+    "moves": 9,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          3,
+          2
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          3,
+          2
+        ],
+        "BF_reason": "候选范围内未找到完全防守",
+        "BF_seconds": 0.04131889998097904
+      },
+      {
+        "ply": 8,
+        "move": [
+          0,
+          0
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7x4:7x4-r04:True",
+    "moves": 11,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          1,
+          3
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          4,
+          3
+        ],
+        "BF_reason": "VCT 强制攻击",
+        "BF_seconds": 0.01310050001484342
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          6
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "ply": 10,
+        "move": [
+          1,
+          5
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7x4:7x4-r09:True",
+    "moves": 11,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          3,
+          5
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          3,
+          5
+        ],
+        "BF_reason": "候选范围内未找到完全防守",
+        "BF_seconds": 0.03714249999029562
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          1
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "ply": 10,
+        "move": [
+          1,
+          5
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9x4:9x4-r01:True",
+    "moves": 9,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          5,
+          6
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          3,
+          5
+        ],
+        "BF_reason": "VCT 强制攻击",
+        "BF_seconds": 0.0190563999931328
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          5
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            5
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9x4:9x4-r03:True",
+    "moves": 9,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          4,
+          6
+        ],
+        "reason": "候选范围内未找到完全防守",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          2,
+          4
+        ],
+        "BF_reason": "VCT 强制攻击",
+        "BF_seconds": 0.03463109998847358
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          5
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            5
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9x4:9x4-r05:True",
+    "moves": 13,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          6,
+          3
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_immediate_wins": [],
+        "BF_move": [
+          6,
+          3
+        ],
+        "BF_reason": "防止对手双威胁",
+        "BF_seconds": 0.0331391999789048
+      },
+      {
+        "ply": 8,
+        "move": [
+          4,
+          6
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_immediate_wins": []
+      },
+      {
+        "ply": 10,
+        "move": [
+          5,
+          4
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "ply": 12,
+        "move": [
+          3,
+          1
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9x4:9x4-r08:True",
+    "moves": 17,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          3,
+          5
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 5,
+        "black_immediate_wins": [],
+        "BF_move": [
+          3,
+          5
+        ],
+        "BF_reason": "防止对手双威胁",
+        "BF_seconds": 0.4320902999897953
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          7
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 3,
+        "black_immediate_wins": []
+      },
+      {
+        "ply": 10,
+        "move": [
+          5,
+          6
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_immediate_wins": []
+      },
+      {
+        "ply": 12,
+        "move": [
+          4,
+          4
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 1,
+        "black_immediate_wins": []
+      },
+      {
+        "ply": 14,
+        "move": [
+          7,
+          3
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            7,
+            3
+          ]
+        ]
+      },
+      {
+        "ply": 16,
+        "move": [
+          3,
+          1
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9x4:9x4-r09:True",
+    "moves": 13,
+    "white_decisions": [
+      {
+        "ply": 6,
+        "move": [
+          2,
+          4
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 4,
+        "black_immediate_wins": [],
+        "BF_move": [
+          2,
+          4
+        ],
+        "BF_reason": "防止对手双威胁",
+        "BF_seconds": 0.2797677999769803
+      },
+      {
+        "ply": 8,
+        "move": [
+          3,
+          6
+        ],
+        "reason": "防止对手双威胁",
+        "depth": 2,
+        "black_immediate_wins": []
+      },
+      {
+        "ply": 10,
+        "move": [
+          3,
+          3
+        ],
+        "reason": "封堵对手一步获胜",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "ply": 12,
+        "move": [
+          1,
+          2
+        ],
+        "reason": "对手双威胁已形成，只能封堵一端",
+        "depth": 0,
+        "black_immediate_wins": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      }
+    ]
+  }
+]

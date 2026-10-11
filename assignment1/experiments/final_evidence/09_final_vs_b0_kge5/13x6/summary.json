@@ -1,0 +1,34 @@
+{
+  "probes": {},
+  "by_config": {
+    "13x6": {
+      "games": 6,
+      "wins": 6,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 25.833333333333332,
+      "candidate_calls": 67,
+      "mean_seconds": 3.990239232835454,
+      "p95_seconds": 4.950086599972565,
+      "max_seconds": 4.950167600007262,
+      "mean_depth": 3.1044776119402986,
+      "zero_depth_calls": 13,
+      "violations": [],
+      "unique_transcripts": 6,
+      "decision_label_counts": {
+        "unclassified": 51,
+        "defend_double_threat": 3,
+        "mandatory_block": 1,
+        "create_double_threat": 6,
+        "immediate_win": 6
+      },
+      "paired_openings": 3,
+      "paired_outcomes": {
+        "candidate_sweeps": 3,
+        "split": 0,
+        "candidate_swept": 0
+      }
+    }
+  }
+}

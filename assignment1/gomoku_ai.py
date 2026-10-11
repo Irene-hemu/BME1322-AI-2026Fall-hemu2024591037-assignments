@@ -1021,8 +1021,13 @@ class GomokuAI:
         return details
 
     def _vct_defences(self, board, attacker, fork_details, deadline):
-        """枚举能消除当前全部双威胁准备着的防守着。"""
+        """枚举直接化解威胁及以一步胜点迫使攻击方应手的防守。"""
         defender = self._other_player(attacker)
+        # 冲四反击无需占据攻击方的威胁点：下一手的直接胜点会迫使
+        # 攻击方先封堵。只缺两格窗口的每个端点都能产生这种反击，
+        # 必须全局保留，交给递归验证，不能按“消除了活三”筛掉。
+        defender_wins, defender_graph = self._residual_two_graph(board, defender)
+        counterthreats = defender_wins | set(defender_graph)
         relevant = []
         for creator, wins in fork_details:
             for move in (creator, *wins):
@@ -1035,9 +1040,16 @@ class GomokuAI:
             if move not in relevant:
                 relevant.append(move)
 
+        for move in sorted(counterthreats):
+            if move not in relevant:
+                relevant.append(move)
+
         defences = []
         for move in relevant:
             self._check_tactical_deadline(deadline)
+            if move in counterthreats:
+                defences.append(move)
+                continue
             row, col = move
             board[row][col] = defender
             try:
@@ -1311,7 +1323,8 @@ class GomokuAI:
         if deadline is not None and time.perf_counter() >= deadline:
             raise SearchTimeout
 
-    def _minimax_value(self, board, depth, player_to_move, last_move, last_player, deadline=None, candidate_limit=None):
+    def _minimax_value(self, board, depth, player_to_move, last_move, last_player,
+                       deadline=None, candidate_limit=None, ply=0):
         """普通 MiniMax，供测试和学习对照；不由正式 get_move 调用。"""
         self._check_deadline(deadline)
         terminal = self._terminal_or_leaf(board, depth, last_move, last_player, player_to_move, deadline)
@@ -1327,7 +1340,9 @@ class GomokuAI:
             for row, col in moves:
                 board[row][col] = player_to_move
                 try:
-                    value = max(value, self._minimax_value(board, depth - 1, self._other_player(player_to_move), (row, col), player_to_move, deadline, candidate_limit))
+                    value = max(value, self._minimax_value(
+                        board, depth - 1, self._other_player(player_to_move),
+                        (row, col), player_to_move, deadline, candidate_limit, ply + 1))
                 finally:
                     board[row][col] = EMPTY
             return value
@@ -1335,7 +1350,9 @@ class GomokuAI:
         for row, col in moves:
             board[row][col] = player_to_move
             try:
-                value = min(value, self._minimax_value(board, depth - 1, self._other_player(player_to_move), (row, col), player_to_move, deadline, candidate_limit))
+                value = min(value, self._minimax_value(
+                    board, depth - 1, self._other_player(player_to_move),
+                    (row, col), player_to_move, deadline, candidate_limit, ply + 1))
             finally:
                 board[row][col] = EMPTY
         return value

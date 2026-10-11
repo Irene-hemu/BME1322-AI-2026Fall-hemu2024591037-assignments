@@ -1,0 +1,112 @@
+{
+  "started_utc": "2026-10-10T10:07:52.620518+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\08_bf_repair_kge5\\sources\\after_bf.py",
+    "sha256": "4a40b816ecec05579aa2e5c013c1634e9389cb8c35582feca8f5d5f8862cdac0"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\08_bf_repair_kge5\\sources\\before_bf.py",
+    "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\08_bf_repair_kge5\\sources\\after_bf.py",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\08_bf_repair_kge5\\sources\\before_bf.py",
+    "--output",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\08_bf_repair_kge5\\15x5",
+    "--time",
+    "5",
+    "--openings",
+    "3",
+    "--configs",
+    "15x5",
+    "--opening-modes",
+    "quiet",
+    "--seed",
+    "20261012",
+    "--skip-probes"
+  ],
+  "budget": 5.0,
+  "seed": 20261012,
+  "openings": {
+    "15x5": [
+      {
+        "id": "15x5-r01",
+        "moves": [
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            11,
+            7
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "15x5-r02",
+        "moves": [
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "15x5-r03",
+        "moves": [
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ]
+  },
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "opening_modes": [
+    "quiet"
+  ],
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

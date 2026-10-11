@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "6x4:6x4-r02:False:ply5",
+    "expected": [
+      3,
+      1
+    ],
+    "recorded_leaf_wins": 4,
+    "vct_off": {
+      "move": [
+        3,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.34367900001234375,
+      "depth": 6,
+      "nodes": 1761,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.31973600000492297,
+      "depth": 4,
+      "nodes": 438,
+      "leaf_vct_calls": 14,
+      "leaf_vct_wins": 4,
+      "leaf_vct_seconds": 0.20270159997744486,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r02:False:ply9",
+    "expected": [
+      0,
+      3
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        2,
+        2
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 0.0782838000159245,
+      "depth": 2,
+      "nodes": 55,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        0,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.1831518999824766,
+      "depth": 1,
+      "nodes": 11,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.12842299998737872,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r02:True:ply6",
+    "expected": [
+      3,
+      4
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.13877260001027025,
+      "depth": 5,
+      "nodes": 679,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.16637750001973473,
+      "depth": 3,
+      "nodes": 141,
+      "leaf_vct_calls": 7,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.1075342999829445,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r02:True:ply8",
+    "expected": [
+      1,
+      1
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        1,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.03803229998447932,
+      "depth": 3,
+      "nodes": 90,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        1,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.017288000002736226,
+      "depth": 1,
+      "nodes": 6,
+      "leaf_vct_calls": 1,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.0007222999993246049,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:False:ply5",
+    "expected": [
+      1,
+      1
+    ],
+    "recorded_leaf_wins": 5,
+    "vct_off": {
+      "move": [
+        1,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950026999984402,
+      "depth": 7,
+      "nodes": 9807,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        1,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500208999961615,
+      "depth": 6,
+      "nodes": 5011,
+      "leaf_vct_calls": 22,
+      "leaf_vct_wins": 5,
+      "leaf_vct_seconds": 0.9900793000124395,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:False:ply7",
+    "expected": [
+      2,
+      0
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        2,
+        3
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950025800004369,
+      "depth": 6,
+      "nodes": 7281,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        2,
+        0
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950024399993708,
+      "depth": 5,
+      "nodes": 5002,
+      "leaf_vct_calls": 8,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9900188000465278,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:False:ply9",
+    "expected": [
+      2,
+      3
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        2,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.95003470001393,
+      "depth": 5,
+      "nodes": 5171,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        2,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.95001869997941,
+      "depth": 5,
+      "nodes": 3173,
+      "leaf_vct_calls": 8,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9900939000362996,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:True:ply6",
+    "expected": [
+      2,
+      1
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        2,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950027599988971,
+      "depth": 6,
+      "nodes": 6914,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        2,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950022300006822,
+      "depth": 6,
+      "nodes": 5940,
+      "leaf_vct_calls": 10,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9902706000139005,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:True:ply10",
+    "expected": [
+      3,
+      2
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        3,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950019500014605,
+      "depth": 4,
+      "nodes": 4773,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950019299983978,
+      "depth": 4,
+      "nodes": 2883,
+      "leaf_vct_calls": 8,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9903593999624718,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:True:ply14",
+    "expected": [
+      4,
+      4
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.9500229000113904,
+      "depth": 3,
+      "nodes": 1770,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "战术预检预算用尽，继续主搜索"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950064799981192,
+      "depth": 3,
+      "nodes": 1038,
+      "leaf_vct_calls": 30,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9902285000716802,
+      "reason": "战术预检预算用尽，继续主搜索"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:True:ply16",
+    "expected": [
+      1,
+      0
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        3,
+        5
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.95002819999354,
+      "depth": 4,
+      "nodes": 2787,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        1,
+        0
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950033500004793,
+      "depth": 3,
+      "nodes": 1812,
+      "leaf_vct_calls": 46,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9903216999955475,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "6x4:6x4-r05:True:ply18",
+    "expected": [
+      3,
+      5
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        3,
+        5
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950041000003694,
+      "depth": 4,
+      "nodes": 3983,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        5
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950031199987279,
+      "depth": 4,
+      "nodes": 3180,
+      "leaf_vct_calls": 54,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9900251001236029,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "7x4:7x4-r02:False:ply5",
+    "expected": [
+      3,
+      4
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.028948099992703646,
+      "depth": 2,
+      "nodes": 43,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.4401210999931209,
+      "depth": 2,
+      "nodes": 43,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.4073292999819387,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "7x4:7x4-r03:False:ply5",
+    "expected": [
+      4,
+      2
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.08738169999560341,
+      "depth": 4,
+      "nodes": 240,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.45278419999522157,
+      "depth": 4,
+      "nodes": 240,
+      "leaf_vct_calls": 4,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.369169499957934,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "9x4:9x4-r03:True:ply6",
+    "expected": [
+      1,
+      4
+    ],
+    "recorded_leaf_wins": 2,
+    "vct_off": {
+      "move": [
+        1,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.08892760000890121,
+      "depth": 3,
+      "nodes": 120,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        1,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.025714100018376485,
+      "depth": 1,
+      "nodes": 6,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 2,
+      "leaf_vct_seconds": 0.003624300006777048,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:False:ply11",
+    "expected": [
+      3,
+      4
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950032100023236,
+      "depth": 5,
+      "nodes": 4531,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "排除已证明的 VCT 败着"
+    },
+    "vct_on": {
+      "move": [
+        3,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950040700001409,
+      "depth": 4,
+      "nodes": 3515,
+      "leaf_vct_calls": 8,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9903625000151806,
+      "reason": "排除已证明的 VCT 败着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:False:ply21",
+    "expected": [
+      5,
+      2
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        5,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950019200012321,
+      "depth": 3,
+      "nodes": 4896,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        5,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950020399992354,
+      "depth": 3,
+      "nodes": 4445,
+      "leaf_vct_calls": 115,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9900768000807147,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:False:ply23",
+    "expected": [
+      6,
+      4
+    ],
+    "recorded_leaf_wins": 12,
+    "vct_off": {
+      "move": [
+        6,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950034400011646,
+      "depth": 4,
+      "nodes": 5620,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        6,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950047899998026,
+      "depth": 4,
+      "nodes": 4097,
+      "leaf_vct_calls": 54,
+      "leaf_vct_wins": 12,
+      "leaf_vct_seconds": 0.9903716000262648,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:True:ply10",
+    "expected": [
+      2,
+      3
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        2,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950020599993877,
+      "depth": 4,
+      "nodes": 7036,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        2,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950040399999125,
+      "depth": 4,
+      "nodes": 6126,
+      "leaf_vct_calls": 12,
+      "leaf_vct_wins": 6,
+      "leaf_vct_seconds": 0.9901342999655753,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:True:ply12",
+    "expected": [
+      4,
+      3
+    ],
+    "recorded_leaf_wins": 10,
+    "vct_off": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950033800007077,
+      "depth": 5,
+      "nodes": 6446,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950026300008176,
+      "depth": 4,
+      "nodes": 3976,
+      "leaf_vct_calls": 45,
+      "leaf_vct_wins": 10,
+      "leaf_vct_seconds": 0.990151399950264,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:True:ply22",
+    "expected": [
+      4,
+      2
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950019499985501,
+      "depth": 4,
+      "nodes": 5189,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950022299977718,
+      "depth": 3,
+      "nodes": 3791,
+      "leaf_vct_calls": 59,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9902449000510387,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r01:True:ply34",
+    "expected": [
+      4,
+      1
+    ],
+    "recorded_leaf_wins": 9,
+    "vct_off": {
+      "move": [
+        7,
+        3
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950023200013675,
+      "depth": 4,
+      "nodes": 5750,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500650000118185,
+      "depth": 3,
+      "nodes": 4191,
+      "leaf_vct_calls": 116,
+      "leaf_vct_wins": 11,
+      "leaf_vct_seconds": 0.9905168001714628,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r02:False:ply27",
+    "expected": [
+      6,
+      5
+    ],
+    "recorded_leaf_wins": 11,
+    "vct_off": {
+      "move": [
+        6,
+        5
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950022100005299,
+      "depth": 3,
+      "nodes": 1596,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        6,
+        5
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950033000000985,
+      "depth": 3,
+      "nodes": 1556,
+      "leaf_vct_calls": 30,
+      "leaf_vct_wins": 11,
+      "leaf_vct_seconds": 0.9904655998689122,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "9x5:9x5-r02:True:ply34",
+    "expected": [
+      4,
+      1
+    ],
+    "recorded_leaf_wins": 4,
+    "vct_off": {
+      "move": [
+        3,
+        1
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950047899998026,
+      "depth": 3,
+      "nodes": 1017,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "排除已证明的 VCT 败着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        1
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.95003470001393,
+      "depth": 2,
+      "nodes": 418,
+      "leaf_vct_calls": 10,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9902013000100851,
+      "reason": "排除已证明的 VCT 败着"
+    }
+  },
+  {
+    "id": "11x5:11x5-r01:False:ply9",
+    "expected": [
+      8,
+      6
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        8,
+        6
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950054300017655,
+      "depth": 4,
+      "nodes": 4186,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        8,
+        6
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950027900020359,
+      "depth": 4,
+      "nodes": 3588,
+      "leaf_vct_calls": 55,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.990106399927754,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "11x5:11x5-r01:True:ply14",
+    "expected": [
+      6,
+      3
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950033600005554,
+      "depth": 4,
+      "nodes": 2208,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "保留未被 VCT 证明击败的着法"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950042500015115,
+      "depth": 4,
+      "nodes": 1638,
+      "leaf_vct_calls": 3,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9904389999865089,
+      "reason": "保留未被 VCT 证明击败的着法"
+    }
+  },
+  {
+    "id": "11x5:11x5-r01:True:ply18",
+    "expected": [
+      4,
+      7
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        7
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950023400015198,
+      "depth": 5,
+      "nodes": 2513,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        7
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950025600002846,
+      "depth": 5,
+      "nodes": 2005,
+      "leaf_vct_calls": 9,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9900059000065085,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "11x5:11x5-r01:True:ply74",
+    "expected": [
+      1,
+      7
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        1,
+        7
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500358999939635,
+      "depth": 2,
+      "nodes": 600,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        1,
+        7
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950049400009448,
+      "depth": 2,
+      "nodes": 567,
+      "leaf_vct_calls": 21,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9903228999755811,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "11x5:11x5-r02:False:ply11",
+    "expected": [
+      4,
+      3
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950045199977467,
+      "depth": 4,
+      "nodes": 4436,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        3
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500349999871105,
+      "depth": 4,
+      "nodes": 3985,
+      "leaf_vct_calls": 45,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9904368000279646,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "11x5:11x5-r02:True:ply12",
+    "expected": [
+      4,
+      4
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950027400016552,
+      "depth": 5,
+      "nodes": 3480,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        4
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950022000004537,
+      "depth": 5,
+      "nodes": 2929,
+      "leaf_vct_calls": 15,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9917683999228757,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "11x5:11x5-r02:True:ply48",
+    "expected": [
+      7,
+      2
+    ],
+    "recorded_leaf_wins": 3,
+    "vct_off": {
+      "move": [
+        7,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500510999932885,
+      "depth": 4,
+      "nodes": 2345,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        7,
+        2
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950025800004369,
+      "depth": 3,
+      "nodes": 1477,
+      "leaf_vct_calls": 21,
+      "leaf_vct_wins": 3,
+      "leaf_vct_seconds": 0.9903823999338783,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "15x5:15x5-r01:False:ply5",
+    "expected": [
+      8,
+      11
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        8,
+        10
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950050999992527,
+      "depth": 4,
+      "nodes": 5154,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        8,
+        11
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.9500325999979395,
+      "depth": 4,
+      "nodes": 4072,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.990044600010151,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "15x5:15x5-r01:False:ply7",
+    "expected": [
+      6,
+      11
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        6,
+        11
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950041299976874,
+      "depth": 4,
+      "nodes": 4843,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        6,
+        11
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950048400001833,
+      "depth": 4,
+      "nodes": 3345,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9926378000236582,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "15x5:15x5-r01:False:ply9",
+    "expected": [
+      8,
+      10
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        8,
+        10
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950020400021458,
+      "depth": 4,
+      "nodes": 4762,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        8,
+        10
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950029100000393,
+      "depth": 4,
+      "nodes": 4044,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9901165000046603,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "15x5:15x5-r01:True:ply6",
+    "expected": [
+      7,
+      9
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        7,
+        9
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950041799980681,
+      "depth": 4,
+      "nodes": 5917,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        7,
+        9
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950029500003438,
+      "depth": 4,
+      "nodes": 4475,
+      "leaf_vct_calls": 3,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.9900521000381559,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    }
+  },
+  {
+    "id": "15x5:15x5-r01:True:ply12",
+    "expected": [
+      6,
+      12
+    ],
+    "recorded_leaf_wins": 2,
+    "vct_off": {
+      "move": [
+        6,
+        12
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.11261899999226443,
+      "depth": 3,
+      "nodes": 97,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        6,
+        12
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 0.04673470000852831,
+      "depth": 1,
+      "nodes": 6,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 2,
+      "leaf_vct_seconds": 0.008769000007305294,
+      "reason": "防止对手双威胁"
+    }
+  },
+  {
+    "id": "15x5:15x5-r02:False:ply27",
+    "expected": [
+      4,
+      8
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        4,
+        5
+      ],
+      "correct": false,
+      "input_unchanged": true,
+      "seconds": 4.950038500013761,
+      "depth": 3,
+      "nodes": 803,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "Alpha-Beta 搜索超时，返回当前最佳着"
+    },
+    "vct_on": {
+      "move": [
+        4,
+        8
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 1.863883199985139,
+      "depth": 1,
+      "nodes": 8,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 1,
+      "leaf_vct_seconds": 0.7329933999862988,
+      "reason": "Alpha-Beta 迭代加深"
+    }
+  },
+  {
+    "id": "15x5:15x5-r02:True:ply26",
+    "expected": [
+      7,
+      9
+    ],
+    "recorded_leaf_wins": 1,
+    "vct_off": {
+      "move": [
+        7,
+        9
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 4.950038899987703,
+      "depth": 4,
+      "nodes": 888,
+      "leaf_vct_calls": 0,
+      "leaf_vct_wins": 0,
+      "leaf_vct_seconds": 0.0,
+      "reason": "防止对手双威胁"
+    },
+    "vct_on": {
+      "move": [
+        7,
+        9
+      ],
+      "correct": true,
+      "input_unchanged": true,
+      "seconds": 1.0437937999959104,
+      "depth": 1,
+      "nodes": 6,
+      "leaf_vct_calls": 2,
+      "leaf_vct_wins": 2,
+      "leaf_vct_seconds": 0.8356745000055525,
+      "reason": "防止对手双威胁"
+    }
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "started_utc": "2026-10-10T18:15:48.715766+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "sha256": "d2ce455ef01af93f0640c0824166b9454777dd420105ba686bd3954ef0a9a2af"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\random_ai.py",
+    "sha256": "3104bdb187973aec6a3de8970fda541f6a37c9921195805fb792ee1e0658cd7f"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1\\evaluation\\run_iterations.py",
+    "assignment1\\experiments\\final_evidence\\01_baseline_comparison\\baselines\\BF_current_hybrid.py",
+    "assignment1\\random_ai.py",
+    "--output",
+    "assignment1\\evaluation\\runs\\E063_BF_B0_vs_random_20each\\BF_vs_random",
+    "--time",
+    "5.0",
+    "--openings",
+    "10",
+    "--seed",
+    "3063",
+    "--configs",
+    "5x3,9x4",
+    "--skip-probes",
+    "--empty"
+  ],
+  "budget": 5.0,
+  "seed": 3063,
+  "openings": {
+    "5x3": [
+      {
+        "id": "empty-0",
+        "moves": []
+      },
+      {
+        "id": "empty-1",
+        "moves": []
+      },
+      {
+        "id": "empty-2",
+        "moves": []
+      },
+      {
+        "id": "empty-3",
+        "moves": []
+      },
+      {
+        "id": "empty-4",
+        "moves": []
+      },
+      {
+        "id": "empty-5",
+        "moves": []
+      },
+      {
+        "id": "empty-6",
+        "moves": []
+      },
+      {
+        "id": "empty-7",
+        "moves": []
+      },
+      {
+        "id": "empty-8",
+        "moves": []
+      },
+      {
+        "id": "empty-9",
+        "moves": []
+      }
+    ],
+    "9x4": [
+      {
+        "id": "empty-0",
+        "moves": []
+      },
+      {
+        "id": "empty-1",
+        "moves": []
+      },
+      {
+        "id": "empty-2",
+        "moves": []
+      },
+      {
+        "id": "empty-3",
+        "moves": []
+      },
+      {
+        "id": "empty-4",
+        "moves": []
+      },
+      {
+        "id": "empty-5",
+        "moves": []
+      },
+      {
+        "id": "empty-6",
+        "moves": []
+      },
+      {
+        "id": "empty-7",
+        "moves": []
+      },
+      {
+        "id": "empty-8",
+        "moves": []
+      },
+      {
+        "id": "empty-9",
+        "moves": []
+      }
+    ]
+  },
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "opening_modes": [
+    "quiet"
+  ],
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}
