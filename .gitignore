@@ -13,6 +13,7 @@ tmp/
 /assignment-1-code/
 
 # Working report backups; reviewed source and experiment evidence stay tracked.
+/assignment1/check/
 /assignment1/docs/report/backups/
 /assignment1/experiments/final_evidence/09_final_vs_b0_kge5/report_before_results.md
 
