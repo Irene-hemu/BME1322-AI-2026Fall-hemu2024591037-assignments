@@ -25,6 +25,8 @@
   - [3.4 单变量消融：已采用机制的作用与证据](#ablation)
   - [3.5 设计选择与扩展比较](#exploration)
 - [4. 讨论：设计改进与研究认识](#discussion)
+  - [4.1 技术改进中的经验与边界](#counterattack-audit)
+  - [4.2 研究组织中的经验与后续应用](#discussion-exp)
 - [5. 结论](#conclusion)
 - [参考资料与复现入口](#references)
 
