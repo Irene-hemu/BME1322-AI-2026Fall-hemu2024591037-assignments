@@ -1,0 +1,182 @@
+{
+  "started_utc": "2026-10-11T06:49:28.424312+00:00",
+  "candidate": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "955b4ca1c1ad2819976625912a7f31b03fe822594e020fa749feb0bb5578d3eb"
+  },
+  "reference": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\gomoku_ai.py",
+    "sha256": "955b4ca1c1ad2819976625912a7f31b03fe822594e020fa749feb0bb5578d3eb"
+  },
+  "script": {
+    "path": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment1\\evaluation\\run_iterations.py",
+    "sha256": "b483e272a28fc90a7903d0bd164ac6ae5813470a24ed4d3b1c3cbb54528878bb"
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "command": [
+    "assignment1\\evaluation\\run_iterations.py",
+    "assignment1\\gomoku_ai.py",
+    "assignment1\\gomoku_ai.py",
+    "--output",
+    "assignment1\\evaluation\\runs\\E068_F_selfplay_k456_5s",
+    "--time",
+    "5.0",
+    "--openings",
+    "2",
+    "--seed",
+    "4068",
+    "--configs",
+    "9x4,11x5,13x6",
+    "--opening-modes",
+    "quiet",
+    "--skip-probes"
+  ],
+  "budget": 5.0,
+  "seed": 4068,
+  "openings": {
+    "9x4": [
+      {
+        "id": "9x4-r07",
+        "moves": [
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "9x4-r13",
+        "moves": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "11x5": [
+      {
+        "id": "11x5-r01",
+        "moves": [
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "11x5-r02",
+        "moves": [
+          [
+            7,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ],
+    "13x6": [
+      {
+        "id": "13x6-r01",
+        "moves": [
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            10
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      },
+      {
+        "id": "13x6-r02",
+        "moves": [
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "screening": "quiet-v2-no-forced-win-in-5-ply-both-colors"
+      }
+    ]
+  },
+  "opening_policy": "quiet-v2-no-forced-win-in-5-ply-both-colors",
+  "opening_modes": [
+    "quiet"
+  ],
+  "scope": "exploratory; trusted in-process AI; serial timing; timeouts counted as losses"
+}

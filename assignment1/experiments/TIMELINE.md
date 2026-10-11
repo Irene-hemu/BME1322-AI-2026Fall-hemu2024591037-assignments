@@ -1,5 +1,11 @@
 # 实验时间线
 
+## 2026-10-11 · 本文方法 F 与最终报告整理
+
+组合方法 BF 经防守反击检查修复形成本文方法 F。F 对 B0 的六配置、32 局五秒换色比较取得 28 胜 3 负 1 和，得分率 89.1%，见[09 批次](final_evidence/09_final_vs_b0_kge5/README.md)。报告第二章说明设计与理论，第三章保留机制实验和整体结果。F 的两配置各 20 局随机主验收、12 局补充随机配置及 24 局自对弈已完成，无协议违规，见[最终验收](final_evidence/10_final_validation/README.md)。
+
+下列记录保留各次迭代当时的实验对象与观察。旧 BF 战术标签的后续解释见[反击修复](../docs/VCT_COUNTERATTACK_FIX.md)。
+
 ## 2026-10-09 · 扩展安静开局与架构组消融
 
 - `final_evidence/01_baseline_comparison/results/expanded_quiet_matches_5openings/`：7×7/K=4、9×9/K=4、9×9/K=5 各五个安静开局并换色，共 30 局；BF 以 22:8 领先 B0。

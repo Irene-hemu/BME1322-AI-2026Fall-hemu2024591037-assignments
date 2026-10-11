@@ -1,5 +1,5 @@
 {
-  "label": "BF 修复版（报告中记为 F）",
+  "label": "本文方法（F）：组合方法 BF 加入防守反击检查",
   "formal_ai": {
     "path": "assignment1/gomoku_ai.py",
     "sha256": "955b4ca1c1ad2819976625912a7f31b03fe822594e020fa749feb0bb5578d3eb"

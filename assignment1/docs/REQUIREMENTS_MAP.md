@@ -1,5 +1,7 @@
 # A0：题目要求与实现映射
 
+当前版本说明（2026-10-11）：本表的 A1—A4、E054—E056 标记记录最初实现与验收阶段。正式提交为本文方法 F，当前回归 83 项通过；F 对 B0 六配置比较已完成，52 局随机对手与 24 局自对弈已完成，见[最终验收](../experiments/final_evidence/10_final_validation/README.md)。当前版本身份见 [VERSION_MANAGEMENT.md](VERSION_MANAGEMENT.md)，报告见 [report.md](../report.md)。
+
 状态标记：`待实现`、`已实现`、`已验证`。本表只记录已经有证据的状态。
 
 | 题目要求 | 计划实现位置 | 验证方式 | 状态 |

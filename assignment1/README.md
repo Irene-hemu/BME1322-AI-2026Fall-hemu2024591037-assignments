@@ -23,10 +23,11 @@ assignment1/
 ├── requirements.txt
 ├── tests/                   # 规则、协议、搜索与界面逻辑测试
 ├── experiments/
-│   ├── final_evidence/      # 基线比较、单模块与架构组消融
+│   ├── final_evidence/      # 最终验收、整体比较与机制实验
 │   ├── key_iterations/      # 按问题组织的七个关键阶段
 │   ├── TIMELINE.md          # 完整迭代时间线
-│   └── archive/             # 历史源码、失败尝试与原始记录
+│   ├── refactor_candidates/ # 结构、评价与搜索的扩展方案
+│   └── archive/             # 历史源码、逐轮研究与原始记录
 ├── evaluation/              # 配对评测工具及部分历史对局数据
 ├── benchmarks/              # 战术题、性能测量与棋谱分析
 └── docs/                    # 要求对照、设计记录与早期文稿
@@ -35,11 +36,11 @@ assignment1/
 建议按下面顺序阅读：
 
 1. **理解设计与结果**：[report.md](report.md)。先读第 1 节的问题和第 3 节的实验结果，再看算法细节。
-2. **核查证据**：[最终证据入口](experiments/final_evidence/README.md)。B0/BF 对局、战术题、单变量消融与组消融分别回答不同问题。
-3. **了解取舍**：[关键迭代](experiments/key_iterations/README.md)与[时间线](experiments/TIMELINE.md)。这里包含被撤回的方案及其原因。
+2. **核查证据**：[最终证据入口](experiments/final_evidence/README.md)。F 对 B0 的整体比较、反击修复、BF 的机制消融与扩展方案分别对应报告中的设计和实验。
+3. **了解取舍**：[关键迭代](experiments/key_iterations/README.md)与[时间线](experiments/TIMELINE.md)。这里记录问题、改动、实验观察与方案选择。
 4. **运行或检查实现**：使用下方启动命令；核心算法见 [gomoku_ai.py](gomoku_ai.py)，原始历史记录按需查阅 [archive](experiments/archive/README.md)。
 
-正式提交采用 **BF 修复版（F）**，唯一 AI 入口为 `assignment1/gomoku_ai.py`，身份见 [FINAL_SUBMISSION.json](FINAL_SUBMISSION.json)。旧 BF、B0 与 R1/D1/X 系列保存在实验目录，不作为其他提交入口。版本目录与实验快照说明见 [版本管理](docs/VERSION_MANAGEMENT.md)。
+正式提交采用 **本文方法（F）**，由组合方法 BF 加入防守反击检查形成，唯一 AI 入口为 `assignment1/gomoku_ai.py`，身份见 [FINAL_SUBMISSION.json](FINAL_SUBMISSION.json)。旧 BF、B0 与 R1/D1/X 系列保存在实验目录，不作为其他提交入口。版本目录与实验快照说明见 [版本管理](docs/VERSION_MANAGEMENT.md)。
 
 ## 启动游戏
 
@@ -98,4 +99,10 @@ python -m unittest discover -s assignment1/tests -v
 - [关键迭代主线](experiments/key_iterations/)
 - [完整实验时间线](experiments/TIMELINE.md)
 
-实验目录分为最终证据、关键迭代和历史归档。报告中的最终结论以课程空盘随机基线、B0/BF 五秒换色对局、协议检查、单模块消融和架构组消融为依据。
+实验目录分为最终证据、关键迭代和历史归档。整体结果以 F 对 B0 的六配置五秒换色对局为主：28 胜 3 负 1 和，得分率 89.1%。BF 的历史对局与消融用于解释组合形成过程及机制如何影响决策与计算；F 已完成两配置各 20 局随机主验收、12 局补充配置和 24 局自对弈，均无协议违规。
+
+## 提交材料与复现
+
+首次阅读只需报告、运行说明和[实验结果入口](experiments/final_evidence/README.md)。详细棋谱、源码快照和历史迭代保留在对应目录，供需要复核时查阅。正式 AI、游戏和测试使用标准库；可选的报告制图脚本另需 Matplotlib，Windows 下使用微软雅黑字体，不影响运行游戏。
+
+最终核查见[作业要求与提交检查](docs/SUBMISSION_AUDIT_2026-10-11.md)。课程下载副本、编辑备份、缓存和进程日志保留本地并通过 `.gitignore` 排除。

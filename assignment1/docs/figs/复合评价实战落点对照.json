@@ -1,0 +1,93 @@
+{
+  "source": "experiments/archive/historical_runs/E032_compound_eval/ablation.json",
+  "prefix": [
+    [
+      7,
+      7
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ]
+  ],
+  "off_eighth_moves": [
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "on_eighth_moves": [
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      7
+    ]
+  ],
+  "off_winners": [
+    1,
+    1,
+    1
+  ],
+  "on_winners": [
+    2,
+    0,
+    2
+  ],
+  "black_support_at_9_7": [
+    {
+      "directions": {
+        "1,0": 100,
+        "1,1": 100
+      },
+      "compound": 1000
+    },
+    {
+      "directions": {
+        "1,0": 100,
+        "1,1": 100
+      },
+      "compound": 1000
+    },
+    {
+      "directions": {
+        "1,1": 100
+      },
+      "compound": 0
+    }
+  ]
+}
