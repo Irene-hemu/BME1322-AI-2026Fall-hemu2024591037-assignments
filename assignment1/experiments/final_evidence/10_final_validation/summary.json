@@ -1,6 +1,6 @@
 {
   "formal_ai_sha256": "955b4ca1c1ad2819976625912a7f31b03fe822594e020fa749feb0bb5578d3eb",
-  "random_games": 52,
+  "random_games": 100,
   "selfplay_games": 24,
   "violations": 0,
   "all_recorded_replays_verified": true,
@@ -62,7 +62,7 @@
   ],
   "source_batches": [
     "E067_F_vs_random_20each",
-    "E068_F_random_k357_5s",
+    "E069_F_vs_random_20each_k357",
     "E067_F_selfplay_large_k_5s",
     "E068_F_selfplay_k456_5s"
   ]

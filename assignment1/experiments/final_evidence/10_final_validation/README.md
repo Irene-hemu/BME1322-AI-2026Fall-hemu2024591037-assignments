@@ -1,6 +1,6 @@
 # 本文方法 F：最终随机与自对弈验收
 
-四个批次均已按 manifest 的计划局数完成，使用当前提交源码 `955b4ca1…`，每步五秒。共 52 局随机对手对局与 24 局自对弈，全部无协议违规，全部棋谱的 `replay_verified` 为真。报告第 3.3 节采用这些结果。
+四个批次均已按 manifest 的计划局数完成，使用当前提交源码 `955b4ca1…`，每步五秒。共 100 局随机对手对局与 24 局自对弈，全部无协议违规，全部棋谱的 `replay_verified` 为真。报告第 3.3 节采用这些结果。
 
 ## 随机对手
 
@@ -14,7 +14,7 @@
 
 主验收：[E067 运行配置](../../../evaluation/runs/E067_F_vs_random_20each/manifest.json)、[汇总](../../../evaluation/runs/E067_F_vs_random_20each/summary.json)、[棋谱](../../../evaluation/runs/E067_F_vs_random_20each/games.json)。
 
-补充配置：[E068 运行配置](../../../evaluation/runs/E068_F_random_k357_5s/manifest.json)、[汇总](../../../evaluation/runs/E068_F_random_k357_5s/summary.json)、[棋谱](../../../evaluation/runs/E068_F_random_k357_5s/games.json)。
+补充配置：[E069 运行配置](../../../evaluation/runs/E069_F_vs_random_20each_k357/manifest.json)、[汇总](../../../evaluation/runs/E069_F_vs_random_20each_k357/summary.json)、[棋谱](../../../evaluation/runs/E069_F_vs_random_20each_k357/games.json)。
 
 ## 自对弈
 
