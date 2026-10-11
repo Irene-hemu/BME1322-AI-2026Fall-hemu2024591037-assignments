@@ -10,11 +10,11 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from ai_loader import load_ai
+from ai_registry import profile_labels, resolve_profile
 from gomoku_game import BLACK, EMPTY, WHITE, GomokuGame, InvalidMoveError
 from benchmarks.endgame_puzzles import PUZZLES, board_for
 
 PROJECT_DIR = Path(__file__).resolve().parent
-OPEN_SPIEL_MCTS_PATH = PROJECT_DIR / "evaluation" / "external" / "open_spiel_mcts_ai.py"
 # 15×15 常规棋盘下仍保持约 66 像素的格距，便于人机对弈与复盘。
 CANVAS_SIZE = 1_060
 GRID_MARGIN = 70
@@ -53,6 +53,7 @@ class GomokuGui(tk.Tk):
         self.title("BME1322 Assignment 1 · 广义五子棋")
         self.geometry("1540x1200")
         self.minsize(1460, 1120)
+        self._configure_styles()
 
         # 常规五子棋：15×15 棋盘，先形成五连者获胜。
         self.board_size_var = tk.IntVar(value=15)
@@ -62,8 +63,12 @@ class GomokuGui(tk.Tk):
         self.mode_var = tk.StringVar(value="人机对战")
         self.human_player_var = tk.StringVar(value="黑棋 X")
         self.puzzle_var = tk.StringVar(value="第 6 关 · 连环冲四")
-        self.black_ai_path_var = tk.StringVar(value=str(PROJECT_DIR / "gomoku_ai.py"))
-        self.white_ai_path_var = tk.StringVar(value=str(PROJECT_DIR / "random_ai.py"))
+        self.puzzle_values = tuple(f"第 {level} 关 · {puzzle['name']}" for level, puzzle in PUZZLES.items())
+        default_label = profile_labels()[0]
+        random_label = profile_labels()[1]
+        self.black_ai_var = tk.StringVar(value=default_label)
+        self.white_ai_var = tk.StringVar(value=random_label)
+        self.custom_ai_paths: dict[str, Path] = {}
         self.status_var = tk.StringVar(value="请设置模式和参数，然后点击“新开一局”。")
         self.debug_var = tk.StringVar(value="调试信息将在 AI 落子后显示。")
 
@@ -78,20 +83,36 @@ class GomokuGui(tk.Tk):
         self._build_layout()
         self._on_mode_change()
 
+    def _configure_styles(self) -> None:
+        style = ttk.Style(self)
+        if "clam" in style.theme_names():
+            style.theme_use("clam")
+        style.configure("Title.TLabel", font=("Microsoft YaHei UI", 16, "bold"), foreground="#17324D")
+        style.configure("Subtitle.TLabel", font=("Microsoft YaHei UI", 9), foreground="#5B6B7A")
+        style.configure("Section.TLabelframe", background="#F4F7FA", bordercolor="#C9D6E2")
+        style.configure("Section.TLabelframe.Label", font=("Microsoft YaHei UI", 10, "bold"), foreground="#17324D")
+        style.configure("Primary.TButton", font=("Microsoft YaHei UI", 10, "bold"), foreground="#FFFFFF", background="#2D6A9F", padding=(12, 7))
+        style.map("Primary.TButton", background=[("active", "#23557F")])
+        style.configure("Accent.TButton", font=("Microsoft YaHei UI", 10, "bold"), foreground="#FFFFFF", background="#C65D3A", padding=(12, 7))
+        style.map("Accent.TButton", background=[("active", "#9F482D")])
+        style.configure("Status.TLabel", background="#EAF2F8", foreground="#17324D", padding=10)
+
     def _build_layout(self) -> None:
-        root = ttk.Frame(self, padding=10)
+        root = ttk.Frame(self, padding=16)
         root.pack(fill="both", expand=True)
+        ttk.Label(root, text="广义五子棋 · 对抗搜索演示", style="Title.TLabel").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 2))
+        ttk.Label(root, text="选择模式、规则和 AI 后开始一局；残局模式会固定为 AI 执蓝棋、人类执粉棋。", style="Subtitle.TLabel").grid(row=1, column=0, columnspan=2, sticky="w", pady=(0, 12))
         root.columnconfigure(0, weight=1)
         root.columnconfigure(1, weight=0)
-        root.rowconfigure(1, weight=1)
+        root.rowconfigure(3, weight=1)
 
-        controls = ttk.LabelFrame(root, text="对局设置", padding=8)
-        controls.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
+        controls = ttk.LabelFrame(root, text="对局设置", padding=12, style="Section.TLabelframe")
+        controls.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(0, 12))
         for column in range(10):
             controls.columnconfigure(column, weight=1 if column in (5, 7) else 0)
 
         ttk.Label(controls, text="模式").grid(row=0, column=0, sticky="w")
-        self.mode_box = ttk.Combobox(controls, textvariable=self.mode_var, values=("人人对战", "人机对战", "机机对战"), state="readonly", width=10)
+        self.mode_box = ttk.Combobox(controls, textvariable=self.mode_var, values=("人人对战", "人机对战", "机机对战", "残局对弈"), state="readonly", width=10)
         self.mode_box.grid(row=0, column=1, padx=(4, 12))
         self.mode_box.bind("<<ComboboxSelected>>", lambda _event: self._on_mode_change())
         ttk.Label(controls, text="N").grid(row=0, column=2, sticky="w")
@@ -104,48 +125,40 @@ class GomokuGui(tk.Tk):
         ttk.Spinbox(controls, from_=600, to=1300, increment=50, textvariable=self.canvas_size_var, width=6).grid(row=0, column=9, sticky="w", padx=(4, 4))
 
         ttk.Label(controls, text="人类棋色").grid(row=1, column=0, sticky="w", pady=(8, 0))
-        self.human_box = ttk.Combobox(controls, textvariable=self.human_player_var, values=("黑棋 X", "白棋 O"), state="readonly", width=10)
+        self.human_box = ttk.Combobox(controls, textvariable=self.human_player_var, values=("黑棋 X", "白棋 O", "粉棋（固定）"), state="readonly", width=12)
         self.human_box.grid(row=1, column=1, padx=(4, 12), pady=(8, 0))
         ttk.Label(controls, text="黑棋 AI").grid(row=1, column=2, sticky="w", pady=(8, 0))
-        self.black_ai_entry = ttk.Entry(controls, textvariable=self.black_ai_path_var, width=45)
-        self.black_ai_entry.grid(row=1, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(8, 0))
-        ttk.Button(controls, text="选择…", command=lambda: self._choose_ai(self.black_ai_path_var)).grid(row=1, column=6, padx=(0, 8), pady=(8, 0))
-        ttk.Button(controls, text="OpenSpiel MCTS", command=lambda: self._select_open_spiel(self.black_ai_path_var)).grid(row=1, column=7, pady=(8, 0))
+        self.black_ai_box = ttk.Combobox(controls, textvariable=self.black_ai_var, values=profile_labels(), state="readonly", width=30)
+        self.black_ai_box.grid(row=1, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(8, 0))
+        ttk.Button(controls, text="自定义文件…", command=lambda: self._choose_ai(self.black_ai_var)).grid(row=1, column=6, padx=(0, 8), pady=(8, 0))
         ttk.Button(controls, text="应用画布", command=self.resize_canvas).grid(row=1, column=8, sticky="e", pady=(8, 0))
         ttk.Button(controls, text="新开一局", command=self.start_game).grid(row=1, column=9, sticky="e", pady=(8, 0))
 
         ttk.Label(controls, text="白棋 AI").grid(row=2, column=2, sticky="w", pady=(6, 0))
-        self.white_ai_entry = ttk.Entry(controls, textvariable=self.white_ai_path_var, width=45)
-        self.white_ai_entry.grid(row=2, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(6, 0))
-        ttk.Button(controls, text="选择…", command=lambda: self._choose_ai(self.white_ai_path_var)).grid(row=2, column=6, padx=(0, 8), pady=(6, 0))
-        ttk.Button(controls, text="OpenSpiel MCTS", command=lambda: self._select_open_spiel(self.white_ai_path_var)).grid(row=2, column=7, pady=(6, 0))
+        self.white_ai_box = ttk.Combobox(controls, textvariable=self.white_ai_var, values=profile_labels(), state="readonly", width=30)
+        self.white_ai_box.grid(row=2, column=3, columnspan=3, sticky="ew", padx=(4, 4), pady=(6, 0))
+        ttk.Button(controls, text="自定义文件…", command=lambda: self._choose_ai(self.white_ai_var)).grid(row=2, column=6, padx=(0, 8), pady=(6, 0))
         button_frame = ttk.Frame(controls)
         button_frame.grid(row=2, column=8, columnspan=2, sticky="e", pady=(6, 0))
         self.step_button = ttk.Button(button_frame, text="单步 AI", command=self.step_ai)
         self.step_button.pack(side="left")
         self.auto_button = ttk.Button(button_frame, text="自动运行", command=self.toggle_autoplay)
         self.auto_button.pack(side="left", padx=(6, 0))
-        ttk.Label(controls, text="残局对弈").grid(row=2, column=0, sticky="w", pady=(6, 0))
-        puzzle_values = tuple(
-            f"第 {level} 关 · {puzzle['name']}" for level, puzzle in PUZZLES.items())
-        self.puzzle_box = ttk.Combobox(
-            controls, textvariable=self.puzzle_var, values=puzzle_values,
-            state="readonly", width=18)
-        self.puzzle_box.grid(row=2, column=1, sticky="w", padx=(4, 12), pady=(6, 0))
-        ttk.Button(
-            controls, text="开始残局：你执粉方",
-            command=self.start_puzzle).grid(
-                row=3, column=0, columnspan=2, sticky="w", pady=(6, 0))
+        ttk.Label(controls, text="残局关卡").grid(row=3, column=0, sticky="w", pady=(8, 0))
+        self.puzzle_box = ttk.Combobox(controls, textvariable=self.puzzle_var, values=self.puzzle_values, state="readonly", width=24)
+        self.puzzle_box.grid(row=3, column=1, columnspan=3, sticky="w", padx=(4, 12), pady=(8, 0))
+        self.puzzle_hint = ttk.Label(controls, text="切换到“残局对弈”后可见", style="Subtitle.TLabel")
+        self.puzzle_hint.grid(row=3, column=4, columnspan=3, sticky="w", pady=(8, 0))
 
         board_frame = ttk.LabelFrame(root, text="棋盘：点击空格落子", padding=6)
-        board_frame.grid(row=1, column=0, sticky="nsew", padx=(0, 8))
+        board_frame.grid(row=3, column=0, sticky="nsew", padx=(0, 8))
         self.canvas = tk.Canvas(board_frame, width=self.canvas_size_var.get(), height=self.canvas_size_var.get(), bg="#E5B56C", highlightthickness=0)
         self.canvas.pack()
         self.canvas.bind("<Button-1>", self._on_board_click)
 
         side = ttk.Frame(root)
-        side.grid(row=1, column=1, sticky="ns")
-        ttk.Label(side, textvariable=self.status_var, wraplength=330, justify="left").pack(fill="x", pady=(0, 8))
+        side.grid(row=3, column=1, sticky="ns")
+        ttk.Label(side, textvariable=self.status_var, style="Status.TLabel", wraplength=330, justify="left").pack(fill="x", pady=(0, 10))
         ttk.LabelFrame(side, text="调试信息", padding=8).pack(fill="x")
         debug_box = ttk.Label(side, textvariable=self.debug_var, wraplength=330, justify="left")
         debug_box.pack(fill="x", pady=(4, 10))
@@ -156,22 +169,51 @@ class GomokuGui(tk.Tk):
         self.history.configure(yscrollcommand=scroll.set)
         self.history.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
-        ttk.Label(side, text="机机模式：单步可逐手观察；自动运行可暂停。\n人机模式：轮到 AI 时会自动响应。", wraplength=330, justify="left").pack(fill="x", pady=(10, 0))
+        ttk.Label(side, text="机机模式：单步可逐手观察；自动运行可暂停。\n人机模式：轮到 AI 时会自动响应。\nAI 选择使用项目内名称；自定义文件仅用于本地调试。", wraplength=330, justify="left").pack(fill="x", pady=(10, 0))
 
     def _choose_ai(self, variable: tk.StringVar) -> None:
         path = filedialog.askopenfilename(title="选择 Gomoku AI 文件", filetypes=(("Python 文件", "*.py"), ("所有文件", "*.*")))
         if path:
-            variable.set(path)
+            label = f"自定义：{Path(path).name}"
+            self.custom_ai_paths[label] = Path(path)
+            variable.set(label)
+            self._refresh_ai_choices()
 
-    @staticmethod
-    def _select_open_spiel(variable: tk.StringVar) -> None:
-        variable.set(str(OPEN_SPIEL_MCTS_PATH))
+    def _ai_path(self, label: str) -> Path:
+        custom_path = self.custom_ai_paths.get(label)
+        if custom_path is not None:
+            return custom_path
+        return resolve_profile(label).path
+
+    def _ai_choice_values(self) -> tuple[str, ...]:
+        return profile_labels() + tuple(self.custom_ai_paths)
+
+    def _refresh_ai_choices(self) -> None:
+        values = self._ai_choice_values()
+        self.black_ai_box.configure(values=values)
+        self.white_ai_box.configure(values=values)
 
     def _on_mode_change(self) -> None:
         mode = self.mode_var.get()
-        self.human_box.configure(state="readonly" if mode == "人机对战" else "disabled")
-        self.black_ai_entry.configure(state="normal" if mode in ("人机对战", "机机对战") else "disabled")
-        self.white_ai_entry.configure(state="normal" if mode == "机机对战" else "disabled")
+        self._cancel_autoplay()
+        puzzle_mode = mode == "残局对弈"
+        self.puzzle_box.configure(state="readonly" if puzzle_mode else "disabled")
+        self.puzzle_hint.configure(text="AI 执蓝棋 · 人类执粉棋（固定）" if puzzle_mode else "切换到“残局对弈”后可见")
+        if puzzle_mode:
+            self.puzzle_box.grid()
+            self.puzzle_hint.grid()
+        else:
+            self.puzzle_box.grid_remove()
+            self.puzzle_hint.grid_remove()
+        if puzzle_mode:
+            self.human_player_var.set("粉棋（固定）")
+            self.human_box.configure(state="disabled")
+        else:
+            if self.human_player_var.get() == "粉棋（固定）":
+                self.human_player_var.set("黑棋 X")
+            self.human_box.configure(state="readonly" if mode == "人机对战" else "disabled")
+        self.black_ai_box.configure(state="readonly" if mode in ("人机对战", "机机对战", "残局对弈") else "disabled")
+        self.white_ai_box.configure(state="readonly" if mode == "机机对战" else "disabled")
 
     def _configuration(self) -> tuple[int, int, float]:
         board_size = int(self.board_size_var.get())
@@ -209,14 +251,17 @@ class GomokuGui(tk.Tk):
             if mode == "人机对战":
                 human_player = BLACK if self.human_player_var.get() == "黑棋 X" else WHITE
                 ai_player = WHITE if human_player == BLACK else BLACK
-                ai_class, ai_name = load_ai(self.black_ai_path_var.get())
+                ai_class, ai_name = load_ai(self._ai_path(self.black_ai_var.get()))
                 self.instances[ai_player] = ai_class(ai_player, board_size, win_length)
                 self.ai_names[ai_player] = ai_name
             elif mode == "机机对战":
-                black_class, black_name = load_ai(self.black_ai_path_var.get())
-                white_class, white_name = load_ai(self.white_ai_path_var.get())
+                black_class, black_name = load_ai(self._ai_path(self.black_ai_var.get()))
+                white_class, white_name = load_ai(self._ai_path(self.white_ai_var.get()))
                 self.instances = {BLACK: black_class(BLACK, board_size, win_length), WHITE: white_class(WHITE, board_size, win_length)}
                 self.ai_names = {BLACK: black_name, WHITE: white_name}
+            elif mode == "残局对弈":
+                self.start_puzzle()
+                return
             self._update_status()
             self.draw_board()
             if self._current_player_is_ai() and mode == "人机对战":
@@ -231,12 +276,12 @@ class GomokuGui(tk.Tk):
             level = int(self.puzzle_var.get().split()[1])
             self.board_size_var.set(15)
             self.win_length_var.set(5)
-            self.mode_var.set("人机对战")
-            self.human_player_var.set("白棋 O")
+            self.mode_var.set("残局对弈")
+            self.human_player_var.set("粉棋（固定）")
             self._on_mode_change()
             self.game = GomokuGame(15, 5)
             load_puzzle_position(self.game, level)
-            ai_class, ai_name = load_ai(self.black_ai_path_var.get())
+            ai_class, ai_name = load_ai(self._ai_path(self.black_ai_var.get()))
             self.instances = {BLACK: ai_class(BLACK, 15, 5)}
             self.ai_names = {BLACK: ai_name}
             self.last_moves = {BLACK: None, WHITE: None}
@@ -257,7 +302,7 @@ class GomokuGui(tk.Tk):
         return self.game is not None and self.game.current_player in self.instances
 
     def _human_player(self) -> int | None:
-        if self.mode_var.get() != "人机对战":
+        if self.mode_var.get() != "残局对弈" and self.mode_var.get() != "人机对战":
             return None
         return BLACK if self.human_player_var.get() == "黑棋 X" else WHITE
 
@@ -267,7 +312,7 @@ class GomokuGui(tk.Tk):
             return
         if self.game.is_finished:
             return
-        if self.mode_var.get() == "机机对战" or (self.mode_var.get() == "人机对战" and self._current_player_is_ai()):
+        if self.mode_var.get() == "机机对战" or (self.mode_var.get() in ("人机对战", "残局对弈") and self._current_player_is_ai()):
             self.status_var.set("当前轮到 AI，请等待或使用“单步 AI”。")
             return
         move = self._canvas_to_move(event.x, event.y)
@@ -317,7 +362,7 @@ class GomokuGui(tk.Tk):
         depth = getattr(ai, "last_completed_depth", "—")
         nodes = getattr(ai, "nodes_searched", "—")
         tactical_checks = getattr(ai, "tactical_checks", "—")
-        reason = getattr(ai, "decision_reason", "第三方 AI 未提供")
+        reason = getattr(ai, "decision_reason", "AI 未提供决策说明")
         self.debug_var.set(
             f"{self.ai_names[player]}：耗时 {elapsed:.3f}s；完整深度 {depth}；搜索节点 {nodes}；战术检查 {tactical_checks}。\n"
             f"本手决策：{reason}。"
@@ -330,7 +375,7 @@ class GomokuGui(tk.Tk):
         if self.game is not None and self.game.is_finished:
             self._cancel_autoplay()
             return
-        if self.mode_var.get() == "人机对战" and self._current_player_is_ai():
+        if self.mode_var.get() in ("人机对战", "残局对弈") and self._current_player_is_ai():
             self.after(80, self.step_ai)
         elif self.mode_var.get() == "机机对战" and self.autoplay:
             self._after_id = self.after(80, self.step_ai)

@@ -1,0 +1,95 @@
+{
+  "probes": {},
+  "by_config": {
+    "11x5": {
+      "games": 20,
+      "wins": 20,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 11.6,
+      "candidate_calls": 121,
+      "mean_seconds": 2.743486834707293,
+      "p95_seconds": 4.950094400031958,
+      "max_seconds": 4.950203099986538,
+      "mean_depth": 2.3388429752066116,
+      "zero_depth_calls": 54,
+      "violations": [],
+      "unique_transcripts": 20,
+      "decision_label_counts": {
+        "opening_heuristic": 10,
+        "unclassified": 67,
+        "create_double_threat": 20,
+        "immediate_win": 20,
+        "vct_attack": 4
+      },
+      "paired_openings": 10,
+      "paired_outcomes": {
+        "candidate_sweeps": 10,
+        "split": 0,
+        "candidate_swept": 0
+      }
+    },
+    "15x7": {
+      "games": 20,
+      "wins": 20,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 21.8,
+      "candidate_calls": 223,
+      "mean_seconds": 3.841353625562637,
+      "p95_seconds": 4.950128399999812,
+      "max_seconds": 4.950293599977158,
+      "mean_depth": 3.071748878923767,
+      "zero_depth_calls": 50,
+      "violations": [],
+      "unique_transcripts": 20,
+      "decision_label_counts": {
+        "opening_heuristic": 10,
+        "unclassified": 173,
+        "create_double_threat": 20,
+        "immediate_win": 20
+      },
+      "paired_openings": 10,
+      "paired_outcomes": {
+        "candidate_sweeps": 10,
+        "split": 0,
+        "candidate_swept": 0
+      }
+    },
+    "7x3": {
+      "games": 20,
+      "wins": 20,
+      "losses": 0,
+      "draws": 0,
+      "score_rate": 1.0,
+      "mean_moves": 5.6,
+      "candidate_calls": 61,
+      "mean_seconds": 0.0020261180337106228,
+      "p95_seconds": 0.00922010000795126,
+      "max_seconds": 0.011056599963922054,
+      "mean_depth": 0.16393442622950818,
+      "zero_depth_calls": 51,
+      "violations": [],
+      "unique_transcripts": 20,
+      "decision_label_counts": {
+        "opening_heuristic": 10,
+        "create_double_threat": 14,
+        "immediate_win": 20,
+        "defend_double_threat": 4,
+        "vcf_attack": 4,
+        "unclassified": 7,
+        "no_completed_regular_depth": 2,
+        "regular_search": 1,
+        "unavoidable_double_threat": 1
+      },
+      "paired_openings": 10,
+      "paired_outcomes": {
+        "candidate_sweeps": 10,
+        "split": 0,
+        "candidate_swept": 0
+      }
+    }
+  }
+}
