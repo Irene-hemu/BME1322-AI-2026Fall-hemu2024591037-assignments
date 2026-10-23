@@ -1,0 +1,151 @@
+{
+  "status": "completed",
+  "protocol": "frozen 3-fold OOF; A_WR features; fold-local FI-MDL; CPT on training folds",
+  "top": [
+    {
+      "dag": "D8_bottom",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 0.5,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9166851851851852,
+      "macro_precision": 0.9159240464847489,
+      "macro_recall": 0.915919586553458,
+      "macro_f1": 0.9158543550373747,
+      "log_loss": 0.28508133957270027
+    },
+    {
+      "dag": "D8_bottom",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 1.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9162407407407407,
+      "macro_precision": 0.9154664244373982,
+      "macro_recall": 0.9154698063484362,
+      "macro_f1": 0.9154050443266097,
+      "log_loss": 0.28447959492482533
+    },
+    {
+      "dag": "D8_plus_waist",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 0.5,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.916074074074074,
+      "macro_precision": 0.9152516530498265,
+      "macro_recall": 0.9154342572333821,
+      "macro_f1": 0.9152619009137897,
+      "log_loss": 0.2846612333456533
+    },
+    {
+      "dag": "D8_bottom",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 2.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9158888888888889,
+      "macro_precision": 0.915091896514553,
+      "macro_recall": 0.9151072175134394,
+      "macro_f1": 0.9150395142742568,
+      "log_loss": 0.2843128219340953
+    },
+    {
+      "dag": "D6_waist",
+      "extra_edges": 6,
+      "state_budget": 5,
+      "alpha": 0.5,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9158518518518518,
+      "macro_precision": 0.9152723141864477,
+      "macro_recall": 0.9151015613576602,
+      "macro_f1": 0.9150741685046005,
+      "log_loss": 0.28776740592114697
+    },
+    {
+      "dag": "D6_waist",
+      "extra_edges": 6,
+      "state_budget": 5,
+      "alpha": 1.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9156666666666666,
+      "macro_precision": 0.9150783462983949,
+      "macro_recall": 0.9149029553830303,
+      "macro_f1": 0.9148814785361026,
+      "log_loss": 0.2872444397505959
+    },
+    {
+      "dag": "D8_plus_waist",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 1.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9156296296296297,
+      "macro_precision": 0.9148026062033805,
+      "macro_recall": 0.9149636542140722,
+      "macro_f1": 0.9148089279712595,
+      "log_loss": 0.2839323290113886
+    },
+    {
+      "dag": "D6_waist",
+      "extra_edges": 6,
+      "state_budget": 5,
+      "alpha": 2.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9154074074074074,
+      "macro_precision": 0.9147999185224123,
+      "macro_recall": 0.9146234784314731,
+      "macro_f1": 0.9146044932611115,
+      "log_loss": 0.2869256816137496
+    },
+    {
+      "dag": "D8_plus_waist",
+      "extra_edges": 8,
+      "state_budget": 5,
+      "alpha": 2.0,
+      "avg_observed_states": 4.833333333333333,
+      "accuracy": 0.9153703703703704,
+      "macro_precision": 0.9145264338337208,
+      "macro_recall": 0.9146760745537517,
+      "macro_f1": 0.9145342578241105,
+      "log_loss": 0.2835926463620216
+    },
+    {
+      "dag": "D8_bottom",
+      "extra_edges": 8,
+      "state_budget": 4,
+      "alpha": 0.5,
+      "avg_observed_states": 3.9166666666666665,
+      "accuracy": 0.9077962962962963,
+      "macro_precision": 0.9069639264498577,
+      "macro_recall": 0.9069335110064387,
+      "macro_f1": 0.9068582428263762,
+      "log_loss": 0.31010676723110886
+    },
+    {
+      "dag": "D8_bottom",
+      "extra_edges": 8,
+      "state_budget": 4,
+      "alpha": 1.0,
+      "avg_observed_states": 3.9166666666666665,
+      "accuracy": 0.9075,
+      "macro_precision": 0.9066659914563097,
+      "macro_recall": 0.9066366893747922,
+      "macro_f1": 0.90656173269409,
+      "log_loss": 0.3097889781632559
+    },
+    {
+      "dag": "D8_plus_waist",
+      "extra_edges": 8,
+      "state_budget": 4,
+      "alpha": 0.5,
+      "avg_observed_states": 3.9166666666666665,
+      "accuracy": 0.9071111111111111,
+      "macro_precision": 0.9062323741409404,
+      "macro_recall": 0.9064512855014432,
+      "macro_f1": 0.9062192204818775,
+      "log_loss": 0.3074958397652408
+    }
+  ],
+  "official_test_used": false
+}

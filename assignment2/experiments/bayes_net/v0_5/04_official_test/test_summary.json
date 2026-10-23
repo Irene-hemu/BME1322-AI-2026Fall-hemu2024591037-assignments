@@ -1,0 +1,319 @@
+{
+  "status": "completed",
+  "config": {
+    "status": "frozen_before_official_test",
+    "version": "V0.5",
+    "model": "12-node hand-designed discrete Bayesian network with Laplace-smoothed CPTs",
+    "design": {
+      "features": "hand-designed from the V0.4 error analysis; fixed before evaluation",
+      "dag": "six hand-designed edges from feature logic and semantics; no structure learning",
+      "discretisation": "FI-MDL max 5 states, fitted on training data only",
+      "smoothing": "Laplace alpha=1, fixed a priori"
+    },
+    "features": [
+      "endpoint_bottom_share",
+      "vertical_runs_middle",
+      "endpoint_mean_y",
+      "left_vertical_coverage",
+      "waist_ratio",
+      "lower_right_bulge",
+      "upper_left_bulge",
+      "horizontal_runs_bottom",
+      "upper_horizontal_gradient_share",
+      "largest_hole_centroid_y",
+      "upper_right_slope",
+      "lower_left_bulge"
+    ],
+    "feature_count": 12,
+    "binary_threshold": 64,
+    "discretization": {
+      "method": "Fayyad-Irani MDL variant",
+      "max_states": 5,
+      "min_states": 2,
+      "candidate_rule": "midpoints of adjacent distinct values",
+      "root_split": "forced to the maximum-gain split if MDL rejects the root",
+      "boundary_rule": "x < t goes left, x >= t goes right",
+      "fitting_data": "only the current training set"
+    },
+    "smoothing": {
+      "alpha": 1.0,
+      "backoff": 0.0,
+      "note": "laplace smoothing fixed a priori; hierarchical backoff is a sensitivity analysis only and is not used by the frozen model"
+    },
+    "dag": {
+      "edges": [
+        [
+          "largest_hole_centroid_y",
+          "endpoint_bottom_share"
+        ],
+        [
+          "upper_left_bulge",
+          "waist_ratio"
+        ],
+        [
+          "left_vertical_coverage",
+          "lower_right_bulge"
+        ],
+        [
+          "left_vertical_coverage",
+          "horizontal_runs_bottom"
+        ],
+        [
+          "vertical_runs_middle",
+          "largest_hole_centroid_y"
+        ],
+        [
+          "waist_ratio",
+          "lower_left_bulge"
+        ]
+      ],
+      "source": "hand-designed from feature logic and semantics; fixed before evaluation",
+      "max_feature_parents_per_node": 1,
+      "y_is_root": true
+    },
+    "oof_reference": {
+      "accuracy": 0.9321481481481482,
+      "macro_f1": 0.9316617801797686,
+      "log_loss": 0.23960847912827016,
+      "d0_accuracy": 0.9245740740740741,
+      "d0_log_loss": 0.29783132988878025,
+      "source": "experiments/bayes_net/v0_5/02_dag_semantics/summary.json"
+    },
+    "expected_test_protocol": "fit once on the full 60,000 official training images and evaluate once on the 10,000 test images"
+  },
+  "test_used_only_after_freeze": true,
+  "metrics": {
+    "accuracy": 0.9396,
+    "macro_f1": 0.9388798566072925,
+    "log_loss": 0.20505795343702754
+  },
+  "v04_reference": {
+    "model": "V0.4 Bayesian network",
+    "fit_seconds": 100.20193266868591,
+    "predict_seconds": 49.47127032279968,
+    "accuracy": 0.9242,
+    "macro_precision": 0.9236994379761854,
+    "macro_recall": 0.9232571619410808,
+    "macro_f1": 0.9233773943259573,
+    "log_loss": 0.24592715809587803
+  },
+  "v05_minus_v04_accuracy": 0.01539999999999997,
+  "dominant_errors": [
+    {
+      "actual": 5,
+      "predicted": 3,
+      "count": 40
+    },
+    {
+      "actual": 3,
+      "predicted": 5,
+      "count": 36
+    },
+    {
+      "actual": 7,
+      "predicted": 9,
+      "count": 35
+    },
+    {
+      "actual": 4,
+      "predicted": 9,
+      "count": 26
+    },
+    {
+      "actual": 9,
+      "predicted": 4,
+      "count": 25
+    },
+    {
+      "actual": 2,
+      "predicted": 8,
+      "count": 24
+    },
+    {
+      "actual": 9,
+      "predicted": 7,
+      "count": 23
+    },
+    {
+      "actual": 6,
+      "predicted": 0,
+      "count": 22
+    },
+    {
+      "actual": 8,
+      "predicted": 9,
+      "count": 22
+    },
+    {
+      "actual": 2,
+      "predicted": 3,
+      "count": 18
+    }
+  ],
+  "error_pair_changes": [
+    {
+      "actual": 5,
+      "predicted": 3,
+      "v04": 70,
+      "v05": 40,
+      "change": -30
+    },
+    {
+      "actual": 3,
+      "predicted": 5,
+      "v04": 63,
+      "v05": 36,
+      "change": -27
+    },
+    {
+      "actual": 2,
+      "predicted": 3,
+      "v04": 35,
+      "v05": 18,
+      "change": -17
+    },
+    {
+      "actual": 3,
+      "predicted": 2,
+      "v04": 26,
+      "v05": 10,
+      "change": -16
+    },
+    {
+      "actual": 6,
+      "predicted": 0,
+      "v04": 7,
+      "v05": 22,
+      "change": 15
+    },
+    {
+      "actual": 1,
+      "predicted": 4,
+      "v04": 20,
+      "v05": 9,
+      "change": -11
+    },
+    {
+      "actual": 4,
+      "predicted": 9,
+      "v04": 35,
+      "v05": 26,
+      "change": -9
+    },
+    {
+      "actual": 9,
+      "predicted": 7,
+      "v04": 15,
+      "v05": 23,
+      "change": 8
+    },
+    {
+      "actual": 8,
+      "predicted": 9,
+      "v04": 26,
+      "v05": 22,
+      "change": -4
+    },
+    {
+      "actual": 7,
+      "predicted": 9,
+      "v04": 37,
+      "v05": 35,
+      "change": -2
+    },
+    {
+      "actual": 2,
+      "predicted": 8,
+      "v04": 24,
+      "v05": 24,
+      "change": 0
+    },
+    {
+      "actual": 9,
+      "predicted": 4,
+      "v04": 25,
+      "v05": 25,
+      "change": 0
+    }
+  ],
+  "cpt_support": {
+    "conditions": 36,
+    "zero_support_classes": 7,
+    "low_support_classes_lt5": 21,
+    "zero_child_cells": 280,
+    "child_cells": 1800
+  },
+  "class_metrics": [
+    {
+      "class": 0,
+      "precision": 0.9616548940464178,
+      "recall": 0.9724489795918367,
+      "f1": 0.9670218163368849,
+      "support": 980
+    },
+    {
+      "class": 1,
+      "precision": 0.9788546255506608,
+      "recall": 0.9788546255506608,
+      "f1": 0.9788546255506608,
+      "support": 1135
+    },
+    {
+      "class": 2,
+      "precision": 0.9469548133595285,
+      "recall": 0.9341085271317829,
+      "f1": 0.9404878048780487,
+      "support": 1032
+    },
+    {
+      "class": 3,
+      "precision": 0.9301397205588823,
+      "recall": 0.9227722772277228,
+      "f1": 0.926441351888668,
+      "support": 1010
+    },
+    {
+      "class": 4,
+      "precision": 0.9395161290322581,
+      "recall": 0.9490835030549898,
+      "f1": 0.9442755825734549,
+      "support": 982
+    },
+    {
+      "class": 5,
+      "precision": 0.9139664804469274,
+      "recall": 0.9170403587443946,
+      "f1": 0.9155008393956351,
+      "support": 892
+    },
+    {
+      "class": 6,
+      "precision": 0.9405010438413361,
+      "recall": 0.9405010438413361,
+      "f1": 0.9405010438413361,
+      "support": 958
+    },
+    {
+      "class": 7,
+      "precision": 0.9425742574257425,
+      "recall": 0.9260700389105059,
+      "f1": 0.9342492639842983,
+      "support": 1028
+    },
+    {
+      "class": 8,
+      "precision": 0.9284974093264249,
+      "recall": 0.919917864476386,
+      "f1": 0.924187725631769,
+      "support": 974
+    },
+    {
+      "class": 9,
+      "precision": 0.9061895551257253,
+      "recall": 0.9286422200198216,
+      "f1": 0.9172785119921685,
+      "support": 1009
+    }
+  ],
+  "official_test_used": false
+}

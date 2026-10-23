@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "dags": 17,
+  "baseline": {
+    "dag": "D0_NB",
+    "extra_edges": 0,
+    "accuracy": 0.8077222222222222,
+    "macro_f1": 0.8045157679846158,
+    "log_loss": 0.6791029934209943
+  },
+  "best": {
+    "dag": "D6b",
+    "extra_edges": 6,
+    "accuracy": 0.8155185185185185,
+    "macro_f1": 0.8119667580682665,
+    "log_loss": 0.6047986942347583
+  },
+  "top3": [
+    {
+      "dag": "D6b",
+      "extra_edges": 6,
+      "accuracy": 0.8155185185185185,
+      "macro_f1": 0.8119667580682665,
+      "log_loss": 0.6047986942347583
+    },
+    {
+      "dag": "D4b",
+      "extra_edges": 4,
+      "accuracy": 0.8155925925925926,
+      "macro_f1": 0.8119659679479876,
+      "log_loss": 0.6088154348667236
+    },
+    {
+      "dag": "D8a",
+      "extra_edges": 8,
+      "accuracy": 0.8152592592592592,
+      "macro_f1": 0.8117807871751062,
+      "log_loss": 0.6029765144880355
+    }
+  ]
+}

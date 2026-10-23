@@ -1,0 +1,19 @@
+{
+  "sample_count": 54000,
+  "collision_groups": 4,
+  "collision_group_keys": [
+    "0 0 0 0 0 0 0 0 0 0",
+    "2 2 2 2 2 2 2 2 2 1",
+    "2 2 2 2 2 2 2 2 2 0",
+    "2 2 2 2 1 2 2 2 2 1"
+  ],
+  "threshold_hole_count_changed": 6802,
+  "threshold_foreground_ratio_mean": {
+    "T64": 0.15633297902494328,
+    "T128": 0.13219458616780044
+  },
+  "notes": [
+    "Continuous-vs-discrete attribution must be checked per OOF fold; frozen OOF states were not remapped.",
+    "Images are regenerated from original MNIST indices."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "input": {
+    "npz": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment2\\experiments\\bayes_net\\feature_diagnostics_v0_1\\feature_arrays.npz",
+    "npz_keys": [
+      "continuous_train",
+      "continuous_validation",
+      "discrete_train",
+      "discrete_validation",
+      "y_train",
+      "y_validation"
+    ],
+    "config": "v0.1-quantile-hole-3-state",
+    "train_samples": 54000,
+    "official_test_used": false,
+    "validation_used": false,
+    "plot_seed": 2024591037,
+    "plot_sample_size": 3000
+  },
+  "pairwise_weighted_cmi_bits": {
+    "P1": 0.473053321294485,
+    "P2": 0.4461605995344267,
+    "P3": 0.3247768038155328,
+    "P4": 0.2840427245461889
+  },
+  "triple_conditionals": {
+    "I(L;R|Y,A)": {
+      "cmi_bits": 0.059498860672002524,
+      "condition_groups": 30,
+      "min_condition_group_n": 175,
+      "max_condition_group_n": 5372,
+      "mean_occupied_joint_cell_fraction": 0.8225267489711934
+    },
+    "I(A;R|Y,L)": {
+      "cmi_bits": 0.18088265639089632,
+      "condition_groups": 30,
+      "min_condition_group_n": 101,
+      "max_condition_group_n": 5431,
+      "mean_occupied_joint_cell_fraction": 0.8346522633744858
+    },
+    "I(A;L|Y,R)": {
+      "cmi_bits": 0.20777537815095465,
+      "condition_groups": 30,
+      "min_condition_group_n": 86,
+      "max_condition_group_n": 5351,
+      "mean_occupied_joint_cell_fraction": 0.8488497942386832
+    }
+  },
+  "checks": {
+    "all_joint_tables_normalized": true,
+    "all_mi_finite_nonnegative": true,
+    "class_counts": [
+      5331,
+      6068,
+      5362,
+      5518,
+      5258,
+      4879,
+      5326,
+      5638,
+      5266,
+      5354
+    ],
+    "weighted_pairwise_cmi_matches_previous_global_statistic": "verified by formula"
+  },
+  "interpretation_note": "These statistics provide evidence for manual DAG design; they do not select edges or establish causality."
+}

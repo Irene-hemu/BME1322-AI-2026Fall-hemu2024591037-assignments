@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "threshold": 128,
+    "q": 2
+  },
+  "E2": {
+    "threshold": 128,
+    "q": 3
+  },
+  "E3": {
+    "threshold": 128,
+    "q": 4
+  },
+  "E4": {
+    "threshold": 64,
+    "q": 3
+  },
+  "E5": {
+    "threshold": 96,
+    "q": 3
+  }
+}

@@ -1,0 +1,15 @@
+feature_a,feature_b,spearman
+z3x3_11_density,z3x3_11_relative,0.9981733655357738
+z3x3_13_density,z3x3_13_relative,0.9840225465105401
+z3x3_13_density,contrast_top_lr,-0.8881765211183174
+z3x3_21_density,z3x3_21_relative,0.9856073074906068
+z3x3_22_density,contrast_center_outer,0.9481862238072432
+z3x3_23_density,z3x3_23_relative,0.9768397501095023
+z3x3_31_density,z3x3_31_relative,0.9916828846745366
+z3x3_33_density,z3x3_33_relative,0.9967009359204488
+z3x3_13_relative,contrast_top_lr,-0.8870380266531879
+contrast_top_lr,contrast_diag,0.8935699091616577
+hole_count,largest_hole_bbox_ratio,0.9091686114036865
+hole_count,largest_hole_vertical_position,0.879701621716722
+largest_hole_bbox_ratio,largest_hole_vertical_position,0.8536921987478451
+global_vertical_gradient_share,lower_vertical_gradient_share,0.8937066288452123

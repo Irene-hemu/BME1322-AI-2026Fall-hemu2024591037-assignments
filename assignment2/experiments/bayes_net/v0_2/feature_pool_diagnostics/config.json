@@ -1,0 +1,11 @@
+{
+  "dataset": "official MNIST train subset only",
+  "samples": 54000,
+  "threshold_binary": 64,
+  "sobel_source": "raw grayscale; scipy ndimage.sobel mode=reflect",
+  "feature_count": 55,
+  "seed": 2024591037,
+  "no_model_training": true,
+  "no_dag_change": true,
+  "matrix_sample_index": "feature_matrix.npz"
+}

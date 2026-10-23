@@ -1,0 +1,13 @@
+mode,actual,predicted,count
+quantile,2,3,668
+quantile,3,2,799
+quantile,3,5,630
+quantile,5,3,674
+quantile,2,5,391
+quantile,5,2,318
+direction,2,3,659
+direction,3,2,791
+direction,3,5,621
+direction,5,3,661
+direction,2,5,396
+direction,5,2,316

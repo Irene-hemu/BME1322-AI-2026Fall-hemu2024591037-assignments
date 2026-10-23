@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "shape": [
+    54000,
+    43
+  ],
+  "base_features": 35,
+  "added": [
+    "upper_left_curvature",
+    "upper_right_curvature",
+    "lower_left_curvature",
+    "lower_right_curvature",
+    "upper_left_slope",
+    "upper_right_slope",
+    "lower_left_slope",
+    "lower_right_slope"
+  ],
+  "finite": true,
+  "official_test_used": false
+}

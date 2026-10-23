@@ -1,0 +1,2 @@
+n_samples,n_unique_vectors,duplicate_fraction,cross_class_vectors,cross_class_fraction,lookup_accuracy
+54000,28429,0.4735370370370371,1672,0.05881318372084843,0.9564444444444444

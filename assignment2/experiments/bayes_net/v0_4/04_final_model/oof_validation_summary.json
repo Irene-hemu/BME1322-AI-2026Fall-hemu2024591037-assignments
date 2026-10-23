@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "model": "V0.4 final module: A_WR features, T=64, MDL 2-5 states, D6-waist DAG, alpha=1.0",
+  "protocol": "frozen 3-fold OOF on 54k training subset",
+  "pooled": {
+    "accuracy": 0.9156666666666666,
+    "macro_precision": 0.9150783462983949,
+    "macro_recall": 0.9149029553830303,
+    "macro_f1": 0.9148814785361026,
+    "log_loss": 0.2872444397505959
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "accuracy": 0.9168564287697861,
+      "macro_precision": 0.9162927708343018,
+      "macro_recall": 0.9161638337205236,
+      "macro_f1": 0.9161196266314825,
+      "log_loss": 0.28352972951520894
+    },
+    {
+      "fold": 1,
+      "accuracy": 0.9151063947997111,
+      "macro_precision": 0.9145760041153146,
+      "macro_recall": 0.9143793414698763,
+      "macro_f1": 0.9143933440443043,
+      "log_loss": 0.29113690969285394
+    },
+    {
+      "fold": 2,
+      "accuracy": 0.9150366748166259,
+      "macro_precision": 0.9144434466000488,
+      "macro_recall": 0.9141647883789579,
+      "macro_f1": 0.9141302549994059,
+      "log_loss": 0.28706788892249185
+    }
+  ],
+  "official_test_used": false
+}

@@ -1,0 +1,5 @@
+metric,value
+accuracy,0.8199
+macro_f1,0.8170897233591793
+log_loss,0.5663080550792766
+n_test,10000

@@ -1,0 +1,165 @@
+{
+  "status": "completed",
+  "protocol": "fixed hand-designed features and DAG; 3-fold OOF on the 54k development subset",
+  "oof_reference": {
+    "accuracy": 0.9321481481481482,
+    "macro_f1": 0.9316617801797686,
+    "log_loss": 0.23960847912827016,
+    "d0_accuracy": 0.9245740740740741,
+    "d0_log_loss": 0.29783132988878025,
+    "source": "experiments/bayes_net/v0_5/02_dag_semantics/summary.json"
+  },
+  "oof": {
+    "accuracy": 0.9321481481481482,
+    "macro_precision": 0.9317097848977763,
+    "macro_recall": 0.931727716635803,
+    "macro_f1": 0.9316617801797686,
+    "log_loss": 0.23960847912827016
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "accuracy": 0.9315745626214941,
+      "macro_f1": 0.9311843676453055,
+      "log_loss": 0.2452883677904115,
+      "accuracy_d0": 0.9242988058872535
+    },
+    {
+      "fold": 1,
+      "accuracy": 0.9313850769487194,
+      "macro_f1": 0.9308583089848914,
+      "log_loss": 0.23767901944512648,
+      "accuracy_d0": 0.9249402744596922
+    },
+    {
+      "fold": 2,
+      "accuracy": 0.9334852189375417,
+      "macro_f1": 0.9329326507856083,
+      "log_loss": 0.23585553122179356,
+      "accuracy_d0": 0.9244832184929984
+    }
+  ],
+  "d0_oof": 0.9245740740740741,
+  "v05_minus_v04_accuracy": 0.01648148148148154,
+  "mcnemar_vs_v04": {
+    "v05_only_correct": 2264,
+    "v04_only_correct": 1374,
+    "both_wrong": 2290,
+    "chi2": 217.24051676745464
+  },
+  "error_pairs": [
+    {
+      "actual": 2,
+      "predicted": 3,
+      "v04": 157,
+      "v05": 82,
+      "change": -75
+    },
+    {
+      "actual": 3,
+      "predicted": 2,
+      "v04": 199,
+      "v05": 118,
+      "change": -81
+    },
+    {
+      "actual": 3,
+      "predicted": 5,
+      "v04": 310,
+      "v05": 177,
+      "change": -133
+    },
+    {
+      "actual": 5,
+      "predicted": 3,
+      "v04": 366,
+      "v05": 213,
+      "change": -153
+    },
+    {
+      "actual": 2,
+      "predicted": 5,
+      "v04": 9,
+      "v05": 16,
+      "change": 7
+    },
+    {
+      "actual": 5,
+      "predicted": 2,
+      "v04": 64,
+      "v05": 38,
+      "change": -26
+    },
+    {
+      "actual": 4,
+      "predicted": 7,
+      "v04": 52,
+      "v05": 71,
+      "change": 19
+    },
+    {
+      "actual": 7,
+      "predicted": 4,
+      "v04": 83,
+      "v05": 124,
+      "change": 41
+    },
+    {
+      "actual": 4,
+      "predicted": 9,
+      "v04": 213,
+      "v05": 150,
+      "change": -63
+    },
+    {
+      "actual": 9,
+      "predicted": 4,
+      "v04": 150,
+      "v05": 125,
+      "change": -25
+    },
+    {
+      "actual": 7,
+      "predicted": 9,
+      "v04": 158,
+      "v05": 183,
+      "change": 25
+    },
+    {
+      "actual": 9,
+      "predicted": 7,
+      "v04": 119,
+      "v05": 163,
+      "change": 44
+    },
+    {
+      "actual": 8,
+      "predicted": 9,
+      "v04": 147,
+      "v05": 161,
+      "change": 14
+    },
+    {
+      "actual": 9,
+      "predicted": 8,
+      "v04": 94,
+      "v05": 56,
+      "change": -38
+    },
+    {
+      "actual": 2,
+      "predicted": 8,
+      "v04": 137,
+      "v05": 145,
+      "change": 8
+    },
+    {
+      "actual": 8,
+      "predicted": 2,
+      "v04": 68,
+      "v05": 37,
+      "change": -31
+    }
+  ],
+  "official_test_used": false
+}

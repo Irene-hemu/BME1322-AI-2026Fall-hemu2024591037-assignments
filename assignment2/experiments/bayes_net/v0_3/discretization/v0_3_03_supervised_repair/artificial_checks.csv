@@ -1,0 +1,4 @@
+check,passed
+threshold_equal_goes_right,True
+hole_count_is_0_1_2plus,True
+cpt_rows_normalize,True

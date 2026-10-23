@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "dataset": "official MNIST fixed 54k training subset",
+  "split_seed": 2024591037,
+  "protocol": "3-fold OOF; discretisation and CPT fitted on the two training folds only",
+  "baseline": "H04 + D6b + FI-MDL(max_states=4) + alpha=1.0",
+  "metrics": {
+    "accuracy": 0.8292777777777778,
+    "macro_precision": 0.8259282099995453,
+    "macro_recall": 0.8268034751885844,
+    "macro_f1": 0.8261604973374276,
+    "log_loss": 0.5536092681915401
+  },
+  "confusions": [
+    {
+      "actual": 2,
+      "predicted": 3,
+      "count": 661,
+      "fraction_of_actual": 0.12327489742633346
+    },
+    {
+      "actual": 3,
+      "predicted": 2,
+      "count": 717,
+      "fraction_of_actual": 0.12993838347227257
+    },
+    {
+      "actual": 3,
+      "predicted": 5,
+      "count": 694,
+      "fraction_of_actual": 0.12577020659659296
+    },
+    {
+      "actual": 5,
+      "predicted": 3,
+      "count": 735,
+      "fraction_of_actual": 0.15064562410329985
+    },
+    {
+      "actual": 2,
+      "predicted": 5,
+      "count": 400,
+      "fraction_of_actual": 0.07459903021260723
+    },
+    {
+      "actual": 5,
+      "predicted": 2,
+      "count": 268,
+      "fraction_of_actual": 0.054929288788686206
+    }
+  ],
+  "official_test_used": false,
+  "feature_matrix": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment2\\experiments\\bayes_net\\v0_4\\01_error_analysis\\feature_matrix_v0_4.npz",
+  "new_feature_count": 23
+}

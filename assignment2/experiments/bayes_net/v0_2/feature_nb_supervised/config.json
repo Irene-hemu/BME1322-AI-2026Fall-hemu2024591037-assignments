@@ -1,0 +1,52 @@
+{
+  "protocol": "fixed 54k, same stratified 3 folds, seed 2024591037",
+  "combos": {
+    "spatial": [
+      "z3x3_11_density",
+      "z3x3_12_density",
+      "z3x3_13_density",
+      "z3x3_21_density",
+      "z3x3_22_density",
+      "z3x3_23_density",
+      "aspect_ratio",
+      "horizontal_centroid",
+      "vertical_centroid"
+    ],
+    "structure": [
+      "global_horizontal_gradient_share",
+      "upper_horizontal_gradient_share",
+      "lower_horizontal_gradient_share",
+      "vertical_runs_middle",
+      "horizontal_runs_top",
+      "horizontal_runs_bottom",
+      "hole_count",
+      "largest_hole_bbox_ratio",
+      "longest_horizontal_run",
+      "longest_vertical_run"
+    ],
+    "mixed": [
+      "z3x3_22_density",
+      "z3x3_13_density",
+      "aspect_ratio",
+      "upper_horizontal_gradient_share",
+      "lower_horizontal_gradient_share",
+      "hole_count",
+      "largest_hole_bbox_ratio",
+      "vertical_runs_middle",
+      "longest_vertical_run"
+    ]
+  },
+  "methods": [
+    "quantile",
+    "supervised_entropy"
+  ],
+  "q_values": [
+    2,
+    3,
+    4
+  ],
+  "alpha": 1.0,
+  "min_state_fraction": 0.05,
+  "validation_used": false,
+  "dag_changed": false
+}

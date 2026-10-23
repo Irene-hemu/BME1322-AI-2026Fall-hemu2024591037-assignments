@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "experiment": "V0.4-03 DAG, state budget and CPT sparsity study",
+  "dataset": "official MNIST fixed 54,000-image training subset",
+  "folds": 3,
+  "split_seed": 2024591037,
+  "features": ["Tu", "Tl", "V", "Ht", "Hb", "H", "A", "UL", "UR", "LL", "LR", "WR"],
+  "state_budgets": [3, 4, 5],
+  "alphas": [0.5, 1.0, 2.0],
+  "selected_dag": "D6_waist",
+  "selected_edges": [
+    ["H", "A"],
+    ["Ht", "Hb"],
+    ["Tu", "Ht"],
+    ["UL", "WR"],
+    ["Tl", "LL"],
+    ["V", "H"]
+  ],
+  "selected_state_budget": 5,
+  "selected_alpha": 1.0,
+  "official_test_used": false,
+  "dag_rule": "hand-specified; at most one feature parent per node; no automatic structure learning"
+}

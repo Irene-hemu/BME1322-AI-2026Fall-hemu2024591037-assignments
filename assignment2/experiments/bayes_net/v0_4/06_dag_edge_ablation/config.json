@@ -1,0 +1,34 @@
+{
+  "status": "completed_diagnostic",
+  "experiment": "V0.4-06 DAG edge ablation and direction study",
+  "features": [
+    "upper_horizontal_gradient_share",
+    "lower_horizontal_gradient_share",
+    "vertical_runs_middle",
+    "horizontal_runs_top",
+    "horizontal_runs_bottom",
+    "hole_count",
+    "largest_hole_bbox_ratio",
+    "upper_left_bulge",
+    "upper_right_bulge",
+    "lower_left_bulge",
+    "lower_right_bulge",
+    "waist_ratio"
+  ],
+  "discretization": "FI-MDL 2-5 states, max_states=5",
+  "alpha": 1.0,
+  "baseline_dag": "D6_waist",
+  "edges": {
+    "E1": "H -> A",
+    "E2": "Ht -> Hb",
+    "E3": "Tu -> Ht",
+    "E4": "UL -> WR",
+    "E5": "Tl -> LL",
+    "E6": "V -> H"
+  },
+  "dataset": "fixed 54,000-image training subset",
+  "folds": 3,
+  "seed": 2024591037,
+  "official_test_used": false,
+  "note": "Single-edge DAGs add one edge to D0; without_* removes one edge from D6; reversals keep one feature parent per node."
+}

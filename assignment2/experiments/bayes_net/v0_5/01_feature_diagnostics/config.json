@@ -1,0 +1,21 @@
+{
+  "stage": "v0_5_01_feature_diagnostics",
+  "dataset": "fixed 54,000-image training subset",
+  "folds": 3,
+  "split_seed": 2024591037,
+  "binary_threshold": 64,
+  "mdl_max_states": 5,
+  "candidate_pool": {
+    "v0_4_pool": 43,
+    "v0_5_new": 18,
+    "total": 61
+  },
+  "mi_protocol": "per-fold validation states, weighted average",
+  "official_test_used": false,
+  "outputs": [
+    "feature_matrix_v0_5_ext.npz",
+    "feature_diagnostics.csv",
+    "feature_pool_upper_bound.csv",
+    "summary.json"
+  ]
+}

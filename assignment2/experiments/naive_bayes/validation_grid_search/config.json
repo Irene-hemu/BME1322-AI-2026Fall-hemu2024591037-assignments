@@ -1,0 +1,16 @@
+{
+  "experiment": "Bernoulli Naive Bayes validation grid search",
+  "model_file": "naive_bayes.py",
+  "data_source": "official MNIST training split only",
+  "split": {
+    "method": "provided stratified random split by digit label",
+    "seed": 2024591037,
+    "training_samples": 54000,
+    "validation_samples": 6000,
+    "official_test_partition_used": false
+  },
+  "thresholds": [64, 96, 128, 160, 192],
+  "alphas": [0.01, 0.1, 0.5, 1.0, 2.0, 10.0],
+  "selection_metric": "validation accuracy",
+  "visualizations_created": false
+}

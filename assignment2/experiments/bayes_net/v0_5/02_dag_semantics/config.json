@@ -1,0 +1,40 @@
+{
+  "stage": "v0_5_02_dag_semantics",
+  "dataset": "fixed 54,000-image training subset",
+  "folds": 3,
+  "split_seed": 2024591037,
+  "features": [
+    "endpoint_bottom_share",
+    "vertical_runs_middle",
+    "endpoint_mean_y",
+    "left_vertical_coverage",
+    "waist_ratio",
+    "lower_right_bulge",
+    "upper_left_bulge",
+    "horizontal_runs_bottom",
+    "upper_horizontal_gradient_share",
+    "largest_hole_centroid_y",
+    "upper_right_slope",
+    "lower_left_bulge"
+  ],
+  "dag": [
+    ["largest_hole_centroid_y", "endpoint_bottom_share"],
+    ["upper_left_bulge", "waist_ratio"],
+    ["left_vertical_coverage", "lower_right_bulge"],
+    ["left_vertical_coverage", "horizontal_runs_bottom"],
+    ["vertical_runs_middle", "largest_hole_centroid_y"],
+    ["waist_ratio", "lower_left_bulge"]
+  ],
+  "dag_source": "hand-designed from feature logic and semantics; no structure learning",
+  "discretization": "FI-MDL max 5 states, fitted on training folds",
+  "smoothing": "Laplace alpha=1, fixed a priori",
+  "cmi_role": "supporting evidence only; not used to select edges",
+  "official_test_used": false,
+  "outputs": [
+    "oof_predictions.npz",
+    "fold_metrics.csv",
+    "oof_confusion.csv",
+    "edge_semantics.csv",
+    "summary.json"
+  ]
+}

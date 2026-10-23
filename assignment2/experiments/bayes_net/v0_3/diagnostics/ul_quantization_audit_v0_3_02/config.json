@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "source": "V0.2 feature_pool_diagnostics/feature_matrix.npz plus official training images",
+  "samples": 54000,
+  "digits_for_collision_audit": [
+    2,
+    3,
+    5
+  ],
+  "threshold": 64,
+  "folds": 3,
+  "seed": 2024591037,
+  "dag": "D6b",
+  "alpha": 1.0,
+  "official_test_used": false,
+  "feature_formula_changed": false,
+  "direction_zero_state": 1,
+  "outputs": [
+    "ul_cutpoints.csv",
+    "ul_state_composition.csv",
+    "collision_summary.csv",
+    "oof_metrics.csv",
+    "selected_confusions.csv",
+    "cpt_support.csv",
+    "fold_cutpoints.png"
+  ]
+}

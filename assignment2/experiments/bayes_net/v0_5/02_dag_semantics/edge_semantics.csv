@@ -1,0 +1,7 @@
+parent,child,semantic_reason,cmi_fold_0,cmi_fold_1,cmi_fold_2,cmi_mean
+largest_hole_centroid_y,endpoint_bottom_share,"A high loop (9) implies the lower endpoint is a tail; a middle/small hole (4) implies free bottom strokes. Hole position changes how the endpoint distribution reads.",0.15014492837978863,0.1429945199982451,0.14319833070700516,0.14544592636167963
+upper_left_bulge,waist_ratio,"The upper-left indentation of a 3 versus the upper-left contour of a 5 changes the expected middle-band width.",0.08609292631182908,0.08663584097255372,0.08510987976260186,0.08594621568232823
+left_vertical_coverage,lower_right_bulge,"A continuous left stroke (0, 6, 8) constrains the lower-right contour differently from an open left side (3, 5, 7).",0.053629966530782586,0.05008412330564946,0.050937562897050294,0.05155055091116078
+left_vertical_coverage,horizontal_runs_bottom,"Left-side continuity changes how many foreground runs a bottom scan crosses.",0.05675539558787208,0.055524033713824396,0.057531219520372975,0.05660354960735648
+vertical_runs_middle,largest_hole_centroid_y,"Central vertical continuity determines whether an upper-half loop can close.",0.050023785563855984,0.04785445674917747,0.05076665670594922,0.04954829967299423
+waist_ratio,lower_left_bulge,"The waist narrowing of a 3 versus a 5 changes the lower-left boundary.",0.04419928770894799,0.044810001483252274,0.04437735220735902,0.044462213799853094

@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "experiment": "V0.4-02 feature diagnostics and 12-node set selection",
+  "dataset": "official MNIST fixed 54,000-image training subset",
+  "folds": 3,
+  "split_seed": 2024591037,
+  "candidate_features": 43,
+  "discretization_modes": ["mdl_max4", "q4", "q5", "mdl_max5"],
+  "selection_model": "Naive Bayes (Y only) during feature selection",
+  "final_feature_set": "A_WR",
+  "final_features": ["Tu", "Tl", "V", "Ht", "Hb", "H", "A", "UL", "UR", "LL", "LR", "WR"],
+  "official_test_used": false,
+  "leakage_control": "fold-local discretization; nested MI selection reported separately"
+}

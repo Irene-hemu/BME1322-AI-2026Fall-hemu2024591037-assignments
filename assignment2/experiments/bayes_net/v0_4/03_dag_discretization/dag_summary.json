@@ -1,0 +1,92 @@
+{
+  "status": "completed",
+  "features": [
+    "Tu",
+    "Tl",
+    "V",
+    "Ht",
+    "Hb",
+    "H",
+    "A",
+    "UL",
+    "UR",
+    "LL",
+    "LR",
+    "WR"
+  ],
+  "modes": {
+    "mdl": 4,
+    "q5": 5
+  },
+  "protocol": "frozen 3-fold OOF; fold-local discretisation; CPT on training folds",
+  "best": {
+    "dag": "D8_bottom",
+    "mode": "mdl",
+    "extra_edges": 8,
+    "edges": "H->A|Ht->Hb|Tu->Ht|Hb->LL|UL->WR|Tu->UR|Tl->LR|V->H",
+    "accuracy": 0.9075,
+    "macro_precision": 0.9066659914563097,
+    "macro_recall": 0.9066366893747922,
+    "macro_f1": 0.90656173269409,
+    "log_loss": 0.3097889781632559
+  },
+  "top5": [
+    {
+      "dag": "D8_bottom",
+      "mode": "mdl",
+      "extra_edges": 8,
+      "edges": "H->A|Ht->Hb|Tu->Ht|Hb->LL|UL->WR|Tu->UR|Tl->LR|V->H",
+      "accuracy": 0.9075,
+      "macro_precision": 0.9066659914563097,
+      "macro_recall": 0.9066366893747922,
+      "macro_f1": 0.90656173269409,
+      "log_loss": 0.3097889781632559
+    },
+    {
+      "dag": "D8_plus_waist",
+      "mode": "mdl",
+      "extra_edges": 8,
+      "edges": "H->A|Ht->Hb|Tu->Ht|Tl->LL|Tu->UL|UR->WR|V->H|Tl->LR",
+      "accuracy": 0.9069444444444444,
+      "macro_precision": 0.9060504682526771,
+      "macro_recall": 0.9062761761014583,
+      "macro_f1": 0.9060432397266028,
+      "log_loss": 0.3071165367436813
+    },
+    {
+      "dag": "D8_rev",
+      "mode": "mdl",
+      "extra_edges": 8,
+      "edges": "H->A|Hb->Ht|Tu->Hb|Tu->UL|Tu->UR|Tl->LL|Tl->LR|UR->WR",
+      "accuracy": 0.906425925925926,
+      "macro_precision": 0.9056118372673214,
+      "macro_recall": 0.9057152801963575,
+      "macro_f1": 0.9055295873870304,
+      "log_loss": 0.31294132184199436
+    },
+    {
+      "dag": "D8_full",
+      "mode": "mdl",
+      "extra_edges": 8,
+      "edges": "H->A|Ht->Hb|Tu->Ht|Tu->UL|Tu->UR|Tl->LL|Tl->LR|UR->WR",
+      "accuracy": 0.9062407407407408,
+      "macro_precision": 0.9054328347443903,
+      "macro_recall": 0.9055393897408901,
+      "macro_f1": 0.9053365150247092,
+      "log_loss": 0.31066134544504354
+    },
+    {
+      "dag": "D6_waist",
+      "mode": "mdl",
+      "extra_edges": 6,
+      "edges": "H->A|Ht->Hb|Tu->Ht|UL->WR|Tl->LL|V->H",
+      "accuracy": 0.905962962962963,
+      "macro_precision": 0.9052689667802308,
+      "macro_recall": 0.9051982657048105,
+      "macro_f1": 0.9050962186876618,
+      "log_loss": 0.31146130970974467
+    }
+  ],
+  "official_test_used": false,
+  "note": "Edges are probabilistic factorisation choices, not causal claims."
+}

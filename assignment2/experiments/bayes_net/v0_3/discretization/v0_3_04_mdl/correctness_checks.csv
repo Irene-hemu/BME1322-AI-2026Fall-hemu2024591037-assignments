@@ -1,0 +1,5 @@
+check,passed
+duplicate_values_not_split,True
+threshold_equal_goes_right,True
+gain_finite,True
+state_limit,True

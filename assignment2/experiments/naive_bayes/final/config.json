@@ -1,0 +1,15 @@
+{
+  "experiment": "final official MNIST test evaluation",
+  "model_file": "naive_bayes.py",
+  "model": "Bernoulli Naive Bayes",
+  "selected_hyperparameters": {
+    "threshold": 64,
+    "alpha": 0.01
+  },
+  "selection_source": "experiments/naive_bayes/validation_grid_search/metrics.json",
+  "training_data": "complete official MNIST training partition",
+  "training_samples": 60000,
+  "evaluation_data": "complete official MNIST test partition",
+  "test_samples": 10000,
+  "test_evaluations": 1
+}

@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "classifier": "hand_feature_bernoulli_naive_bayes",
+  "alpha": 1.0,
+  "train_samples": 54000,
+  "validation_samples": 6000,
+  "official_test_used": false,
+  "hole_states": [
+    "0",
+    "1",
+    "2_or_more"
+  ],
+  "experiments": [
+    "A_all_10",
+    "B_without_top_density",
+    "C_without_bottom_density",
+    "D_without_left_density",
+    "E_without_aspect_ratio"
+  ],
+  "outputs": [
+    "metrics.csv",
+    "confusion_matrix_A_all_10.csv",
+    "confusion_matrix_B_without_top_density.csv",
+    "confusion_matrix_C_without_bottom_density.csv",
+    "confusion_matrix_D_without_left_density.csv",
+    "confusion_matrix_E_without_aspect_ratio.csv"
+  ]
+}

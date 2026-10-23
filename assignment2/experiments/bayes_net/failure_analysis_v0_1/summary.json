@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "protocol": {
+    "folds": 3,
+    "seed": 2024591037,
+    "train_samples": 54000,
+    "validation_used": false,
+    "official_test_used": false,
+    "thresholds_fit_per_fold": true,
+    "models": [
+      "Pixel-NB",
+      "D0",
+      "D1"
+    ]
+  },
+  "metrics": {
+    "Pixel-NB": {
+      "accuracy": 0.8352962962962963,
+      "macro_precision": 0.8366103378496753,
+      "macro_recall": 0.832620235871991,
+      "macro_f1": 0.8334969982300736,
+      "log_loss": 3.8987796305858944
+    },
+    "D0": {
+      "accuracy": 0.4614814814814815,
+      "macro_precision": 0.45569032833308387,
+      "macro_recall": 0.4557798364816545,
+      "macro_f1": 0.44163875705783384,
+      "log_loss": 1.975886655512233
+    },
+    "D1": {
+      "accuracy": 0.4995,
+      "macro_precision": 0.4911771548644482,
+      "macro_recall": 0.4949090190368942,
+      "macro_f1": 0.48555922745375624,
+      "log_loss": 1.6944624111448348
+    }
+  },
+  "collision": {
+    "unique_feature_vectors": 7374,
+    "multi_class_vectors": 3207,
+    "cross_class_sample_fraction": 0.8557407407407407,
+    "majority_vote_empirical_accuracy": 0.6759814814814815,
+    "collision_examples": 4
+  },
+  "case_counts": {
+    "pixel_correct_feature_bn_wrong": 18732,
+    "d0_wrong_d1_correct": 3778,
+    "d0_d1_same_wrong": 5401,
+    "d1_high_confidence_wrong": 88
+  },
+  "checks": {
+    "oof_complete": true,
+    "class_counts": [
+      5331,
+      6068,
+      5362,
+      5518,
+      5258,
+      4879,
+      5326,
+      5638,
+      5266,
+      5354
+    ],
+    "d0_d1_models_reused": true
+  },
+  "limitations": [
+    "Pixel-NB log loss is not directly comparable to feature-model log loss because the input representation and smoothing differ",
+    "discretization diagnostic cutpoints are descriptive references; no new thresholds were selected"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "partition": "fixed 54,000-image training partition",
+  "alpha": 0.01,
+  "threshold_64_training_accuracy": 0.8361481481481482,
+  "threshold_128_training_accuracy": 0.8372407407407407,
+  "threshold_64_correct_threshold_128_wrong": 888,
+  "threshold_128_correct_threshold_64_wrong": 947,
+  "examples": [
+    {
+      "selection": "64 stronger",
+      "training_index": 29603,
+      "true_label": 2,
+      "prediction_threshold_64": 2,
+      "prediction_threshold_128": 7,
+      "true_class_margin_threshold_64": 34.21832477657202,
+      "true_class_margin_threshold_128": -6.4931927089788815
+    },
+    {
+      "selection": "64 stronger",
+      "training_index": 8572,
+      "true_label": 2,
+      "prediction_threshold_64": 2,
+      "prediction_threshold_128": 3,
+      "true_class_margin_threshold_64": 17.157004618109937,
+      "true_class_margin_threshold_128": -16.794092932369068
+    },
+    {
+      "selection": "64 stronger",
+      "training_index": 11336,
+      "true_label": 0,
+      "prediction_threshold_64": 0,
+      "prediction_threshold_128": 5,
+      "true_class_margin_threshold_64": 5.639819714072388,
+      "true_class_margin_threshold_128": -27.149835557040802
+    },
+    {
+      "selection": "128 stronger",
+      "training_index": 18321,
+      "true_label": 1,
+      "prediction_threshold_64": 9,
+      "prediction_threshold_128": 1,
+      "true_class_margin_threshold_64": -1.2344953872400595,
+      "true_class_margin_threshold_128": 37.7902023078927
+    },
+    {
+      "selection": "128 stronger",
+      "training_index": 44010,
+      "true_label": 1,
+      "prediction_threshold_64": 8,
+      "prediction_threshold_128": 1,
+      "true_class_margin_threshold_64": -37.581718996265465,
+      "true_class_margin_threshold_128": 0.045694507272884266
+    },
+    {
+      "selection": "128 stronger",
+      "training_index": 34732,
+      "true_label": 1,
+      "prediction_threshold_64": 8,
+      "prediction_threshold_128": 1,
+      "true_class_margin_threshold_64": -4.48804279475587,
+      "true_class_margin_threshold_128": 27.98156087456482
+    }
+  ]
+}

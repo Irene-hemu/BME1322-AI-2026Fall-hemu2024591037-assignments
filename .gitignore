@@ -8,6 +8,8 @@ tmp/
 # Local editor state and course download copies.
 /.zcode/
 /.zcodeignore
+/assignment2/.zcode/
+/assignment2/.zcodeignore
 /Gomoku Game (Assignment - 1).pdf
 /assignment-1-code.zip
 /assignment-1-code/
@@ -24,3 +26,11 @@ tmp/
 /assignment1/experiments/**/*.log
 /assignment1/evaluation/runs/*_launcher/
 /assignment1/experiments/**/logs/
+
+# Assignment 2: raw MNIST is read locally from assignment2-data only and never
+# committed (assignment2/ORGANIZATION.md); check/ holds PDF build intermediates;
+# .npz feature matrices and OOF caches are regenerable from config and code.
+/assignment2/assignment2-data/
+/assignment2/check/
+/assignment2/experiments/**/*.npz
+
