@@ -30,7 +30,11 @@ tmp/
 # Assignment 2: raw MNIST is read locally from assignment2-data only and never
 # committed (assignment2/ORGANIZATION.md); check/ holds PDF build intermediates;
 # .npz feature matrices and OOF caches are regenerable from config and code.
+# ORGANIZATION.md and tool/ (the PDF build script) are local working material,
+# not submission content.
 /assignment2/assignment2-data/
+/assignment2/ORGANIZATION.md
+/assignment2/tool/
 /assignment2/check/
 /assignment2/experiments/**/*.npz
 
