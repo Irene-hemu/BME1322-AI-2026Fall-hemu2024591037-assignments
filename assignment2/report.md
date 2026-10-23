@@ -187,8 +187,7 @@ $$
 对两个类别，Bernoulli NB 的对数几率为
 
 $$
-\log\frac{P(Y=1\mid\mathbf{x})}{P(Y=0\mid\mathbf{x})}
-=
+\log\frac{P(Y=1\mid\mathbf{x})}{P(Y=0\mid\mathbf{x})} =
 \log\frac{P(Y=1)}{P(Y=0)}
 +\sum_{j=1}^{784}x_j\log\frac{\theta_{1j}}{\theta_{0j}}
 +\sum_{j=1}^{784}\log\frac{1-\theta_{1j}}{1-\theta_{0j}},
@@ -257,17 +256,8 @@ $$
 每个连续特征用在带标签训练数据上拟合的 Fayyad–Irani MDL 变体离散化为至多五个状态：
 
 1. 对训练值排序，取相邻不同值之间的中点为候选切分。
-2. 对候选切分计算信息增益
-   $$
-   \mathrm{Gain}=H(Y)-\frac{n_L}{n}H(Y_L)-\frac{n_R}{n}H(Y_R).
-   $$
-3. 仅当
-   $$
-   \mathrm{Gain}>\frac{\log_2(n-1)+\Delta}{n},
-   \qquad
-   \Delta=\log_2(3^k-2)-\left(kH(Y)-k_1H(Y_L)-k_2H(Y_R)\right),
-   $$
-   时接受，其中 $k,k_1,k_2$ 分别是全区间、左区间、右区间上出现的类别数。
+2. 对候选切分计算信息增益 $\mathrm{Gain}=H(Y)-\frac{n_L}{n}H(Y_L)-\frac{n_R}{n}H(Y_R)$。
+3. 仅当 $\mathrm{Gain}>\frac{\log_2(n-1)+\Delta}{n},\ \Delta=\log_2(3^k-2)-\left(kH(Y)-k_1H(Y_L)-k_2H(Y_R)\right)$ 时接受，其中 $k,k_1,k_2$ 分别是全区间、左区间、右区间上出现的类别数。
 4. 若根切分被拒绝，则强制采用增益最大的根切分，使每个连续节点至少两个状态。
 5. 在被接受的区间内递归，直至五状态预算用尽。
 6. 左状态编码 $x<t$，右状态编码 $x\ge t$。
@@ -292,8 +282,7 @@ $$
 设 $F_1,\ldots,F_{12}$ 为特征变量。网络把联合分布表示为
 
 $$
-P(Y,F_1,\ldots,F_{12})
-=
+P(Y,F_1,\ldots,F_{12}) =
 P(Y)\prod_{i=1}^{12}P\bigl(F_i\mid Y,\mathrm{Pa}_F(F_i)\bigr),
 \qquad (3.2)
 $$
@@ -364,10 +353,8 @@ $$
 模型另评估了一种层次化回退替代方案：
 
 $$
-\tilde P(F_i=s\mid Y=c,F_{p(i)}=u)
-=
-\lambda_{c,u}P(F_i=s\mid Y=c,F_{p(i)}=u)
-+
+\tilde P(F_i=s\mid Y=c,F_{p(i)}=u) =
+\lambda_{c,u}P(F_i=s\mid Y=c,F_{p(i)}=u) +
 (1-\lambda_{c,u})P(F_i=s\mid Y=c),
 \qquad
 \lambda_{c,u}=\frac{N(c,u)}{N(c,u)+\kappa},
