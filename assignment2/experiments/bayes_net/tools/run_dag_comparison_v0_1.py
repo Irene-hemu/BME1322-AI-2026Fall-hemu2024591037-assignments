@@ -4,7 +4,7 @@ import csv, json, sys, time
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
-ROOT=Path(__file__).resolve().parents[3]; IN=ROOT/'experiments/bayes_net/feature_diagnostics_v0_1'; OUT=ROOT/'experiments/bayes_net/dag_comparison_v0_1'; FIG=OUT/'visualizations'; sys.path.insert(0,str(ROOT))
+ROOT=Path(__file__).resolve().parents[3]; IN=ROOT/'experiments/bayes_net/v0_1/feature_diagnostics_v0_1'; OUT=ROOT/'experiments/bayes_net/v0_1/dag_comparison_v0_1'; FIG=OUT/'visualizations'; sys.path.insert(0,str(ROOT))
 from bayes_net import BayesNetClassifier, dag_config
 FEATURES=["top_density","middle_density","bottom_density","left_density","middle_column_density","right_density","aspect_ratio","vertical_symmetry_error","horizontal_symmetry_error","hole_count"]
 

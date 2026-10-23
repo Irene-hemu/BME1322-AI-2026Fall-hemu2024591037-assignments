@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
-ROOT=Path(__file__).resolve().parents[3]; DATA=ROOT/'assignment2-data/assignment2-data/mnist'; CACHE=ROOT/'experiments/bayes_net/feature_diagnostics_v0_1'; OUT=ROOT/'experiments/bayes_net/failure_analysis_v0_1'; FIG=OUT/'visualizations'; sys.path.insert(0,str(ROOT)); sys.path.insert(0,str(ROOT/'src')); sys.path.insert(0,str(DATA))
+ROOT=Path(__file__).resolve().parents[3]; DATA=ROOT/'assignment2-data/assignment2-data/mnist'; CACHE=ROOT/'experiments/bayes_net/v0_1/feature_diagnostics_v0_1'; OUT=ROOT/'experiments/bayes_net/v0_1/failure_analysis_v0_1'; FIG=OUT/'visualizations'; sys.path.insert(0,str(ROOT)); sys.path.insert(0,str(ROOT/'src')); sys.path.insert(0,str(DATA))
 from mnist_loader import _read_idx
 from naive_bayes import NaiveBayesClassifier
 from bayes_net import BayesNetClassifier

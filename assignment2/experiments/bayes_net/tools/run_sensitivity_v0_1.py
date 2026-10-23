@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "assignment2-data/assignment2-data/mnist"
-OUT = ROOT / "experiments/bayes_net/sensitivity_v0_1"
+OUT = ROOT / "experiments/bayes_net/v0_1/sensitivity_v0_1"
 FIG = OUT / "visualizations"
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(DATA))
 from mnist_loader import _read_idx

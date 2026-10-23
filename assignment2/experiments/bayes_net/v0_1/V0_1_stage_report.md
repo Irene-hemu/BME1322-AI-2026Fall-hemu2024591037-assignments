@@ -6,7 +6,7 @@
 
 **文档性质**：项目内部阶段研究总结，不替代课程最终提交的 `report.md`。
 
-**主要来源**：`bayes_net.py`、`src/bayes_net_features.py`、`experiments/bayes_net/feature_diagnostics_v0_1/`、`feature_nb_ablation_v0_1/`、`dag_evidence_v0_1/`、`dag_comparison_v0_1/`、`failure_analysis_v0_1/` 和 `sensitivity_v0_1/`。
+**主要来源**：`bayes_net.py`、`src/bayes_net_features.py`、`experiments/bayes_net/v0_1/feature_diagnostics_v0_1/`、`v0_1/feature_nb_ablation_v0_1/`、`v0_1/dag_evidence_v0_1/`、`v0_1/dag_comparison_v0_1/`、`v0_1/failure_analysis_v0_1/` 和 `v0_1/sensitivity_v0_1/`。
 
 ## 1. V0.1 的问题意识
 
@@ -205,7 +205,7 @@ V0.2 应保留 V0.1 已经验证的工程和实验资产：
 | 连续/离散特征接口 | `src/bayes_net_features.py` | 新特征继续提供连续值，再由统一离散器转换 |
 | 通用 CPT 训练与推理 | `bayes_net.py` | 通过状态数和 DAG 配置复用，不复制模型代码 |
 | 固定数据划分协议 | `assignment2-data/.../splits/`、`split_metadata.json` | 保持 54k/6k 与三折种子，避免版本间不可比 |
-| 三折 OOF 流程 | `failure_analysis_v0_1/`、`sensitivity_v0_1/` 工具 | 新表示使用相同折进行配对比较 |
+| 三折 OOF 流程 | `v0_1/failure_analysis_v0_1/`、`v0_1/sensitivity_v0_1/` 工具 | 新表示使用相同折进行配对比较 |
 | 错误分析工具 | `run_failure_analysis_v0_1.py` | 继续输出混淆、碰撞、典型样本和离散化诊断 |
 | 实验目录和配置记录 | `experiments/bayes_net/` | 每轮独立目录，保留配置、指标和结论 |
 
@@ -226,12 +226,12 @@ V0.1 已完成：特征候选池和接口、训练数据诊断、依赖证据、
 
 主要结果可追溯至：
 
-- `experiments/bayes_net/feature_diagnostics_v0_1/`
-- `experiments/bayes_net/feature_nb_ablation_v0_1/`
-- `experiments/bayes_net/dag_evidence_v0_1/`
-- `experiments/bayes_net/dag_comparison_v0_1/`
-- `experiments/bayes_net/failure_analysis_v0_1/`
-- `experiments/bayes_net/sensitivity_v0_1/`
+- `experiments/bayes_net/v0_1/feature_diagnostics_v0_1/`
+- `experiments/bayes_net/v0_1/feature_nb_ablation_v0_1/`
+- `experiments/bayes_net/v0_1/dag_evidence_v0_1/`
+- `experiments/bayes_net/v0_1/dag_comparison_v0_1/`
+- `experiments/bayes_net/v0_1/failure_analysis_v0_1/`
+- `experiments/bayes_net/v0_1/sensitivity_v0_1/`
 
 本报告未运行新实验、未修改历史结果，也未启动 V0.2。
 

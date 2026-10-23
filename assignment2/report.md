@@ -1,6 +1,6 @@
 # 从条件独立到结构：手写数字分类中的朴素贝叶斯与手工设计贝叶斯网络
 
-*详细实验记录：[`experiments/experiment_summary.md`](experiments/experiment_summary.md)*
+*详细实验记录：[`experiments/bayes_net/v0_5/experiment_summary.md`](experiments/bayes_net/v0_5/experiment_summary.md)*
 
 ## 摘要
 
@@ -8,7 +8,7 @@
 
 最终模型的测试准确率为 93.96%，宏平均 F1 为 93.89%，对数损失 0.2051；像素朴素贝叶斯为 84.33%、84.16% 与 3.1528。在同一组固定特征上，把完全因子化替换为六边网络，三折 OOF 准确率从 92.46% 升至 93.21%，对数损失从 0.2978 降至 0.2396；而从像素迁移到 12 个形状特征约带来八个准确率点。表示承载了主要收益，结构带来一个数量级更小但真实可测的改进。
 
-围绕这一结果，报告完成四项分析：推导朴素贝叶斯模型，并量化其条件独立假设在准确率与校准两方面的代价；给出网络的因子分解与每条边的条件独立含义，并说明由于 $Y$ 是所有特征的父节点，边的方向无法由观测数据识别；将 Laplace 平滑解释为 Dirichlet 先验，其影响力取决于每个条件概率表行的有效样本量；追溯特征集与 DAG 如何从一系列错误分析中得出。特征与 DAG 基于训练数据内的错误分析手工设计；54,000 张图像上的 OOF 是开发估计，官方测试集在配置冻结后仅评估一次。完整实验记录见 [`experiments/experiment_summary.md`](experiments/experiment_summary.md)。
+围绕这一结果，报告完成四项分析：推导朴素贝叶斯模型，并量化其条件独立假设在准确率与校准两方面的代价；给出网络的因子分解与每条边的条件独立含义，并说明由于 $Y$ 是所有特征的父节点，边的方向无法由观测数据识别；将 Laplace 平滑解释为 Dirichlet 先验，其影响力取决于每个条件概率表行的有效样本量；追溯特征集与 DAG 如何从一系列错误分析中得出。特征与 DAG 基于训练数据内的错误分析手工设计；54,000 张图像上的 OOF 是开发估计，官方测试集在配置冻结后仅评估一次。完整实验记录见 [`experiments/bayes_net/v0_5/experiment_summary.md`](experiments/bayes_net/v0_5/experiment_summary.md)。
 
 ## 目录
 
@@ -762,7 +762,7 @@ python experiments/bayes_net/v0_5/04_official_test/run_v0_5_04_official_test.py
 python main.py
 ```
 
-预期最终数字：官方 10,000 张图像测试集上准确率 **0.9396**、宏平均 F1 **0.9389**、对数损失 **0.2051**。详细实验记录见 [`experiments/experiment_summary.md`](experiments/experiment_summary.md)。
+预期最终数字：官方 10,000 张图像测试集上准确率 **0.9396**、宏平均 F1 **0.9389**、对数损失 **0.2051**。详细实验记录见 [`experiments/bayes_net/v0_5/experiment_summary.md`](experiments/bayes_net/v0_5/experiment_summary.md)。
 
 运行测试：
 

@@ -33,7 +33,7 @@ assignment0_subject
 ## Assignment 2：手写数字分类
 
 - [报告](assignment2/report.md)：从条件独立到结构——朴素贝叶斯与手工设计贝叶斯网络的理论、设计与证据（[report.pdf](assignment2/report.pdf)）。
-- [详细实验总结](assignment2/experiments/experiment_summary.md)：V0.5 手工特征与手工 DAG 的实验记录、消融与协议。
+- [实验总结](assignment2/experiments/experiment_summary.md)：全部实验（朴素贝叶斯轨道与 V0.1–V0.5 网络轨道）的总梳理。
 - [运行说明](assignment2/main.py)：训练与评估入口。
 - [全部实验记录](assignment2/experiments/)：V0.1–V0.5 各阶段的配置、结果与图像。
 
