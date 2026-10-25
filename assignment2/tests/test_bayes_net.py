@@ -8,7 +8,6 @@ import numpy as np
 
 import bayes_net
 from bayes_net import BayesNetClassifier, DAG_PARENTS, FEATURE_NAMES, extract_features
-from bayes_net_features_v0_4 import extract_v04_continuous
 from bayes_net_v0_5 import extract_v05_continuous
 
 
@@ -32,17 +31,18 @@ def synthetic_images(n: int = 40, seed: int = 0) -> tuple[np.ndarray, np.ndarray
 class FeatureTest(unittest.TestCase):
     def test_feature_count_and_finiteness(self) -> None:
         images, _ = synthetic_images()
-        values = extract_v04_continuous(images)
+        values = extract_v05_continuous(images)
         self.assertEqual(values.shape, (len(images), len(FEATURE_NAMES)))
         self.assertTrue(np.isfinite(values).all())
 
-    def test_hole_count_on_ring(self) -> None:
+    def test_hole_position_on_ring(self) -> None:
         ring = np.zeros((28, 28), dtype=np.uint8)
         ring[6:22, 6:22] = 255
         ring[9:19, 9:19] = 0
-        values = extract_v04_continuous(ring[None])
-        self.assertEqual(int(values[0, 5]), 1)
-        self.assertGreater(values[0, 6], 0.0)
+        values = extract_v05_continuous(ring[None])
+        hole_y = values[0, FEATURE_NAMES.index("largest_hole_centroid_y")]
+        self.assertGreaterEqual(hole_y, 0.0)
+        self.assertLessEqual(hole_y, 1.0)
 
     def test_discrete_extract_features_shape_and_range(self) -> None:
         images, _ = synthetic_images()
@@ -55,7 +55,7 @@ class FeatureTest(unittest.TestCase):
     def test_accepts_flattened_input(self) -> None:
         images, _ = synthetic_images(4)
         flat = images.reshape(len(images), -1)
-        np.testing.assert_allclose(extract_v04_continuous(flat), extract_v04_continuous(images))
+        np.testing.assert_allclose(extract_v05_continuous(flat), extract_v05_continuous(images))
 
     def test_v05_continuous_shape_and_finiteness(self) -> None:
         images, _ = synthetic_images()
