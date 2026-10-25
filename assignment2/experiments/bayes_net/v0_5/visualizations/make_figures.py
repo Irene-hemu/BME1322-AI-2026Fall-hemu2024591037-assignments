@@ -84,16 +84,23 @@ FAMILY_CN = {
 }
 
 
+# Nodes whose full feature name does not fit the standard box get a wider box
+# and a larger name font instead of being shrunk into illegibility.
+WIDE_BOX_W = {"upper_horizontal_gradient_share": 0.155}
+NAME_FONT = {"upper_horizontal_gradient_share": 7.6}
+
+
 def _draw_node(ax, name, x, y):
     fill, edge, _ = FAMILIES[FAMILY_OF[name]]
-    ax.add_patch(FancyBboxPatch((x - BOX_W / 2, y - BOX_H / 2), BOX_W, BOX_H,
+    box_w = WIDE_BOX_W.get(name, BOX_W)
+    ax.add_patch(FancyBboxPatch((x - box_w / 2, y - BOX_H / 2), box_w, BOX_H,
                                 boxstyle="round,pad=0.004,rounding_size=0.012",
                                 facecolor=fill, edgecolor=edge, linewidth=1.1,
                                 zorder=3))
     ax.text(x, y + 0.018, SHORT[name], ha="center", va="center",
             fontsize=13, fontweight="bold", color="#1a1a2e", zorder=4)
     ax.text(x, y - 0.026, name, ha="center", va="center",
-            fontsize=5.6, color="#555555", zorder=4)
+            fontsize=NAME_FONT.get(name, 5.6), color="#555555", zorder=4)
 
 
 def draw_dag(path: Path) -> None:
@@ -109,8 +116,9 @@ def draw_dag(path: Path) -> None:
     for name, (x, y) in NODES.items():
         _draw_node(ax, name, x, y)
 
-    # grey root-to-feature edges; start points staggered along the Y box bottom
-    for k, (name, (x, y)) in enumerate(NODES.items()):
+    # grey root-to-feature edges; start points sweep left->right in the same
+    # order as the targets so the fan does not cross itself
+    for k, (name, (x, y)) in enumerate(sorted(NODES.items(), key=lambda kv: kv[1][0])):
         sx = 0.5 + (k - (len(NODES) - 1) / 2) * 0.012
         rad = 0.0
         if y < R1 - 0.01:  # deeper nodes: aim through the rank-1 gaps

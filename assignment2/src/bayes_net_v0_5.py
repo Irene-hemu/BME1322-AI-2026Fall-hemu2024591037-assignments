@@ -328,15 +328,25 @@ class BayesNetV05:
         return probabilities / probabilities.sum(axis=1, keepdims=True)
 
 
-def extract_features(X: np.ndarray, discretizer: MDLDiscretizer | None = None) -> np.ndarray:
+def extract_features(X: np.ndarray,
+                     discretizer: "MDLDiscretizer | BayesNetV05 | None" = None) -> np.ndarray:
     """Return a discrete 12-column feature matrix.
 
+    ``discretizer`` may be a fitted ``MDLDiscretizer`` or a fitted
+    ``BayesNetV05``; either way the supervised MDL cut points fitted during
+    ``fit`` are reused, so the states match the classifier's own encoding.
     Without ``discretizer`` a 5-quantile unsupervised encoder is fitted on the
     supplied matrix for inspection only; the classifier always passes its own
     fitted discretizer.
     """
     continuous = extract_v05_continuous(X)
     if discretizer is not None:
+        if isinstance(discretizer, BayesNetV05):
+            discretizer = discretizer.discretizer_
+        if not isinstance(discretizer, MDLDiscretizer):
+            raise TypeError(
+                "discretizer must be an MDLDiscretizer, a fitted BayesNetV05, or None"
+            )
         return discretizer.transform(continuous)
     states = np.zeros_like(continuous, dtype=np.int64)
     for j in range(len(FEATURE_NAMES)):

@@ -19,7 +19,13 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "assignment2-data" / "assignment2-data" / "mnist"
+# The course handout unpacks to assignment2-data/mnist; accept the zip's
+# nested wrapper folder as a fallback for local checkouts.
+_DATA_CANDIDATES = (
+    ROOT / "assignment2-data" / "mnist",
+    ROOT / "assignment2-data" / "assignment2-data" / "mnist",
+)
+DATA = next((p for p in _DATA_CANDIDATES if p.exists()), _DATA_CANDIDATES[0])
 sys.path.insert(0, str(DATA))
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -103,6 +109,48 @@ SHORT = {
 }
 
 
+def plot_reliability(y_true: np.ndarray, proba_nb: np.ndarray, proba_bn: np.ndarray,
+                     path: Path) -> dict:
+    """Reliability diagram: empirical accuracy per confidence bin, both models.
+
+    Returns the expected calibration error (ECE) of each model over the same
+    ten equal-width confidence bins.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    bins = np.linspace(0.0, 1.0, 11)
+    ece: dict[str, float] = {}
+    fig, ax = plt.subplots(figsize=(5.4, 5.2))
+    ax.plot([0, 1], [0, 1], linestyle="--", color="#999999", linewidth=1.0,
+            label="perfect calibration")
+    for proba, label, color in ((proba_nb, "Pixel Naive Bayes", "#8ea9c9"),
+                                (proba_bn, "V0.5 Bayesian network", "#2c5f8a")):
+        confidence = proba.max(axis=1)
+        correct = (proba.argmax(axis=1) == y_true).astype(float)
+        centers, accuracies, total = [], [], len(y_true)
+        for lo, hi in zip(bins[:-1], bins[1:]):
+            mask = ((confidence >= lo) & (confidence < hi)) if hi < 1.0 \
+                else ((confidence >= lo) & (confidence <= hi))
+            if mask.sum() < 30:
+                continue
+            centers.append(0.5 * (lo + hi))
+            accuracies.append(correct[mask].mean())
+            ece[label] = ece.get(label, 0.0) + mask.sum() / total * abs(accuracies[-1] - centers[-1])
+        ax.plot(centers, accuracies, marker="o", color=color, label=f"{label} (ECE {ece[label]:.3f})")
+    ax.set_xlabel("predicted confidence (max class probability)")
+    ax.set_ylabel("empirical accuracy")
+    ax.set_xlim(0.0, 1.0)
+    ax.set_ylim(0.0, 1.0)
+    ax.set_title("Reliability — confidence vs accuracy")
+    ax.legend(loc="upper left", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return ece
+
+
 def plot_errors(images: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray, proba: np.ndarray,
                 features: np.ndarray, path: Path) -> None:
     """One representative error per confusion discussed in the report.
@@ -180,6 +228,7 @@ def main() -> None:
     plot_confusion(bn_metrics["confusion"], figures / "test_confusion_bn.png", "V0.5 Bayesian network — test confusion")
     bn_features = extract_v05_continuous(X_test)
     plot_errors(X_test, y_test, bn_pred, bn_proba, bn_features, figures / "test_errors_bn.png")
+    ece = plot_reliability(y_test, nb_proba, bn_proba, figures / "reliability.png")
 
     summary = {
         "train_size": int(len(y_train)),
@@ -187,6 +236,7 @@ def main() -> None:
         "naive_bayes": {k: v for k, v in nb_metrics.items() if k != "confusion"},
         "bayesian_network": {k: v for k, v in bn_metrics.items() if k != "confusion"},
         "bn_minus_nb_accuracy": bn_metrics["accuracy"] - nb_metrics["accuracy"],
+        "ece": ece,
     }
     (figures / "main_results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

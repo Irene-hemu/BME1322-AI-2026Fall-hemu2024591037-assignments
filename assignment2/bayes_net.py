@@ -39,11 +39,14 @@ __all__ = ["BayesNetClassifier", "extract_features", "FEATURE_NAMES", "DAG_PAREN
 def extract_features(X, discretizer=None):
     """Extract the 12 discrete V0.5 features from raw 784-D images.
 
-    ``discretizer`` may be the ``MDLDiscretizer`` fitted by a
-    ``BayesNetClassifier``.  Without it, a 5-quantile unsupervised
-    discretiser is fitted on the supplied matrix, which is convenient for
-    inspection but is not the classifier's supervised encoding.
+    ``discretizer`` may be a fitted ``BayesNetClassifier`` or a fitted
+    ``MDLDiscretizer``; either way the supervised MDL cut points are reused,
+    so the encoding matches the classifier.  Without it, a 5-quantile
+    unsupervised discretiser is fitted on the supplied matrix, which is
+    convenient for inspection but is not the classifier's supervised encoding.
     """
+    if isinstance(discretizer, BayesNetClassifier):
+        discretizer = discretizer.discretizer_
     return _extract_features(X, discretizer=discretizer)
 
 

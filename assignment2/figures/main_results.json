@@ -15,5 +15,9 @@
     "macro_f1": 0.9388798566072925,
     "log_loss": 0.20505795343702754
   },
-  "bn_minus_nb_accuracy": 0.09629999999999994
+  "bn_minus_nb_accuracy": 0.09629999999999994,
+  "ece": {
+    "Pixel Naive Bayes": 0.09613499999999996,
+    "V0.5 Bayesian network": 0.033385000000000095
+  }
 }
