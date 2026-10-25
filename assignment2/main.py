@@ -128,7 +128,9 @@ def plot_errors(images: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray, prob
     print("error gallery:",
           [(a, b, round(float(proba[i, b]), 3)) for a, b, i in chosen])
 
-    fig, axes = plt.subplots(2, 4, figsize=(11.5, 6.0))
+    # Each panel has a two-line title.  Give the rows enough vertical room so
+    # the lower-row titles do not overlap the images above them in the report.
+    fig, axes = plt.subplots(2, 4, figsize=(11.5, 7.2))
     for ax, (a, b, index) in zip(axes.ravel(), chosen):
         ax.imshow(images[index], cmap="gray_r", vmin=0, vmax=255)
         values = "  ".join(
@@ -139,13 +141,13 @@ def plot_errors(images: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray, prob
         # float64 posteriors saturate at 1.0 beyond ~37 nat margins; show an
         # honest bound instead of a fake-looking 1.0000
         p_str = f"{p:.4f}" if p < 0.99995 else ">0.9999"
-        ax.set_title(f"true {a} → pred {b}   p={p_str}\n{values}", fontsize=8)
+        ax.set_title(f"true {a} → pred {b}   p={p_str}\n{values}", fontsize=7.5, pad=10)
         ax.set_xticks([])
         ax.set_yticks([])
     for ax in axes.ravel()[len(chosen):]:
         ax.axis("off")
     fig.suptitle("Representative Bayesian-network misclassifications", fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout(rect=(0, 0, 1, 0.94), h_pad=4.0)
     fig.savefig(path, dpi=170)
     plt.close(fig)
 
