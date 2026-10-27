@@ -38,3 +38,12 @@ tmp/
 /assignment2/check/
 /assignment2/experiments/**/*.npz
 
+
+# Assignment 3: course-provided files stay local (grader brings its own),
+# plus the handout download copy and editor state.
+/glucose_env.py
+/sanity_check.py
+/assignment3/assignment-3/
+/assignment3/*.pdf
+/assignment3/.zcode/
+/assignment3/.zcodeignore
