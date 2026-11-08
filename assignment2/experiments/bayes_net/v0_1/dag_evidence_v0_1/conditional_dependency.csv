@@ -1,4 +1,0 @@
-quantity,variable_x,variable_y,conditions,cmi_bits,condition_groups,min_condition_group_n,max_condition_group_n,mean_occupied_joint_cell_fraction
-"I(L;R|Y,A)",left_density,right_density,Y+aspect_ratio,0.059498860672002524,30,175,5372,0.8225267489711934
-"I(A;R|Y,L)",aspect_ratio,right_density,Y+left_density,0.18088265639089632,30,101,5431,0.8346522633744858
-"I(A;L|Y,R)",aspect_ratio,left_density,Y+right_density,0.20777537815095465,30,86,5351,0.8488497942386832
