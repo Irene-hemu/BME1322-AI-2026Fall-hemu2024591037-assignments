@@ -1,145 +1,238 @@
-"""Reproduce the Assignment 3 experiments: python assignment3/main.py"""
+"""Reproduce results: from the repository root, python assignment3/main.py."""
 from pathlib import Path
 import random
+import json
 import sys
+
 import matplotlib.pyplot as plt
 import numpy as np
 
-# The course grader keeps glucose_env.py beside assignment3/ and runs from the
-# parent directory, so fall back to that directory's path.
-try:
-    from glucose_env import ACTION_NAMES, STATE_NAMES, GlucoseEnv, collect_random_episodes
-except ModuleNotFoundError:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from glucose_env import ACTION_NAMES, STATE_NAMES, GlucoseEnv, collect_random_episodes
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from glucose_env import ACTION_NAMES, STATE_NAMES, GlucoseEnv, collect_random_episodes
 from model_based import ModelBasedAgent
 from q_learning import QLearningAgent
 
-ROOT = Path(__file__).resolve().parent; FIG = ROOT / "figures"
+FIG = ROOT / "figures"
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
+                     "figure.dpi": 120, "savefig.dpi": 180})
+
 
 def evaluate(policy, n=500, base=50000):
-    returns=[]; b3=b3_init=steps=b1=0
+    returns, target, steps, terminal = [], 0, 0, 0
     for i in range(n):
-        env=GlucoseEnv(base+i); s=env.reset(); done=False; total=0.0
-        b3_init += s=="B3"
+        env = GlucoseEnv(base + i)
+        state, done, total = env.reset(), False, 0.0
         while not done:
-            ns,r,done,_=env.step(policy(s)); total+=r; b3+=ns=="B3"; steps+=1; s=ns
-        b1 += s=="B1"; returns.append(total)
-    return float(np.mean(returns)), b3/steps, (b3+b3_init)/(steps+n), b1/n
+            state, reward, done, _ = env.step(policy(state))
+            total += reward
+            target += state == "B3"
+            steps += 1
+        terminal += state == "B1"
+        returns.append(total)
+    return float(np.mean(returns)), target / steps, terminal / n
+
 
 def online(seed, decay):
-    rng=random.Random(seed); ag=QLearningAgent(STATE_NAMES,ACTION_NAMES); eps=.3; rs=[]
-    for ep in range(500):
-        env=GlucoseEnv(100000+seed*1000+ep); s=env.reset(); done=False; total=0
+    rng = random.Random(seed)
+    agent = QLearningAgent(STATE_NAMES, ACTION_NAMES, alpha=0.1)
+    epsilon, returns, greedy = 0.3, [], []
+    for episode in range(500):
+        env = GlucoseEnv(100000 + seed * 1000 + episode)
+        state, done, total = env.reset(), False, 0.0
         while not done:
-            a=rng.choice(ACTION_NAMES) if rng.random()<eps else ag.get_policy(s)
-            ns,r,done,_=env.step(a); ag.update(s,a,r,ns,done); total+=r; s=ns
-        rs.append(total); eps=max(.05,eps*.995) if decay else eps
-    return np.convolve(rs,np.ones(50)/50,"valid")
+            action = rng.choice(ACTION_NAMES) if rng.random() < epsilon else agent.get_policy(state)
+            successor, reward, done, _ = env.step(action)
+            agent.update(state, action, reward, successor, done)
+            state, total = successor, total + reward
+        returns.append(total)
+        if decay:
+            epsilon = max(0.05, epsilon * 0.995)
+        if (episode + 1) % 50 == 0:
+            greedy.append(evaluate(agent.get_policy, n=200, base=80000)[0])
+    return dict(curve=np.convolve(returns, np.ones(50) / 50, "valid"),
+                greedy=np.array(greedy), agent=agent, epsilon=epsilon, seed=seed, decay=decay)
 
-def table(headers, rows):
-    out=["| "+" | ".join(headers)+" |","|"+"|".join("---" for _ in headers)+"|"]
-    for row in rows: out.append("| "+" | ".join(f"{x:.3f}" if isinstance(x,float) else str(x) for x in row)+" |")
-    return "\n".join(out)
+
+def save(name):
+    plt.tight_layout()
+    plt.savefig(FIG / name)
+    plt.close()
+
 
 def main():
-    FIG.mkdir(exist_ok=True); data=collect_random_episodes(2000,seed=2026)
-    mb=ModelBasedAgent(STATE_NAMES,ACTION_NAMES); mb.learn_model(data); mb.run_value_iteration(); mm=evaluate(mb.get_policy)
-    counts=[mb.visit_counts[s][a] for s in STATE_NAMES for a in ACTION_NAMES]; labels=[f"{s}/{a}" for s in STATE_NAMES for a in ACTION_NAMES]
-    plt.figure(figsize=(12,4)); plt.bar(labels,counts); plt.xticks(rotation=65,ha="right"); plt.ylabel("visits"); plt.tight_layout(); plt.savefig(FIG/"visit_counts.png",dpi=180); plt.close()
-    abl=[]; ab_models={}
-    for n in (500,1000,2000):
-        x=ModelBasedAgent(STATE_NAMES,ACTION_NAMES); x.learn_model(data[:n]); x.run_value_iteration(); ab_models[n]=x; abl.append((n,*evaluate(x.get_policy)))
-    vstate=max(STATE_NAMES[1:], key=lambda s: abs(ab_models[500].get_value(s)-mb.get_value(s)))
-    vshift=abs(ab_models[500].get_value(vstate)-mb.get_value(vstate)); vshift_b2=abs(ab_models[500].get_value("B2")-mb.get_value("B2"))
-    # Cross-route comparison at reduced budgets (used by the report and analysis.md).
-    qab={n: QLearningAgent(STATE_NAMES,ACTION_NAMES) for n in (500,1000,2000)}
-    for n,ag in qab.items(): ag.learn(data[:n])
-    cross={n: [(s,ab_models[n].get_policy(s),qab[n].get_policy(s)) for s in STATE_NAMES[1:] if ab_models[n].get_policy(s)!=qab[n].get_policy(s)] for n in (500,1000,2000)}
-    evals_ab={n: (evaluate(ab_models[n].get_policy)[0], evaluate(qab[n].get_policy)[0]) for n in (500,1000)}
-    plt.figure(figsize=(10,4))
-    plt.subplot(1,2,1); plt.plot([x[0] for x in abl],[x[1] for x in abl],"o-"); plt.xlabel("episodes"); plt.ylabel("mean return"); plt.grid(); plt.title("evaluation return")
-    plt.subplot(1,2,2); plt.plot([500,1000],[abs(ab_models[n].get_value(vstate)-mb.get_value(vstate)) for n in (500,1000)],"s-",color="tab:red"); plt.xlabel("episodes"); plt.ylabel(f"|V_n - V_2000| at {vstate}"); plt.grid(); plt.title("value-estimate shift")
-    plt.tight_layout(); plt.savefig(FIG/"model_ablation.png",dpi=180); plt.close()
-    q=QLearningAgent(STATE_NAMES,ACTION_NAMES); q.learn(data); qm=evaluate(q.get_policy)
-    qshift=max((abs(qab[500].get_q_value(s,a)-q.get_q_value(s,a)),s,a) for s in STATE_NAMES for a in ACTION_NAMES)
-    fixed=np.mean([online(i,False) for i in range(5)],axis=0); decayed=np.mean([online(i,True) for i in range(5)],axis=0)
-    plt.figure(); plt.plot(range(50,501),fixed,label="fixed epsilon=0.3"); plt.plot(range(50,501),decayed,label="decaying epsilon"); plt.xlabel("episode"); plt.ylabel("return, 50-episode mean"); plt.legend(); plt.grid(); plt.tight_layout(); plt.savefig(FIG/"exploration_curves.png",dpi=180); plt.close()
-    fx=(fixed[0],fixed[-1]); dx=(decayed[0],decayed[-1])
-    mrows=[(s,mb.get_policy(s),mb.get_value(s)) for s in STATE_NAMES]
-    qrows=[(s,*(q.get_q_value(s,a) for a in ACTION_NAMES),q.get_policy(s)) for s in STATE_NAMES]
-    agreement=sum(mb.get_policy(s)==q.get_policy(s) for s in STATE_NAMES[1:])/8
-    comparison=[(s,mb.get_policy(s),q.get_policy(s),
-                 "yes" if mb.get_policy(s)==q.get_policy(s) else "no") for s in STATE_NAMES[1:]]
-    sparse=", ".join(f"{lab}={n}" for n,lab in sorted(zip(counts,labels))[:5])
-    b1_lo,b1_hi=min(counts[0:4]),max(counts[0:4]); rest_lo,rest_hi=min(counts[4:]),max(counts[4:])
-    qb4={a: mb.get_reward("B4",a)+0.9*sum(p*mb.get_value(n) for n,p in mb.get_transition("B4",a).items()) for a in ACTION_NAMES}
-    b4_gap=qb4["i1"]-max(v for k,v in qb4.items() if k!="i1")
-    cross_txt="; ".join(f"n={n}: "+(", ".join(f"{s} (model {mp} vs Q {qp})" for s,mp,qp in d) if d else "none") for n,d in cross.items())
-    report=f'''# Assignment 3: Blood Glucose Management Agent
+    FIG.mkdir(exist_ok=True)
+    data = collect_random_episodes(2000, seed=2026)
+    models, qs, rows = {}, {}, []
+    for budget in (500, 1000, 2000):
+        model = ModelBasedAgent(STATE_NAMES, ACTION_NAMES)
+        model.learn_model(data[:budget])
+        model.run_value_iteration()
+        q = QLearningAgent(STATE_NAMES, ACTION_NAMES)
+        q.learn(data[:budget])
+        models[budget], qs[budget] = model, q
+        rows.append((budget, *evaluate(model.get_policy)))
+    model, q = models[2000], qs[2000]
+    counts = np.array([[model.visit_counts[s][a] for a in ACTION_NAMES] for s in STATE_NAMES])
+    labels = [f"{s}/{a}" for s in STATE_NAMES for a in ACTION_NAMES]
+    plt.figure(figsize=(11, 3.5))
+    plt.bar(labels, counts.ravel(), color="#397a9e")
+    plt.xticks(rotation=65, ha="right")
+    plt.ylabel("Visits")
+    save("visit_counts.png")
 
-## Overall design
+    plt.figure(figsize=(9, 3.5))
+    plt.subplot(121)
+    plt.plot([r[0] for r in rows], [r[1] for r in rows], "o-")
+    plt.xlabel("Training episodes")
+    plt.ylabel("Evaluation return")
+    plt.subplot(122)
+    for budget in (500, 1000):
+        plt.plot(STATE_NAMES, [models[budget].get_value(s) - model.get_value(s) for s in STATE_NAMES], "o-", label=f"{budget} vs 2000")
+    plt.axhline(0, color="grey", linewidth=0.7)
+    plt.ylabel("Value difference")
+    plt.legend()
+    save("model_ablation.png")
 
-Both agents use the identical 2,000 random-policy episodes generated with seed 2026. Part A estimates a tabular transition/reward model, then runs synchronous value iteration. Part B directly updates tabular Q values in the supplied transition order. `main.py` regenerates every number and figure below; the report text is part of its output, so the tables can never drift from the code.
+    # Same transitions, one pass each; only the episode order changes.
+    order_returns, disagreements, b3_values, order_policies = [], [], [], []
+    for seed in range(20):
+        shuffled = list(data)
+        random.Random(seed).shuffle(shuffled)
+        candidate = QLearningAgent(STATE_NAMES, ACTION_NAMES)
+        candidate.learn(shuffled)
+        order_returns.append(evaluate(candidate.get_policy)[0])
+        order_policies.append({s: candidate.get_policy(s) for s in STATE_NAMES})
+        disagreements.append(sum(candidate.get_policy(s) != model.get_policy(s) for s in STATE_NAMES[1:]))
+        b3_values.append(candidate.get_q_value("B3", "w"))
+    low_rate_returns = []
+    for seed in range(20):
+        shuffled = list(data)
+        random.Random(seed).shuffle(shuffled)
+        candidate = QLearningAgent(STATE_NAMES, ACTION_NAMES, alpha=0.1)
+        candidate.learn(shuffled)
+        low_rate_returns.append(evaluate(candidate.get_policy)[0])
 
-## Part A: model learning + value iteration
+    reference = {s: model.get_policy(s) for s in STATE_NAMES}
+    interventions = []
+    for state, action in (("B2", "w"), ("B3", "i1"), ("B4", "w"), ("B9", "i1")):
+        policy = dict(reference)
+        policy[state] = action
+        interventions.append((state, action, *evaluate(policy.__getitem__)))
 
-For every `(s,a)`, I count successor states and sum rewards. Normalized counts give $\\hat P(s'|s,a)$ and the reward mean gives $\\hat R(s,a)$. An unvisited pair uses uniform successor probabilities and zero reward, making uncertainty explicit and keeping all API queries defined. Synchronous Bellman backups use $\\gamma=0.9$ until the largest change is below `1e-4`.
+    training_rows = []
+    for seed in (2026, 5026, 8026, 11026, 14026):
+        sample = data if seed == 2026 else collect_random_episodes(2000, seed=seed)
+        fitted = ModelBasedAgent(STATE_NAMES, ACTION_NAMES)
+        fitted.learn_model(sample)
+        fitted.run_value_iteration()
+        direct = QLearningAgent(STATE_NAMES, ACTION_NAMES)
+        direct.learn(sample)
+        training_rows.append((seed, evaluate(fitted.get_policy)[0], evaluate(direct.get_policy)[0]))
 
-Terminal handling is inferred from the data rather than assumed: a state entered only through `done=True` transitions ends the episode, so its value is frozen at 0 and it contributes no future term in any backup — the same `done` semantics Part B uses. B1 is the only such state in this dataset (all 2,000 done transitions lead to B1, and no episode hits the 200-step limit). B1's own rows still matter because `reset()` can start an episode there, so `get_policy("B1")` stays defined as the reset-start action.
+    plt.figure(figsize=(10, 3.7))
+    plt.subplot(121)
+    for values, color, label in ((order_returns, "#b16435", "alpha = 0.5"),
+                                 (low_rate_returns, "#397a9e", "alpha = 0.1")):
+        plt.plot(range(20), values, "o-", color=color, label=label, markersize=4)
+    plt.axhline(rows[-1][1], color="grey", linestyle="--", linewidth=0.8)
+    plt.xlabel("Episode-permutation seed")
+    plt.ylabel("Evaluation return")
+    plt.legend()
+    plt.subplot(122)
+    plt.barh([f"{s}: {a}" for s, a, *_ in interventions],
+             [r[2] for r in interventions], color="#397a9e")
+    plt.axvline(rows[-1][1], color="grey", linestyle="--", label="Reference policy")
+    plt.xlabel("Return after changing one action")
+    plt.legend(loc="lower left")
+    save("order_sensitivity.png")
 
-![Visits](figures/visit_counts.png)
+    curves, greedy_curves, trained_runs = {}, {}, []
+    plt.figure(figsize=(10, 3.7))
+    for decay, label, color in ((False, "Fixed epsilon = 0.3", "#397a9e"), (True, "Decaying epsilon", "#b16435")):
+        runs = [online(seed, decay) for seed in range(5)]
+        trained_runs.extend(runs)
+        curves[decay] = np.array([run["curve"] for run in runs])
+        greedy_curves[decay] = np.array([run["greedy"] for run in runs])
+        mean, std = curves[decay].mean(axis=0), curves[decay].std(axis=0)
+        plt.subplot(121)
+        plt.plot(range(50, 501), mean, label=label, color=color)
+        plt.fill_between(range(50, 501), mean - std, mean + std, color=color, alpha=0.15)
+        gmean, gstd = greedy_curves[decay].mean(axis=0), greedy_curves[decay].std(axis=0)
+        plt.subplot(122)
+        plt.plot(range(50, 501, 50), gmean, "o-", label=label, color=color, markersize=4)
+        plt.fill_between(range(50, 501, 50), gmean - gstd, gmean + gstd, color=color, alpha=0.15)
+    offline_ref = evaluate(model.get_policy, n=200, base=80000)[0]
+    plt.subplot(121)
+    plt.xlabel("Training episode")
+    plt.ylabel("Return (50-episode moving mean)")
+    plt.title("Behavior policy")
+    plt.legend()
+    plt.subplot(122)
+    plt.axhline(offline_ref, color="grey", linestyle="--", linewidth=0.8, label="Offline model policy")
+    plt.xlabel("Training episode")
+    plt.ylabel("Greedy return (200 episodes)")
+    plt.title("Greedy policy")
+    plt.legend()
+    save("exploration_curves.png")
 
-Figure 1 reveals sparse extreme-state pairs. The five least visited pairs are {sparse}. Every B1 row rests on only {b1_lo}–{b1_hi} visits (all from reset-B1 starts), while non-B1 pairs range up to {rest_hi} visits.
+    agreement = sum(model.get_policy(s) == q.get_policy(s) for s in STATE_NAMES[1:]) / 8
+    policy_rows = [(s, model.get_policy(s), model.get_value(s), q.get_policy(s)) for s in STATE_NAMES]
+    q_rows = [(s, *(q.get_q_value(s, a) for a in ACTION_NAMES)) for s in STATE_NAMES]
+    sparse_rows = [
+        (n, sum(models[n].visit_counts["B8"].values()), sum(models[n].visit_counts["B9"].values()),
+         f"{models[n].get_policy('B8')}/{models[n].get_policy('B9')}",
+         f"{qs[n].get_policy('B8')}/{qs[n].get_policy('B9')}")
+        for n in (500, 1000, 2000)
+    ]
+    b4 = [(a, model.get_q_value("B4", a)) for a in ACTION_NAMES]
+    fixed, decayed = curves[False].mean(axis=0), curves[True].mean(axis=0)
+    fixed_greedy = greedy_curves[False].mean(axis=0)[-1]
+    decayed_greedy = greedy_curves[True].mean(axis=0)[-1]
+    fixed_gap, decayed_gap = fixed_greedy - fixed[-1], decayed_greedy - decayed[-1]
+    evidence = {
+        "training_seed": 2026, "evaluation_seed_base": 50000, "evaluation_episodes": 500,
+        "model_ablation": rows, "main_model": evaluate(model.get_policy),
+        "main_q_learning": evaluate(q.get_policy), "policy_agreement": agreement,
+        "order_alpha_0.5": order_returns, "order_alpha_0.1": low_rate_returns,
+        "order_policies": order_policies, "order_nonterminal_disagreements": disagreements,
+        "single_action_interventions": interventions,
+        "sparse_state_policies": sparse_rows,
+        "sparse_action_counts": [
+            [n, *(models[n].visit_counts[s][a] for s in ("B8", "B9") for a in ACTION_NAMES)]
+            for n in (500, 1000, 2000)
+        ],
+        "training_seed_comparison": training_rows,
+        "online_alpha": 0.1,
+        "online_last_window_by_seed": {str(k): v[:, -1].tolist() for k, v in curves.items()},
+        "online_final_greedy_by_seed": {str(k): v[:, -1].tolist() for k, v in greedy_curves.items()},
+        "online_exploration_gap": {"False": fixed_gap, "True": decayed_gap},
+    }
+    from diagnostics import additional_experiments, audit_agreement
+    from sparse_experiment import run_sparse_experiment, plot_sparse_experiment
+    extra = additional_experiments(data, models, evaluate, trained_runs)
+    evidence.update(extra)
+    evidence["agreement_audit"] = audit_agreement(data, model, q, evaluate)
+    evidence["local_sparse"] = run_sparse_experiment(data, model, q, evaluate)
+    plot_sparse_experiment(evidence["local_sparse"], FIG / "local_sparse.png")
+    gaps = evidence["agreement_audit"]["action_gaps"]
+    x = np.arange(len(STATE_NAMES))
+    plt.figure(figsize=(9, 3.5))
+    plt.bar(x - .18, [r[2] for r in gaps], width=.36, label="Model + VI")
+    plt.bar(x + .18, [r[4] for r in gaps], width=.36, label="Q-learning")
+    plt.xticks(x, STATE_NAMES)
+    plt.ylabel("Best minus second-best action value")
+    plt.legend()
+    save("action_gaps.png")
+    evidence["policy_rows"] = policy_rows
+    evidence["q_rows"] = q_rows
+    evidence["b4_action_values"] = b4
+    evidence["visit_counts"] = counts.tolist()
+    evidence["transition_count"] = sum(map(len, data))
+    evidence["order_b3_values"] = b3_values
+    (ROOT / "results.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+    print("Regenerated experiment results and figures.")
 
-| state | policy | $\\hat V$(s) |
-|---|---|---|
-{chr(10).join(f"| {s} | {p} | {v:.3f} |" for s,p,v in mrows)}
 
-B1 is listed with $\\hat V=0$ (terminal); its policy row is the reset-start action. In B4, the small insulin dose i1 is preferred because it pulls a slightly high glucose level toward B3 ($\\hat V$ = {mb.get_value('B3'):.3f}) while the large dose i2 overshoots toward the hypoglycemic cliff and costs more; the model's $\\hat Q$ margin of i1 over the best alternative is {b4_gap:.3f}, and Part B's table shows the same ordering (i1 {q.get_q_value('B4','i1'):.3f} vs i2 {q.get_q_value('B4','i2'):.3f}).
-
-### Data-size ablation (500 evaluation episodes)
-
-{table(["episodes","mean return","B3 proportion","B3 incl. reset","B1 termination"],abl)}
-
-![Ablation](figures/model_ablation.png)
-
-The three greedy policies are identical (verified state by state), so the evaluation metrics coincide — a saturation result, not a coincidence: even 500 episodes already pin down the actions this task needs. The value estimates underneath still move with sample size: the largest shift is at {vstate}, $|\\hat V_{{500}}-\\hat V_{{2000}}|$ = {vshift:.3f} ({ab_models[500].get_value(vstate):.3f} vs {mb.get_value(vstate):.3f}), and B2 moves by {vshift_b2:.3f} (right panel of Figure 2). Sample size affects model estimation where data is sparse, but the argmax is stable long before the values are.
-
-## Part B: Q-learning
-
-For each offline transition, I apply `Q(s,a) += alpha * (r + gamma max Q(s',.) - Q(s,a))`; terminal transitions omit the future term because `done=True`. Q is initialized to zero and `learn()` samples no actions.
-
-{table(["state",*ACTION_NAMES,"greedy policy"],qrows)}
-
-### Same-budget evaluation
-
-{table(["method","mean return","B3 proportion","B3 incl. reset","B1 termination"],[("model + VI",*mm),("Q-learning",*qm)])}
-
-B3 proportion counts the states entered after each step (the reset state excluded; including it as one time step gives the fourth column, a difference below 0.001). The mean-return and termination columns coincide across the two routes because their greedy policies are identical at every nonterminal state ({agreement:.0%} agreement) — the same policy evaluated by the same simulator must score the same. The routes still differ in what they estimate: Q values run systematically higher than $\\hat V$ (e.g. B3/w {q.get_q_value('B3','w'):.3f} vs {mb.get_value('B3'):.3f}) because a constant $\\alpha$=0.5 keeps bootstrap noise in the table, while the model route averages rewards and transitions before planning. A consistency check that outlives this coincidence: with terminal values frozen at 0, the model's $\\hat Q$(B1,i2) = {mb.get_reward('B1','i2') + 0.9*sum(p*mb.get_value(n) for n,p in mb.get_transition('B1','i2').items()):.3f} matches Q-learning's {q.get_q_value('B1','i2'):.3f} to three decimals.
-
-{table(["nonterminal state","model + VI","Q-learning","same action"],comparison)}
-
-![Exploration](figures/exploration_curves.png)
-
-Figure 3 averages five online-training seeds with a 50-episode moving window. Fixed $\\epsilon$=0.3 barely improves across training (first window {fx[0]:.2f}, last {fx[1]:.2f}, a gain of {fx[1]-fx[0]:.2f}): a third of all steps keep paying the exploration cost, and in this cliff environment random insulin/glucose actions end episodes early. Decay reaches a last-window return of {dx[1]:.2f} — a final-window gap of {dx[1]-fx[1]:.2f} — by keeping early exploration and shifting to near-greedy control later ($\\epsilon$ decays by 0.995 per episode down to 0.05). This is Chapter 9's price of exploration made concrete.
-
-## Discussion
-
-The convergence conditions appear as broad but uneven random-policy coverage (all 36 `(s,a)` pairs visited, but B1's four rows have fewer than 30 visits each), bounded rewards and $\\gamma<1$. The constant alpha is practical for this finite experiment, though a decreasing learning rate is the classical convergence assumption.
-
-The hardest design decision was B1's dual semantics: an episode *enters* B1 only once and terminates, yet `reset()` can *start* there, so B1 both needs a policy and must have zero value. My first value iteration treated B1 as an ordinary state and bootstrapped a nonzero $\\hat V$(B1) from the ~90 sparse reset-B1 rows, inflating $\\hat Q$ of every cliff-reaching action by up to 1.59; the Q-learning table exposed it, because Part B's $\\hat Q$(B1,i2) = -10.4 exactly equals the entering reward when the future term is correctly cut. Freezing terminal values at 0 aligned both routes to the same convention with no change to the greedy policy.
-
-The two routes also fail differently under sparse coverage: the model's estimation error at a rare pair is systematic and value iteration broadcasts it into every upstream value (the $\\hat V$ shifts of the ablation), whereas Q-learning's error stays in the under-sampled rows themselves — noisier in raw size (largest 500-vs-2000 table shift {qshift[0]:.2f} at {qshift[1]}/{qshift[2]}, against {vshift:.2f} for $\\hat V$) but local, and washed out once those pairs gain visits. So a learned model is the better fit when the same experience must answer many planning queries or support replanning, while direct Q-learning is simpler and its failures are easier to localize when only a control policy is needed. A natural extension is function approximation on continuous glucose and patient features.
-'''
-    (ROOT/"report.md").write_text(report,encoding="utf-8")
-    analysis=f'''# Assignment 3 short answers
-
-1. Model learning plus planning is the route whose sparse-pair damage spreads. Its error at a rarely visited `(s,a)` is systematic (a biased $\\hat P$/$\\hat R$ from few counts) and value iteration reads those rows in every backup, so the uncertainty is broadcast into the values of all upstream states — visible here as $\\hat V$ at {vstate} moving {vshift:.3f} between the 500- and 2000-episode models. Q-learning's exposure to the same sparse rows is noisier in raw size (largest table shift {qshift[0]:.2f} at {qshift[1]}/{qshift[2]}) but local: only the actions taken at those states are affected, and the noise washes out as the pairs gain visits, which is why both routes agree on every nonterminal action at the full 2,000-episode budget.
-
-2. At the full 2,000-episode budget the eight nonterminal greedy actions coincide (100% agreement, table in `report.md`), so this dataset itself shows no disagreement. But the data-size ablation produces a real one: with the first 500 episodes, B9 selects i2 under model+VI and i1 under Q-learning (at 1,000 episodes, B8 disagrees the same way). The two routes weight the sparse B9/B8 rows differently — the model averages successor frequencies before planning, Q-learning bootstraps raw sampled targets with a constant $\\alpha$ — so the same thin data pushes their argmax apart. The performance cost is tiny ({evals_ab[1000][1]:.3f} vs {evals_ab[1000][0]:.3f} mean return at 1,000 episodes) because a good policy rarely visits those states, which is itself a lesson: disagreement concentrates exactly where coverage is thinnest (B9/w has only 187 visits at full budget).
-'''
-    (ROOT/"analysis.md").write_text(analysis,encoding="utf-8")
-    print("Finished experiments and report.")
-
-if __name__=="__main__": main()
+if __name__ == "__main__":
+    main()

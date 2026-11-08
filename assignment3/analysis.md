@@ -1,5 +1,14 @@
-# Assignment 3 short answers
+# 简答
 
-1. Model learning plus planning is the route whose sparse-pair damage spreads. Its error at a rarely visited `(s,a)` is systematic (a biased $\hat P$/$\hat R$ from few counts) and value iteration reads those rows in every backup, so the uncertainty is broadcast into the values of all upstream states — visible here as $\hat V$ at B9 moving 1.451 between the 500- and 2000-episode models. Q-learning's exposure to the same sparse rows is noisier in raw size (largest table shift 7.40 at B8/g) but local: only the actions taken at those states are affected, and the noise washes out as the pairs gain visits, which is why both routes agree on every nonterminal action at the full 2,000-episode budget.
+**第一题**   
 
-2. At the full 2,000-episode budget the eight nonterminal greedy actions coincide (100% agreement, table in `report.md`), so this dataset itself shows no disagreement. But the data-size ablation produces a real one: with the first 500 episodes, B9 selects i2 under model+VI and i1 under Q-learning (at 1,000 episodes, B8 disagrees the same way). The two routes weight the sparse B9/B8 rows differently — the model averages successor frequencies before planning, Q-learning bootstraps raw sampled targets with a constant $\alpha$ — so the same thin data pushes their argmax apart. The performance cost is tiny (88.758 vs 88.770 mean return at 1,000 episodes) because a good policy rarely visits those states, which is itself a lesson: disagreement concentrates exactly where coverage is thinnest (B9/w has only 187 visits at full budget).
+在本作业固定步长 \(\alpha=0.5\)、按顺序单遍更新的条件下，直接 Q-learning 的策略对稀疏访问的 \((s,a)\) 更敏感。  
+模型法利用该组合的全部经验估计转移概率和平均奖励，在独立同分布等通常假设下，估计的标准误差随样本数按 \(O(N^{-1/2})\) 下降，且结果与经验顺序无关。Q-learning 对历次更新目标赋予指数衰减权重，最近四次目标的权重之和达到 93.75%，同时这些目标依赖更新时尚未稳定的后继 Q 值，因此稀疏访问容易使随机波动和传播误差保留到训练结束。  
+策略是否改变还取决于动作价值间隔：只有相对估计误差足以改变动作排序时，价值变化才会引起动作变化。局部减少 B8、B9 经验后，Q 策略出现变化而模型策略保持稳定，与上述机制相符，但这一结果受当前步长和更新次数限制。
+
+**第二题**   
+
+在种子 5026、2,000 回合训练数据下，B4 的模型策略选择 `i1`，Q-learning 选择 `w`。模型估计的两动作价值分别为 4.716 和 3.875，而 Q-learning 分别为 4.907 和 5.468，两模型选择的策略不再一致。  
+B4 每个动作已有约 942–1,036 条经验，推断并非采样不足的原因；一个可能原因是价值传播方式不同：两条路线使用的是同一批样本，在收敛条件下会得到同一个经验 MDP 的最优 Q；模型法先估计 $\hat P/\hat R$，再用价值迭代把 Bellman 最优方程解到收敛，而 Q-learning 以固定步长 $\alpha=0.5$ 单遍更新，后继价值的更新顺序和近期采样目标都会影响最终排序，尚未收敛。同一份数据，只改变回合顺序，Q-learning 的表现明显变化，降低步长后波动减小，支持这一解释。仅将模型策略在 B4 的动作改为 `w`，回报便从 88.770 降到 7.892，说明这一局部分歧对控制表现有显著影响。
+
+
