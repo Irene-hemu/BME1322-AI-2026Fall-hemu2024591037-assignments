@@ -10,6 +10,7 @@
 assignment0/
 assignment1/
 assignment2/
+assignment3/
 ```
 
 目录名中的编号对应课程作业编号；目录内保存该作业的代码、报告、实验记录和运行说明。每个作业完成后，为 `main` 上的提交创建对应作业编号的 Git tag，例如 `assignment0`、`assignment1`。tag 指向整个仓库的某次提交，不是单独绑定一个目录；阅读该提交中的对应作业目录即可定位提交材料。
@@ -38,4 +39,13 @@ assignment0_subject
 - [全部实验记录](assignment2/experiments/)：V0.1–V0.5 各阶段的配置、结果与图像。
 
 正式模型为 `assignment2/naive_bayes.py` 和 `assignment2/bayes_net.py`（V0.5）。官方测试结果：Pixel-NB Accuracy 0.8433 / Macro-F1 0.8416；V0.4 BN Accuracy 0.9242 / Macro-F1 0.9234；V0.5 BN Accuracy 0.9396 / Macro-F1 0.9389。
+
+## Assignment 3：血糖调控智能体
+
+- [报告](assignment3/report.md)：从经验估计模型再规划与直接 Q-Learning 两条路线的实现、实验与对比分析。
+- [简答](assignment3/analysis.md)：稀疏访问敏感性与两条路线策略不一致的原因。
+- [实验入口](assignment3/main.py)：从仓库根目录运行 `python assignment3/main.py`，复现实验结果与六幅图。
+- [结果数据](assignment3/results.json)：局部筛选实验、评估指标与动作价值间隔的完整记录。
+
+正式实现为 `assignment3/model_based.py` 与 `assignment3/q_learning.py`。主实验使用 2,000 回合统一数据预算：两条路线的 500 回合评估回报均为 88.770，B3 比例 0.636，B1 终止率 0.008，八个非终止状态的策略一致率为 100%。
 
