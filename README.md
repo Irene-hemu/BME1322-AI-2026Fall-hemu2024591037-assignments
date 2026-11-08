@@ -1,13 +1,5 @@
-# BME1322-AI-2026Fall-hemu2024591037-assignments
+# Assignment 0：AI 工作流总结与汇报
 
-本仓库用于提交何沐（2024591037）的 BME1322（人工智能）课程作业。
+本分支只保留本作业的提交内容；完整仓库与统一提交入口见 `main` 分支。
 
-## 提交规则
-
-每次提交不同作业时，新建对应分支，并按以下格式命名：
-
-```
-assignment0_subject
-```
-
-其中 `assignment0` 替换为作业编号，`subject` 替换为该作业的主题。
+- [作业报告](assignment0/assignment0_ai-workflow-summary-report.md)
