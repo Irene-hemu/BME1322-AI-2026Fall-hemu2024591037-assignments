@@ -21,7 +21,7 @@ assignment3/
 assignment0_subject
 ```
 
-其中 `assignment0` 替换为作业编号，`subject` 替换为该作业主题。作业分支与 `main` 中对应作业目录的内容保持一致；分支用于开发与历史阅读，`main` 的作业目录和 tag 用于统一提交入口与版本定位。
+其中 `assignment0` 替换为作业编号，`subject` 替换为该作业主题。作业分支只保留对应作业的目录，不包含其他作业内容；`main` 保留全部作业目录，作为统一提交入口与版本定位。分支用于开发与历史阅读。
 
 ## Assignment 1：广义五子棋
 
