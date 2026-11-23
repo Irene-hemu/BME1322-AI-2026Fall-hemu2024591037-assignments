@@ -11,6 +11,7 @@ assignment0/
 assignment1/
 assignment2/
 assignment3/
+assignment4/
 ```
 
 目录名中的编号对应课程作业编号；目录内保存该作业的代码、报告、实验记录和运行说明。每个作业完成后，为 `main` 上的提交创建对应作业编号的 Git tag，例如 `assignment0`、`assignment1`。tag 指向整个仓库的某次提交，不是单独绑定一个目录；阅读该提交中的对应作业目录即可定位提交材料。
@@ -48,4 +49,13 @@ assignment0_subject
 - [结果数据](assignment3/results.json)：局部筛选实验、评估指标与动作价值间隔的完整记录。
 
 正式实现为 `assignment3/model_based.py` 与 `assignment3/q_learning.py`。主实验使用 2,000 回合统一数据预算：两条路线的 500 回合评估回报均为 88.770，B3 比例 0.636，B1 终止率 0.008，八个非终止状态的策略一致率为 100%。
+
+## Assignment 4：医学数据分类与回归
+
+- [报告](assignment4/report.md)：SVM 双核、回归树与岭回归的参数扫描、机制分析和消融实验。
+- [讨论题](assignment4/analysis.md)：核函数选择、分类与回归的联系及阈值比较。
+- [运行说明](assignment4/README.md)：课程数据放置方式及一键运行命令。
+- [结果数据](assignment4/results/)与[图片](assignment4/figures/)：固定五折统计、折外预测及报告图表。
+
+分类选择线性 SVM（AUC 0.9112），回归选择岭回归（R² 0.5243）；课程原始数据与本地写作材料不随作业提交。
 

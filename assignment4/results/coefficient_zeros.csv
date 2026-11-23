@@ -1,0 +1,13 @@
+model,alpha,min_zero,max_zero
+Lasso,0.01,0,2
+Lasso,0.1,4,5
+Lasso,1.0,13,13
+Lasso,10.0,13,13
+Lasso,100.0,13,13
+Lasso,1000.0,13,13
+Ridge,0.01,0,0
+Ridge,0.1,0,0
+Ridge,1.0,0,0
+Ridge,10.0,0,0
+Ridge,100.0,0,0
+Ridge,1000.0,0,0

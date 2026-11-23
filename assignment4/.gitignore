@@ -1,0 +1,10 @@
+assignment4-data/
+__pycache__/
+*.pyc
+tmp/
+*.pdf
+_pdf_extract.txt
+文风说明.md
+data_exploration.md
+figures/pruned_tree_overview.png
+results/leaf_sizes.csv
