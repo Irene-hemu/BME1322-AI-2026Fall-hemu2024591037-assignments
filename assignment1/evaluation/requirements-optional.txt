@@ -1,2 +1,0 @@
-# 仅用于 evaluation/external/open_spiel_check.py，不被最终提交 AI 导入。
-open_spiel

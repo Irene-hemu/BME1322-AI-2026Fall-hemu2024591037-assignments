@@ -1,4 +1,0 @@
-numpy>=2.0,<3.0
-matplotlib>=3.8
-# Optional: scipy>=1.11. The V0.4 feature extractor uses scipy.ndimage.sobel
-# when available and otherwise uses an exact NumPy implementation.

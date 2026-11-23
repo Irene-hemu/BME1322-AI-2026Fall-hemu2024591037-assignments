@@ -1,6 +1,0 @@
-metric,value
-accuracy,0.9396
-macro_precision,0.9388848928713905
-macro_recall,0.9389439438549436
-macro_f1,0.9388798566072925
-log_loss,0.20505795343702754
