@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1784,
+    "cnn_pred": 6,
+    "vit_pred": 6,
+    "vit_confidence": 0.8981742262840271,
+    "figure": "paired_1784.png"
+  },
+  {
+    "index": 449,
+    "cnn_pred": 6,
+    "vit_pred": 6,
+    "vit_confidence": 0.9266758561134338,
+    "figure": "paired_449.png"
+  },
+  {
+    "index": 1196,
+    "cnn_pred": 2,
+    "vit_pred": 5,
+    "vit_confidence": 0.5028243660926819,
+    "figure": "paired_1196.png"
+  },
+  {
+    "index": 1336,
+    "cnn_pred": 4,
+    "vit_pred": 5,
+    "vit_confidence": 0.6391012072563171,
+    "figure": "paired_1336.png"
+  },
+  {
+    "index": 408,
+    "cnn_pred": 1,
+    "vit_pred": 1,
+    "vit_confidence": 0.7209408283233643,
+    "figure": "paired_408.png"
+  },
+  {
+    "index": 1585,
+    "cnn_pred": 5,
+    "vit_pred": 5,
+    "vit_confidence": 0.8335027098655701,
+    "figure": "paired_1585.png"
+  }
+]

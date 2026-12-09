@@ -1,0 +1,80 @@
+[
+  {
+    "index": 1784,
+    "group": "correct_high",
+    "true": 6,
+    "pred": 6,
+    "confidence": 0.9992984533309937,
+    "figure": "cnn_correct_high_1784.png",
+    "grid_min": 0.0,
+    "grid_max": 0.3255496025085449,
+    "grid_span": 0.3255496025085449,
+    "linear_identity_max_error": 2.9802322387695312e-08,
+    "raw_range": 0.3543202877044678
+  },
+  {
+    "index": 449,
+    "group": "correct_high",
+    "true": 6,
+    "pred": 6,
+    "confidence": 0.9988921284675598,
+    "figure": "cnn_correct_high_449.png",
+    "grid_min": 0.0,
+    "grid_max": 0.32355257868766785,
+    "grid_span": 0.32355257868766785,
+    "linear_identity_max_error": 2.9802322387695312e-08,
+    "raw_range": 0.35735446214675903
+  },
+  {
+    "index": 1196,
+    "group": "correct_low",
+    "true": 2,
+    "pred": 2,
+    "confidence": 0.2818430960178375,
+    "figure": "cnn_correct_low_1196.png",
+    "grid_min": 0.0,
+    "grid_max": 0.02728325128555298,
+    "grid_span": 0.02728325128555298,
+    "linear_identity_max_error": 3.725290298461914e-09,
+    "raw_range": 0.05548519641160965
+  },
+  {
+    "index": 1336,
+    "group": "correct_low",
+    "true": 4,
+    "pred": 4,
+    "confidence": 0.2830914855003357,
+    "figure": "cnn_correct_low_1336.png",
+    "grid_min": 0.0,
+    "grid_max": 0.060955699533224106,
+    "grid_span": 0.060955699533224106,
+    "linear_identity_max_error": 3.725290298461914e-09,
+    "raw_range": 0.1099558174610138
+  },
+  {
+    "index": 408,
+    "group": "wrong",
+    "true": 0,
+    "pred": 1,
+    "confidence": 0.8996943831443787,
+    "figure": "cnn_wrong_408.png",
+    "grid_min": 0.005553891882300377,
+    "grid_max": 0.11952371895313263,
+    "grid_span": 0.1139698252081871,
+    "linear_identity_max_error": 1.4901161193847656e-08,
+    "raw_range": 0.1139698252081871
+  },
+  {
+    "index": 1585,
+    "group": "wrong",
+    "true": 4,
+    "pred": 5,
+    "confidence": 0.8879880309104919,
+    "figure": "cnn_wrong_1585.png",
+    "grid_min": 0.006898307241499424,
+    "grid_max": 0.08839699625968933,
+    "grid_span": 0.08149868994951248,
+    "linear_identity_max_error": 1.1175870895385742e-08,
+    "raw_range": 0.08149868994951248
+  }
+]

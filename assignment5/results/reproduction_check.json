@@ -1,0 +1,11 @@
+{
+  "failed_runs": [
+    "mlp_s2",
+    "cnn_s0",
+    "cnn_s2",
+    "vit_s0",
+    "vit_s1",
+    "vit_s2"
+  ],
+  "tolerance": 0.015
+}

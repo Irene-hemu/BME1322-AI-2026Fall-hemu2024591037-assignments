@@ -1,0 +1,106 @@
+{
+  "linear_identity_max_error": 1.1175870895385742e-08,
+  "raw_range": 0.01825205236673355,
+  "zero_cam_range": 0.0,
+  "zero_cam_range_without_bn_offsets": 0.0,
+  "control_identity_max_error": 0.0,
+  "per_class": [
+    {
+      "target": 0,
+      "zero_cam_range": 0.0,
+      "raw_range": 0.01825205236673355,
+      "controlled_range": 0.0,
+      "identity_error": 1.1175870895385742e-08
+    },
+    {
+      "target": 1,
+      "zero_cam_range": 0.0,
+      "raw_range": 0.053964704275131226,
+      "controlled_range": 0.0,
+      "identity_error": 1.4901161193847656e-08
+    },
+    {
+      "target": 2,
+      "zero_cam_range": 0.0,
+      "raw_range": 0.05032220855355263,
+      "controlled_range": 0.0,
+      "identity_error": 7.450580596923828e-09
+    },
+    {
+      "target": 3,
+      "zero_cam_range": 0.0,
+      "raw_range": 0.015872588381171227,
+      "controlled_range": 0.0,
+      "identity_error": 7.450580596923828e-09
+    },
+    {
+      "target": 4,
+      "zero_cam_range": 0.0,
+      "raw_range": 0.03153945878148079,
+      "controlled_range": 0.0,
+      "identity_error": 7.450580596923828e-09
+    },
+    {
+      "target": 5,
+      "zero_cam_range": 0.02051970735192299,
+      "raw_range": 0.02051970735192299,
+      "controlled_range": 0.0,
+      "identity_error": 1.1175870895385742e-08
+    },
+    {
+      "target": 6,
+      "zero_cam_range": 0.027354272082448006,
+      "raw_range": 0.07102806121110916,
+      "controlled_range": 0.0,
+      "identity_error": 5.587935447692871e-09
+    }
+  ],
+  "max_zero_cam_range": 0.027354272082448006,
+  "max_controlled_range": 0.0,
+  "raw_black_input": [
+    {
+      "target": 0,
+      "black_rgb_cam_range": 0.0,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 7.450580596923828e-09
+    },
+    {
+      "target": 1,
+      "black_rgb_cam_range": 0.0,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 1.4901161193847656e-08
+    },
+    {
+      "target": 2,
+      "black_rgb_cam_range": 0.0029374107252806425,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 1.4901161193847656e-08
+    },
+    {
+      "target": 3,
+      "black_rgb_cam_range": 0.0,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 1.4901161193847656e-08
+    },
+    {
+      "target": 4,
+      "black_rgb_cam_range": 0.08534572273492813,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 1.1175870895385742e-08
+    },
+    {
+      "target": 5,
+      "black_rgb_cam_range": 0.039818935096263885,
+      "replicated_padding_cam_range": 3.725290298461914e-09,
+      "identity_error": 3.725290298461914e-09
+    },
+    {
+      "target": 6,
+      "black_rgb_cam_range": 0.014444922097027302,
+      "replicated_padding_cam_range": 0.0,
+      "identity_error": 7.450580596923828e-09
+    }
+  ],
+  "max_raw_black_cam_range": 0.08534572273492813,
+  "max_raw_black_replicated_padding_range": 3.725290298461914e-09
+}

@@ -1,0 +1,61 @@
+{
+  "seed": 0,
+  "first_16_training_indices": {
+    "mlp": [
+      3829,
+      495,
+      2372,
+      6177,
+      3879,
+      4798,
+      2332,
+      3240,
+      1362,
+      1848,
+      1981,
+      561,
+      494,
+      5005,
+      5774,
+      6663
+    ],
+    "cnn": [
+      85,
+      3822,
+      5909,
+      4713,
+      2646,
+      2715,
+      5962,
+      5330,
+      5885,
+      2350,
+      4878,
+      5686,
+      2881,
+      2665,
+      1395,
+      413
+    ],
+    "vit": [
+      6557,
+      4527,
+      5381,
+      3155,
+      4494,
+      6618,
+      1495,
+      1753,
+      2227,
+      2803,
+      2727,
+      4565,
+      3170,
+      4981,
+      1840,
+      663
+    ]
+  },
+  "same_order": false,
+  "explanation": "Reference initializes model after creating loaders; model initialization consumes global torch RNG before the first sampler iterator."
+}

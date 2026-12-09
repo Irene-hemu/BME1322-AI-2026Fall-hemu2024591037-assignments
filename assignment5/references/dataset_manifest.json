@@ -1,0 +1,8 @@
+{
+  "dataset": "DermaMNIST, 28x28",
+  "md5": "0744692d530f8e62ec473284d019b0c7",
+  "source": "https://raw.githubusercontent.com/MedMNIST/MedMNIST/main/medmnist/info.py",
+  "checked_date": "2026-12-03",
+  "split_sizes": {"train": 7007, "val": 1003, "test": 2005},
+  "license": "CC BY-NC 4.0"
+}

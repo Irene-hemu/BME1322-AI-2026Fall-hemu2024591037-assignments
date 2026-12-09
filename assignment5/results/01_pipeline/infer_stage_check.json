@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\tmp\\assignment5_reference_env\\Scripts\\python.exe",
+    "assignment5/main.py",
+    "--stage",
+    "infer"
+  ],
+  "exit_code": 0,
+  "predictions_count": 9,
+  "csv_md5_unchanged": true,
+  "checkpoint_files_unchanged": true,
+  "csv_md5": {
+    "cnn_s0.csv": "e646ccf6fd3ad54856ea3983f9ebc1cf",
+    "cnn_s1.csv": "d53079780a7a05519416a8f3a573710c",
+    "cnn_s2.csv": "8ee161ad93c07a063fded31d0ac61603",
+    "mlp_s0.csv": "a688ba454897974c59d4207488af7f8c",
+    "mlp_s1.csv": "995264d818bcb1de2b1ca964b6b771b3",
+    "mlp_s2.csv": "1e612369ed8f6d97bc31ac861bef1de0",
+    "vit_s0.csv": "a9d623350899b2639fc09d574758f61a",
+    "vit_s1.csv": "64b71a88e162d8725499dbaab534cf00",
+    "vit_s2.csv": "5541d1194d5a320cf5e2b161fd6e59f5"
+  }
+}

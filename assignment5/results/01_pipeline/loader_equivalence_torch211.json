@@ -1,0 +1,13 @@
+{
+  "exact_match": true,
+  "epochs": 3,
+  "samples": 1031,
+  "workers": 4,
+  "reference_seconds": 37.31443819985725,
+  "reused_seconds": 12.499317500041798,
+  "hashes": [
+    "8b48156995821d773c06250ff5d297f0ea7c349a6bd871d8fae17a85cd71a902",
+    "79453a16134354bc7c3f8056b15c406039e3a155aa72dd4bea82e7ea40d5fd73",
+    "5b80b212dee1988705ab03933691ebba5317bd763958f62cc8be28b19c473833"
+  ]
+}

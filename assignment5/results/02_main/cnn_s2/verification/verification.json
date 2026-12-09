@@ -1,0 +1,11 @@
+{
+  "batch_probability_max_error": 1.7881393432617188e-07,
+  "csv_md5": "8ee161ad93c07a063fded31d0ac61603",
+  "csv_repeat_identical": true,
+  "checkpoint": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment5\\runs\\03_reference_environment\\cnn_s2\\attempt_01\\best.pt",
+  "device": "cpu",
+  "csv_contract": true,
+  "training_inference_probability_max_error": 0.0,
+  "linear_identity_max_error": 1.4901161193847656e-08,
+  "raw_range": 0.04351238161325455
+}

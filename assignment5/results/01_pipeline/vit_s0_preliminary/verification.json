@@ -1,0 +1,9 @@
+{
+  "batch_probability_max_error": 4.470348358154297e-07,
+  "csv_md5": "08a714b053b2c02171072428a5119767",
+  "csv_repeat_identical": true,
+  "checkpoint": "assignment5/runs/vit_s0/attempt_01/best.pt",
+  "device": "cuda",
+  "csv_contract": true,
+  "training_inference_probability_max_error": 0.0
+}

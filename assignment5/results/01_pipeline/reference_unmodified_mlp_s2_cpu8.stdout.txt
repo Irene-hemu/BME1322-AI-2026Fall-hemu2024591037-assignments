@@ -1,0 +1,143 @@
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+model=mlp  params=0.671M  device=cpu  seed=2
+  epoch 01  loss 1.5696  val_macro_f1 0.2679  (39s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 02  loss 1.1294  val_macro_f1 0.1951  (77s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 03  loss 1.0909  val_macro_f1 0.2573  (119s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 04  loss 1.0834  val_macro_f1 0.2453  (158s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 05  loss 1.0633  val_macro_f1 0.2940  (193s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 06  loss 1.0564  val_macro_f1 0.3393  (230s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 07  loss 1.0448  val_macro_f1 0.3462  (267s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 08  loss 1.0380  val_macro_f1 0.3486  (306s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 09  loss 1.0363  val_macro_f1 0.2973  (348s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 10  loss 1.0235  val_macro_f1 0.3605  (391s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 11  loss 1.0184  val_macro_f1 0.3730  (430s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 12  loss 1.0271  val_macro_f1 0.3547  (469s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 13  loss 1.0208  val_macro_f1 0.3676  (508s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 14  loss 1.0047  val_macro_f1 0.3956  (549s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 15  loss 0.9983  val_macro_f1 0.4148  (589s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 16  loss 1.0060  val_macro_f1 0.3757  (627s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 17  loss 0.9984  val_macro_f1 0.4000  (666s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 18  loss 0.9945  val_macro_f1 0.4104  (706s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 19  loss 0.9873  val_macro_f1 0.4086  (745s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 20  loss 0.9841  val_macro_f1 0.4064  (785s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 21  loss 0.9861  val_macro_f1 0.4004  (824s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 22  loss 0.9780  val_macro_f1 0.4041  (863s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 23  loss 0.9741  val_macro_f1 0.3978  (903s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 24  loss 0.9754  val_macro_f1 0.4573  (941s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 25  loss 0.9685  val_macro_f1 0.4026  (979s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 26  loss 0.9694  val_macro_f1 0.4251  (1016s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 27  loss 0.9607  val_macro_f1 0.4245  (1051s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 28  loss 0.9574  val_macro_f1 0.4122  (1089s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 29  loss 0.9535  val_macro_f1 0.4205  (1127s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 30  loss 0.9498  val_macro_f1 0.4323  (1165s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 31  loss 0.9451  val_macro_f1 0.4357  (1204s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 32  loss 0.9473  val_macro_f1 0.4535  (1240s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 33  loss 0.9418  val_macro_f1 0.4134  (1278s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 34  loss 0.9422  val_macro_f1 0.4262  (1317s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 35  loss 0.9447  val_macro_f1 0.4238  (1355s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 36  loss 0.9319  val_macro_f1 0.4526  (1397s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 37  loss 0.9420  val_macro_f1 0.4382  (1439s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 38  loss 0.9339  val_macro_f1 0.4409  (1477s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 39  loss 0.9368  val_macro_f1 0.4408  (1518s)
+D:\hemu_STU\A_semester\third_year_autumn\BME1322-AI-2026Fall-hemu2024591037-assignments\tmp\assignment5_reference_env\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+  epoch 40  loss 0.9316  val_macro_f1 0.4523  (1559s)
+{
+  "acc": 0.7392,
+  "bacc": 0.3816,
+  "macro_f1": 0.428,
+  "per_class_recall": [
+    0.2830188679245283,
+    0.49214659685863876,
+    0.4450704225352113,
+    0.16,
+    0.31339031339031337,
+    0.8678474114441417,
+    0.43478260869565216
+  ],
+  "auc_ovr": 0.9113,
+  "auc_mel": 0.8548,
+  "ece": 0.0695,
+  "model": "mlp",
+  "seed": 2,
+  "params": 670983,
+  "best_val_macro_f1": 0.4573,
+  "seconds": 1579.3049
+}

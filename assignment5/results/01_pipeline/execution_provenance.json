@@ -1,0 +1,5 @@
+{
+  "loaded_training_source_sha256": "d7d2fa57c14381501ce753052145c3e98dad0a09ff3d9c918b10b8f2d907190f",
+  "snapshot_path": "references/training_snapshot.py",
+  "reason": "The long-lived CPU experiment process imported this verified source before later memory instrumentation was added. The snapshot hash matches the first CPU run source_sha256. Subsequent on-disk source hashes remain preserved in configs. Data, model and augmentation implementations were fixed before this CPU process started."
+}

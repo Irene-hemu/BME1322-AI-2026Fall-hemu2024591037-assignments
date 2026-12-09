@@ -1,0 +1,99 @@
+{
+  "score": 92,
+  "possible": 100,
+  "all_requirements_pass": false,
+  "requirements": [
+    {
+      "requirement": "Fixed data splits and class labels",
+      "possible": 5,
+      "earned": 5,
+      "passed": true,
+      "evidence": "data.py; references/dataset_manifest.json; exact official file checksum"
+    },
+    {
+      "requirement": "Downloaded project standards and maintained context",
+      "possible": 3,
+      "earned": 3,
+      "passed": true,
+      "evidence": "harness/SOURCE.json: fixed commit and six verified file hashes"
+    },
+    {
+      "requirement": "Nine complete 40-epoch runs, explicit checkpoint contract",
+      "possible": 12,
+      "earned": 12,
+      "passed": true,
+      "evidence": "runs/03_reference_environment/*/attempt_01"
+    },
+    {
+      "requirement": "Architectures and parameter budgets",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "models.py; config.json; verify.model_checks"
+    },
+    {
+      "requirement": "Identical protocol and validation-only epoch selection",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "config + all 40 history rows"
+    },
+    {
+      "requirement": "Published per-seed F1 and accuracy tolerance",
+      "possible": 8,
+      "earned": 0,
+      "passed": false,
+      "evidence": "Published baseline_scores.json; failed=['mlp_s2', 'cnn_s0', 'cnn_s2', 'vit_s0', 'vit_s1', 'vit_s2']"
+    },
+    {
+      "requirement": "Six metrics, true class recalls, and independent recomputation",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "preds + evaluation.py"
+    },
+    {
+      "requirement": "Independent inference CSV, batching and repeatability",
+      "possible": 10,
+      "earned": 10,
+      "passed": true,
+      "evidence": "nine verification.json files"
+    },
+    {
+      "requirement": "Validation temperature scaling and selective prediction",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "nine calibration.json + reliability and risk figures"
+    },
+    {
+      "requirement": "Measured runtime and memory within CPU budget",
+      "possible": 4,
+      "earned": 4,
+      "passed": true,
+      "evidence": "metrics.json and memory.json"
+    },
+    {
+      "requirement": "Twelve manual attribution triplets and hook identities",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "figures/08_attribution manifests + arrays"
+    },
+    {
+      "requirement": "All 13 extra trainings, matched nested subsets and controls",
+      "possible": 10,
+      "earned": 10,
+      "passed": true,
+      "evidence": "13 complete ablation runs + subset lists"
+    },
+    {
+      "requirement": "Complete discussions, per-image interpretation, AI declaration, valid links",
+      "possible": 8,
+      "earned": 8,
+      "passed": true,
+      "evidence": "documents=['report.md', 'analysis.md', 'attribution_notes.md']; missing links=[]; unreviewed=[]; stale hashes=[]"
+    }
+  ],
+  "rubric_note": "Project self-audit for completeness and numerical contracts; not an instructor grading rubric."
+}

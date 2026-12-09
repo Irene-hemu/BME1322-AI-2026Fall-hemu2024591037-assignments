@@ -1,0 +1,34 @@
+{
+  "mask_border_cnn": {
+    "baseline": "majority_nv",
+    "model_acc": 0.6972568578553616,
+    "baseline_acc": 0.6688279301745635,
+    "accuracy_difference": 0.028428927680798004,
+    "wins": 176,
+    "losses": 119,
+    "bootstrap_95pct": [
+      0.011471321695760598,
+      0.045386533665835414
+    ],
+    "mcnemar_exact_p": 0.0010776349784679977,
+    "bootstrap_seed": 2026,
+    "bootstrap_repeats": 10000,
+    "unit": "image; patients not grouped"
+  },
+  "mask_center_cnn": {
+    "baseline": "full_cnn_seed0",
+    "model_acc": 0.7640897755610973,
+    "baseline_acc": 0.7675810473815461,
+    "accuracy_difference": -0.003491271820448878,
+    "wins": 77,
+    "losses": 84,
+    "bootstrap_95pct": [
+      -0.015461346633416459,
+      0.008977556109725686
+    ],
+    "mcnemar_exact_p": 0.6364457777116777,
+    "bootstrap_seed": 2026,
+    "bootstrap_repeats": 10000,
+    "unit": "image; patients not grouped"
+  }
+}

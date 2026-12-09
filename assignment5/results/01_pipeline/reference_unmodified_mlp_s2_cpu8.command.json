@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\tmp\\assignment5_reference_env\\Scripts\\python.exe",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment5\\BME1322-Assignment-5-2026F\\assignment5-data\\baselines.py",
+    "--model",
+    "mlp",
+    "--seed",
+    "2",
+    "--data",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment5\\BME1322-Assignment-5-2026F\\assignment5-data\\dermamnist_28.npz",
+    "--out",
+    "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment5\\results\\01_pipeline\\reference_unmodified_mlp_s2_cpu8.json"
+  ],
+  "source_sha256": "cb22aa14495f8f75b6b6478eba4cbce996822828d5d9a06f35a4e6662c102d53",
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "adaptations": "none; original course CLI and original nonpersistent DataLoaders",
+  "exit_code": 0
+}

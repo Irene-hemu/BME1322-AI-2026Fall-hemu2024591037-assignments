@@ -1,0 +1,11 @@
+{
+  "batch_probability_max_error": 2.384185791015625e-07,
+  "csv_md5": "c6474aeeb2ef3aedda43d03183f00320",
+  "csv_repeat_identical": true,
+  "checkpoint": "assignment5/runs/cnn_s0/attempt_01/best.pt",
+  "device": "cuda",
+  "csv_contract": true,
+  "training_inference_probability_max_error": 0.0,
+  "linear_identity_max_error": 7.450580596923828e-09,
+  "raw_range": 0.03438207879662514
+}

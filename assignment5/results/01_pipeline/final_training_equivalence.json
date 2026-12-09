@@ -1,0 +1,30 @@
+{
+  "default_constructor_and_explicit_config_identical": {
+    "mlp": true,
+    "cnn": true,
+    "vit": true
+  },
+  "first_epoch_training_identical": {
+    "train_loss": {
+      "original": 1.575632221168942,
+      "current": 1.575632221168942,
+      "equal": true
+    },
+    "val_acc": {
+      "original": 0.7068793619142573,
+      "current": 0.7068793619142573,
+      "equal": true
+    },
+    "val_macro_f1": {
+      "original": 0.27723149452971757,
+      "current": 0.27723149452971757,
+      "equal": true
+    },
+    "lr": {
+      "original": 0.0003395061728395062,
+      "current": 0.0003395061728395062,
+      "equal": true
+    }
+  },
+  "source": "canonical CPU run vs final one-epoch smoke; same seed/data/augmentation"
+}

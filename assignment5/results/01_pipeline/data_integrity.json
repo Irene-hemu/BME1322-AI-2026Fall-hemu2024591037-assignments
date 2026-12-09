@@ -1,0 +1,8 @@
+{
+  "bytes": 19725078,
+  "md5": "0744692d530f8e62ec473284d019b0c7",
+  "sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+  "official_md5": "0744692d530f8e62ec473284d019b0c7",
+  "source": "https://raw.githubusercontent.com/MedMNIST/MedMNIST/main/medmnist/info.py",
+  "matches_official_md5": true
+}

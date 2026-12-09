@@ -47,3 +47,14 @@ tmp/
 /assignment3/*.pdf
 /assignment3/.zcode/
 /assignment3/.zcodeignore
+
+# Assignment 5 local course assets and training artifacts
+/assignment5/BME1322-Assignment-5-2026F/
+/assignment5/*.zip
+/assignment5/*.pdf
+/assignment5/runs/
+/assignment5/**/log.csv
+/assignment5/**/*.pt
+/assignment5/.venv/
+/assignment5/assignment5-data/dermamnist_28.npz
+/assignment5-data/dermamnist_28.npz
