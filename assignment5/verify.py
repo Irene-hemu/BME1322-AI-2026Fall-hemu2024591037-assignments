@@ -3,6 +3,7 @@ import hashlib
 import csv
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
@@ -13,7 +14,7 @@ from models import SmallCNN, SmallMLP, SmallViT
 from explain import grad_cam, rollout
 
 
-def check(ckpt, out):
+def check(ckpt, out, submitted=None):
     torch.set_num_threads(8)
     destination = Path(out)
     destination.mkdir(parents=True, exist_ok=True)
@@ -24,16 +25,19 @@ def check(ckpt, out):
     second = logits_for(model, metadata, arrays, 'test', device, 31)
     probability_error = float((first.softmax(1)-second.softmax(1)).abs().max())
     assert probability_error < 1e-6, probability_error
-    for name in ('repeat_a.csv','repeat_b.csv'):
-        run(ckpt, out=destination/name)
-    hashes = [hashlib.md5((destination/name).read_bytes()).hexdigest()
-              for name in ('repeat_a.csv','repeat_b.csv')]
-    assert hashes[0] == hashes[1]
-    with (destination/'repeat_a.csv').open() as stream:
-        reader=csv.DictReader(stream)
-        expected=['index']+['prob_'+c for c in metadata['classes']]+['pred','confidence']
-        assert reader.fieldnames==expected,reader.fieldnames
-        rows=list(reader)
+    with TemporaryDirectory(dir=destination) as temp:
+        first_csv = Path(submitted) if submitted else Path(temp)/'first.csv'
+        if submitted is None:
+            run(ckpt, out=first_csv)
+        repeated = Path(temp)/'repeat.csv'
+        run(ckpt, out=repeated)
+        assert first_csv.read_bytes() == repeated.read_bytes(), 'Repeat inference changed CSV'
+        digest = hashlib.md5(first_csv.read_bytes()).hexdigest()
+        with first_csv.open() as stream:
+            reader = csv.DictReader(stream)
+            expected = ['index'] + ['prob_'+c for c in metadata['classes']] + ['pred','confidence']
+            assert reader.fieldnames == expected, reader.fieldnames
+            rows = list(reader)
     assert len(rows)==len(arrays['test_y'])
     written=np.array([[float(row['prob_'+c]) for c in metadata['classes']] for row in rows])
     assert np.array_equal(np.array([int(r['index']) for r in rows]),np.arange(len(rows)))
@@ -41,10 +45,13 @@ def check(ckpt, out):
     assert np.min(written)>=0 and np.max(written)<=1
     assert np.array_equal(written.argmax(1),[int(r['pred']) for r in rows])
     assert np.max(abs(written.max(1)-[float(r['confidence']) for r in rows]))<1e-9
-    saved=np.load(Path(ckpt).parent/'test_predictions.npz')
-    train_infer_probability_error=float(np.max(abs(torch.from_numpy(saved['logits']).softmax(1).numpy()-first.softmax(1).numpy())))
+    with np.load(Path(ckpt).parent/'test_predictions.npz') as saved:
+        train_probs = torch.from_numpy(saved['logits']).softmax(1)
+        train_infer_probability_error = float((train_probs - first.softmax(1)).abs().max())
+        np.testing.assert_array_equal(saved['labels'], arrays['test_y'])
+    np.testing.assert_allclose(written, first.softmax(1).numpy(), rtol=0, atol=1e-9)
     assert train_infer_probability_error<1e-6,train_infer_probability_error
-    result = dict(batch_probability_max_error=probability_error, csv_md5=hashes[0],
+    result = dict(batch_probability_max_error=probability_error, csv_md5=digest,
                   csv_repeat_identical=True, checkpoint=str(ckpt), device=str(device),csv_contract=True,
                   training_inference_probability_max_error=train_infer_probability_error)
     if metadata['model'] == 'cnn':
@@ -54,8 +61,6 @@ def check(ckpt, out):
         assert checks['linear_identity_max_error'] < 1e-6
         result.update(checks)
     (destination/'verification.json').write_text(json.dumps(result,indent=2))
-    for name in ('repeat_a.csv','repeat_b.csv','repeat_a.metrics.json','repeat_b.metrics.json'):
-        (destination/name).unlink()
     return result
 
 
@@ -92,7 +97,6 @@ def data_order_probe():
 
 def recovery_check(source):
     import shutil
-    from tempfile import TemporaryDirectory
     from artifacts import find_completed,next_attempt,expected_settings
     workspace=Path(__file__).resolve().parent.parent
     temporary_root=workspace/'tmp'
@@ -108,10 +112,12 @@ def recovery_check(source):
         (base/'attempt_02').mkdir()
         (base/'attempt_02'/'log.csv').write_text('incomplete')
         assert find_completed(base,expected_settings('mlp',0)).name=='attempt_03'
+        (base/'attempt_03'/'test_predictions.npz').write_bytes(b'truncated')
+        assert find_completed(base,expected_settings('mlp',0)).name=='attempt_01'
         assert next_attempt(base).name=='attempt_04'
         assert find_completed(base,expected_settings('mlp',0,epochs=2)) is None
         assert (base/'attempt_02'/'log.csv').read_text()=='incomplete'
-    return dict(latest_matching_complete_selected=True,incomplete_attempt_preserved=True,
+    return dict(corrupt_predictions_rejected=True,latest_matching_complete_selected=True,incomplete_attempt_preserved=True,
                 next_attempt_increments=True,different_configuration_rejected=True)
 
 

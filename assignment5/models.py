@@ -4,7 +4,7 @@ from torch import nn
 from torch.nn import functional as F
 
 class SmallCNN(nn.Module):
-    """Three stages, 28 -> 14 -> 7; the last feature map is 7x7 (handout §4.2)."""
+    """Three stages, 28 -> 14 -> 7; the last feature map is 7x7 (handout §4.3)."""
 
     def __init__(self, num_classes=7, widths=(48, 96, 192)):
         super().__init__()
@@ -46,7 +46,7 @@ class Block(nn.Module):
 
 
 class SmallViT(nn.Module):
-    """patch 4 -> 7x7 = 49 tokens (+1 CLS); 4 layers, 4 heads, d=128 (handout §4.3)."""
+    """patch 4 -> 7x7 = 49 tokens (+1 CLS); 4 layers, 4 heads, d=128 (handout §4.4)."""
 
     def __init__(self, num_classes=7, img_size=28, patch=4, dim=128, depth=4, heads=4):
         super().__init__()

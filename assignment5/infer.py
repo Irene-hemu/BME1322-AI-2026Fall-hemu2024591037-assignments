@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from data import DEFAULT_DATA, Derma, load_arrays
+from data import DEFAULT_DATA, ROOT, Derma, load_arrays
 from models import build_model
 from evaluation import metrics
 
@@ -52,9 +52,12 @@ def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA):
         torch.cuda.synchronize()
     elapsed = time.perf_counter()-started
     probs = logits.softmax(1).numpy()
-    if not np.allclose(probs.sum(1), 1., atol=1e-5):
+    if not np.isfinite(probs).all() or np.max(abs(probs.sum(1)-1.)) >= 1e-5:
         raise ValueError('Invalid probability sums')
-    path = Path(out or Path(__file__).parent/'preds'/f"{metadata['model']}_s{metadata['seed']}.csv")
+    suffix = '' if split == 'test' else f'_{split}'
+    if metadata.get('weighting') and out is None:
+        suffix = f"_{metadata['weighting']}{suffix}"
+    path = Path(out or ROOT/'preds'/f"{metadata['model']}_s{metadata['seed']}{suffix}.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', newline='') as stream:
         writer = csv.writer(stream)

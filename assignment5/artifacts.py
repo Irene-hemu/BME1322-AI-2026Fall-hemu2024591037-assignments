@@ -1,18 +1,42 @@
-"""Completion and checkpoint metadata validation, without training imports."""
+"""Run selection, checkpoint validation and compact exports."""
 import csv
 import hashlib
 import json
 import re
+import pickle
+import zipfile
+
 from pathlib import Path
 
+import numpy as np
 import torch
 
-from models import build_model
+from data import ROOT, RUNS
+from models import build_model, default_config
 
 
-def expected_settings(model_name,seed=0,fraction=1.,mask='none',no_position=False,hidden=256,epochs=40):
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def main_experiments():
+    for model in ('mlp', 'cnn', 'vit'):
+        for seed in range(3):
+            yield dict(name=f'{model}_s{seed}', model_name=model, seed=seed)
+
+
+def run_missing(base, experiments):
+    from train import run
+    for entry in experiments:
+        settings = entry.copy()
+        directory = base / settings.pop('name')
+        if find_completed(directory, expected_settings(**settings)) is None:
+            run(out=next_attempt(directory), **settings)
+
+
+def expected_settings(model_name,seed=0,fraction=1.,mask='none',no_position=False,hidden=256,epochs=40,weighting=None):
     return dict(model=model_name,seed=seed,fraction=fraction,mask=mask,
-                no_position=no_position,hidden=hidden,epochs=epochs)
+                no_position=no_position,hidden=hidden,epochs=epochs,weighting=weighting)
 
 
 def find_completed(experiment,expected=None):
@@ -20,11 +44,12 @@ def find_completed(experiment,expected=None):
     for directory in sorted(paths,key=lambda p:int(p.name.split('_')[-1]),reverse=True):
         if not complete(directory):
             continue
-        config=json.loads((directory/'config.json').read_text())
+        config=read(directory/'config.json')
         if expected:
             actual={k:(config['model_config'].get('hidden',256) if k=='hidden' else config.get(k))
                     for k in expected}
-            if actual!=expected:
+            if (actual!=expected or config['model_config']!=default_config(config['model'], expected.get('hidden',256))
+                    or config['workers']!=4):
                 continue
         return directory
     return None
@@ -45,7 +70,6 @@ def require_completed(experiment,expected=None):
 
 
 def main_run(model,seed):
-    from data import RUNS
     return require_completed(RUNS/f'{model}_s{seed}',expected_settings(model,seed))
 
 
@@ -55,69 +79,56 @@ def complete(directory):
     if not all((directory/name).exists() for name in required):
         return False
     try:
-        config=json.loads((directory/'config.json').read_text())
-        result=json.loads((directory/'metrics.json').read_text())
+        config=read(directory/'config.json')
+        result=read(directory/'metrics.json')
         with (directory/'log.csv').open() as stream:
             rows=list(csv.DictReader(stream))
-        if len(rows)!=config['epochs'] or config['best_epoch']>len(rows):
+        if not rows or [int(r['epoch']) for r in rows] != list(range(1, config['epochs']+1)):
+            return False
+        best = max(rows, key=lambda row: float(row['val_macro_f1']))
+        if int(best['epoch']) != config['best_epoch'] or float(best['val_macro_f1']) != config['best_val_macro_f1']:
             return False
         if not all(key in result for key in ['acc','macro_f1','ece','confusion']):
             return False
         checkpoint=torch.load(directory/'best.pt',map_location='cpu',weights_only=False)
+        if checkpoint.get('weighting') != config.get('weighting'):
+            return False
+        for field in ('model', 'seed', 'best_epoch', 'best_val_macro_f1'):
+            if not checkpoint[field] == config[field] == result[field]:
+                return False
+        for field in ('classes','mean','std','model_config','mask','no_position','fraction','data_sha256','protocol'):
+            if json.loads(json.dumps(checkpoint[field])) != config[field]:
+                return False
+        with np.load(directory/'test_predictions.npz') as predictions:
+            logits, labels = predictions['logits'], predictions['labels']
+            if logits.shape != (2005,7) or labels.shape != (2005,) or not np.isfinite(logits).all():
+                return False
+            matrix = np.bincount(7*labels + logits.argmax(1), minlength=49)
+            if not np.array_equal(matrix, np.asarray(result['confusion']).ravel()):
+                return False
         model=build_model(checkpoint['model'],checkpoint['model_config'])
         model.load_state_dict(checkpoint['state_dict'],strict=True)
         return True
-    except (KeyError,ValueError,RuntimeError,EOFError):
+    except (KeyError,ValueError,RuntimeError,EOFError,TypeError,OSError,pickle.UnpicklingError,zipfile.BadZipFile):
         return False
 
 
-def explicit_checkpoint_config(directory):
-    """Expand constructor defaults using the actual trained module, preserving weights."""
-    directory=Path(directory)
-    checkpoint=torch.load(directory/'best.pt',map_location='cpu',weights_only=False)
-    model=build_model(checkpoint['model'],checkpoint['model_config'])
-    model.load_state_dict(checkpoint['state_dict'],strict=True)
-    name=checkpoint['model']
-    if name=='mlp':
-        config=dict(num_classes=model.net[-1].out_features,hidden=model.net[1].out_features)
-    elif name=='cnn':
-        config=dict(num_classes=model.head.out_features,widths=[model.stem[0].out_channels,
-                    model.stage2[0][0].out_channels,model.stage3[0][0].out_channels])
-    else:
-        config=dict(num_classes=model.head.out_features,img_size=model.grid*model.patch_embed.kernel_size[0],
-                    patch=model.patch_embed.kernel_size[0],dim=model.head.in_features,
-                    depth=len(model.blocks),heads=model.blocks[0].attn.num_heads)
-    snapshot=Path(__file__).parent/'references'/'training_snapshot.py'
-    measured=json.loads((directory/'metrics.json').read_text())
-    original_process='peak_rss_bytes' not in measured and '03_reference_environment' in directory.parts
-    snapshot_hash=hashlib.sha256(snapshot.read_bytes()).hexdigest() if snapshot.exists() and original_process else None
-    execution_note=checkpoint.get('execution_training_snapshot_sha256')
-    if checkpoint['model_config']==config and execution_note==snapshot_hash:
-        return
-    replacement=build_model(name,config).eval()
-    replacement.load_state_dict(checkpoint['state_dict'],strict=True)
-    # Construction checks ensure the explicit configuration retains all shapes.
-    checkpoint['model_config']=config
-    checkpoint['metadata_expansion']='Constructor defaults expanded from trained module dimensions; weights unchanged.'
-    checkpoint['execution_training_snapshot_sha256']=snapshot_hash
-    checkpoint['execution_source_note']=('Long-lived experiment process loaded the archived training snapshot. source_sha256 records on-disk files at each run start; later instrumentation edits do not change already-loaded functions.' if original_process else 'source_sha256 records the source at run start; training includes built-in memory sampling.')
-    torch.save(checkpoint,directory/'best.tmp')
-    (directory/'best.tmp').replace(directory/'best.pt')
-    metadata={k:v for k,v in checkpoint.items() if k!='state_dict'}
-    (directory/'config.json').write_text(json.dumps(metadata,indent=2))
+def export_config(directory):
+    config = read(directory/'config.json')
+    config['source_run'] = directory.resolve().relative_to(ROOT).as_posix()
+    indices = config['train_indices']
+    if indices == list(range(len(indices))):
+        config['train_indices'] = dict(start=0, stop=len(indices), step=1)
+    return config
 
 
 def export_run(directory,destination):
     directory,destination=Path(directory),Path(destination)
     if not complete(directory):
         raise RuntimeError(f'Incomplete run: {directory}')
-    explicit_checkpoint_config(directory)
     destination.mkdir(parents=True,exist_ok=True)
-    for name in ('metrics.json','config.json'):
-        (destination/name).write_bytes((directory/name).read_bytes())
-    exported_config=json.loads((destination/'config.json').read_text())
-    exported_config['source_run']=str(directory.resolve())
-    (destination/'config.json').write_text(json.dumps(exported_config,indent=2))
+    (destination/'metrics.json').write_bytes((directory/'metrics.json').read_bytes())
+    (destination/'config.json').write_text(json.dumps(export_config(directory), indent=2))
     if (directory/'memory.json').exists():
         (destination/'memory.json').write_bytes((directory/'memory.json').read_bytes())
     with (directory/'log.csv').open() as stream:

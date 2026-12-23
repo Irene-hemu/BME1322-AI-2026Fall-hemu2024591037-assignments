@@ -92,8 +92,15 @@
       "possible": 8,
       "earned": 8,
       "passed": true,
-      "evidence": "documents=['report.md', 'analysis.md', 'attribution_notes.md']; missing links=[]; unreviewed=[]; stale hashes=[]"
+      "evidence": "documents=['report.md', 'analysis.md', 'attribution_notes.md', 'README.md']; missing links=[]; unreviewed=[]; stale hashes=[]"
     }
   ],
-  "rubric_note": "Project self-audit for completeness and numerical contracts; not an instructor grading rubric."
+  "rubric_note": "Project self-audit for completeness and numerical contracts; not an instructor grading rubric.",
+  "supplementary_checks": {
+    "weighted_training_verified": true,
+    "loss_and_gradient_checked": true,
+    "thresholds_checked": 10,
+    "validation_images": 1003,
+    "occlusion_contrasts": 12
+  }
 }

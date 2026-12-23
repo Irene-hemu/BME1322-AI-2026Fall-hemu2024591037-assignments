@@ -34,6 +34,24 @@ def risk_coverage(probs, labels):
                 risk_at_80pct=float(risk[int(np.ceil(.8*len(labels)))-1]))
 
 
+def validation_cutoff(validation, val_labels, testing, test_labels):
+    """Freeze the largest validation prefix below 10% risk, keeping tied scores together."""
+    confidence = validation.max(1)
+    order = np.argsort(-confidence, kind='stable')
+    errors = (validation.argmax(1) != val_labels)[order].cumsum()
+    ends = np.r_[np.diff(confidence[order]) != 0, True]
+    eligible = np.flatnonzero(ends & (10 * errors < np.arange(1, len(order)+1)))
+    count = int(eligible[-1]+1) if eligible.size else 0
+    threshold = float(confidence[order[count-1]]) if count else None
+    keep = testing.max(1) >= threshold if count else np.zeros(len(testing), dtype=bool)
+    wrong = testing.argmax(1) != test_labels
+    return dict(threshold=threshold, val_accepted=count, val_total=len(order),
+                val_errors=int(errors[count-1]) if count else 0,
+                test_accepted=int(keep.sum()), test_total=len(testing),
+                test_errors=int(wrong[keep].sum()), coverage=float(keep.mean()),
+                risk=float(wrong[keep].mean()) if keep.any() else None)
+
+
 def melanoma_stats(probs, labels, threshold=.5):
     positive = labels == 4
     detected = probs[:,4] >= threshold
@@ -76,8 +94,14 @@ def run(checkpoint, out):
     one_hot=np.eye(7)[labels]
     result['brier_raw']=float(np.mean(np.sum((probs-one_hot)**2,axis=1)))
     result['brier_scaled']=float(np.mean(np.sum((calibrated-one_hot)**2,axis=1)))
+    result['validation_cutoff'] = validation_cutoff(torch.from_numpy(validation).softmax(1).numpy(),
+                                                     arrays['val_y'], probs, labels)
     result['melanoma_selective80']=selective_melanoma(probs,labels)
     destination=Path(out)
     destination.parent.mkdir(parents=True,exist_ok=True)
-    destination.write_text(json.dumps(result,indent=2))
+    # Only the raw risk curve is plotted. Rebuild it from predictions when evaluating.
+    summary = result.copy()
+    for key in ('raw_selective', 'scaled_selective'):
+        summary[key] = {k: v for k, v in result[key].items() if k not in ('coverage', 'risk')}
+    destination.write_text(json.dumps(summary, indent=2))
     return result

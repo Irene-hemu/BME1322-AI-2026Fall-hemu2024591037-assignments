@@ -1,0 +1,6 @@
+{
+  "peak_rss_bytes": 1857761280,
+  "samples": 1504,
+  "sampling_seconds": 0.25,
+  "scope": "parent and all data workers; sum of process RSS"
+}

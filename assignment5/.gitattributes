@@ -1,0 +1,4 @@
+harness/AGENTS.md text eol=crlf
+harness/RulesAndSkills/*.md text eol=crlf
+references/training_snapshot.py text eol=lf
+preds/*.csv text eol=crlf

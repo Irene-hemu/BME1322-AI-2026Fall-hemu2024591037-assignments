@@ -48,8 +48,19 @@ def predict(model, loader, device):
     return torch.cat(outputs), torch.cat(labels).numpy()
 
 
+def class_weights(labels, weighting):
+    if weighting is None:
+        return None
+    if weighting != 'inverse_frequency':
+        raise ValueError(f'Unknown weighting: {weighting}')
+    counts = np.bincount(labels, minlength=len(CLASSES))
+    if len(counts) != len(CLASSES) or np.any(counts == 0):
+        raise ValueError('Inverse frequency requires all seven training classes')
+    return torch.as_tensor(len(labels) / (len(CLASSES) * counts), dtype=torch.float32)
+
+
 def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
-        fraction=1., mask='none', no_position=False, hidden=256, workers=4):
+        fraction=1., mask='none', no_position=False, hidden=256, workers=4, weighting=None):
     torch.set_num_threads(8)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     set_seed(seed)
@@ -77,7 +88,8 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
             return (step + 1) / max(warm, 1)
         return .5 * (1 + math.cos(math.pi * (step-warm) / max(total-warm, 1)))
     scheduler = torch.optim.lr_scheduler.LambdaLR(opt, multiplier)
-    criterion = nn.CrossEntropyLoss(label_smoothing=.1)
+    weights = class_weights(arrays['train_y'][indices], weighting)
+    criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=.1).to(device)
     scaler = torch.amp.GradScaler('cuda', enabled=device.type == 'cuda')
     destination = Path(out) if out is not None else next_attempt(RUNS/f'{model_name}_s{seed}')
     destination.mkdir(parents=True, exist_ok=True)
@@ -134,6 +146,9 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
                     protocol=dict(optimizer='AdamW',lr=.001,weight_decay=.05,batch_size=128,
                                   warmup_epochs=3,scheduler='step cosine',label_smoothing=.1,
                                   selection='validation macro-F1',amp=device.type=='cuda'))
+    if weighting:
+        metadata.update(weighting=weighting)
+        metadata['protocol']['class_weights'] = weights.tolist()
     checkpoint = dict(state_dict=best_state, **metadata)
     torch.save(checkpoint, destination/'best.tmp')
     (destination/'best.tmp').replace(destination/'best.pt')

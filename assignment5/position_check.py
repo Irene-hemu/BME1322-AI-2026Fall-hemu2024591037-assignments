@@ -6,7 +6,7 @@ import torch
 from torch.nn import functional as F
 
 from data import DEFAULT_DATA, Derma, load_arrays
-from explain import rollout
+from explain import rollout_batch
 from infer import load_checkpoint
 
 
@@ -32,14 +32,29 @@ def check(full_checkpoint,no_position_checkpoint,out):
     base_logits=no_position(x)
     shuffled_logits=no_position(shuffled)
     logit_error=float((base_logits-shuffled_logits).abs().max())
-    original_map=rollout(no_position,x[:1]).flatten()
-    permuted_map=rollout(no_position,shuffled[:1]).flatten()
-    restored=permuted_map[torch.argsort(permutation).cpu()]
+    original_map=rollout_batch(no_position,x).flatten(1)
+    permuted_map=rollout_batch(no_position,shuffled).flatten(1)
+    restored=permuted_map[:,torch.argsort(permutation).cpu()]
     rollout_error=float((original_map-restored).abs().max())
     if logit_error>1e-5 or rollout_error>1e-6:
         raise AssertionError(f'Permutation equivariance failed: logits={logit_error}, rollout={rollout_error}')
     full_original,full_shuffled=full(x),full(shuffled)
-    result=dict(split='val',indices=list(range(32)),patch_permutation=permutation.cpu().tolist(),
+    # Compare spatial organization to random placement of the same 49 values.
+    # Expected squared difference of two distinct draws = 2 * sample variance.
+    def roughness(maps):
+        grid = maps.reshape(-1,7,7).double()
+        variance = grid.flatten(1).var(1)
+        if torch.any(variance <= 0):
+            raise ValueError('Constant rollout has undefined relative roughness')
+        horizontal = grid.diff(dim=2).square().mean((1,2))
+        vertical = grid.diff(dim=1).square().mean((1,2))
+        ratio = (horizontal + vertical) / (4 * variance)
+        return dict(median=float(ratio.quantile(.5)),
+                    below_random=int((ratio < 1).sum()), values=ratio.tolist())
+
+    result=dict(rollout_count=len(restored), no_position_roughness=roughness(original_map),
+                full_position_roughness=roughness(rollout_batch(full,x)),
+                split='val',indices=list(range(32)),patch_permutation=permutation.cpu().tolist(),
                 no_position_logit_max_abs_diff=logit_error,
                 no_position_rollout_unpermuted_max_abs_diff=rollout_error,
                 no_position_argmax_unchanged=bool(torch.equal(base_logits.argmax(1),shuffled_logits.argmax(1))),

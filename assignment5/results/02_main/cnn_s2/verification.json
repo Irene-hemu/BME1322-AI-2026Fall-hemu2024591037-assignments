@@ -6,6 +6,6 @@
   "device": "cpu",
   "csv_contract": true,
   "training_inference_probability_max_error": 0.0,
-  "linear_identity_max_error": 1.4901161193847656e-08,
-  "raw_range": 0.04351238161325455
+  "linear_identity_max_error": 1.1175870895385742e-08,
+  "raw_range": 0.048577047884464264
 }

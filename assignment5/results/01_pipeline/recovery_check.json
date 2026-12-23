@@ -1,4 +1,5 @@
 {
+  "corrupt_predictions_rejected": true,
   "latest_matching_complete_selected": true,
   "incomplete_attempt_preserved": true,
   "next_attempt_increments": true,

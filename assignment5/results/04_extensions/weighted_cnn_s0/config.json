@@ -1,0 +1,100 @@
+{
+  "model": "cnn",
+  "model_config": {
+    "num_classes": 7,
+    "widths": [
+      48,
+      96,
+      192
+    ]
+  },
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "mean": [
+    0.7631,
+    0.5381,
+    0.5614
+  ],
+  "std": [
+    0.1366,
+    0.1543,
+    0.1692
+  ],
+  "seed": 0,
+  "best_epoch": 29,
+  "best_val_macro_f1": 0.4195086353968028,
+  "mask": "none",
+  "no_position": false,
+  "fraction": 1.0,
+  "train_indices": {
+    "start": 0,
+    "stop": 7007,
+    "step": 1
+  },
+  "epochs": 40,
+  "workers": 4,
+  "data_sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+  "python": "3.13.12",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "source_sha256": {
+    "ablations.py": "23d7ee4d4c53ad7b60cd99be9f97ae09b9e958b9c2929dcc9df5af6689652dc7",
+    "artifacts.py": "e6c3f5c351e46cdc2bd537bdd73eb6e7e3e797872f7291d4157a68a4418e72ff",
+    "audit.py": "843563593f274d3a6a9baeff65a0e30b14afc06cdac27a90b164d1ce764d2b91",
+    "calibration.py": "7173912c25881693908678879bc449fd68ec87ceb43c0c7cceae5dd96024daa1",
+    "data.py": "5fcf9480f7e81915795c9c68f06a98cb30793f66284168c7d59f2681a015cb3d",
+    "discussion.py": "6f3fa818f600f7aad55f0cb932055273671887c84915740910f13e1ace08d816",
+    "evaluation.py": "fb6548759441c7211ed5125cff3bf67e38b328b620c148466ff60a3f7cc68e4c",
+    "explain.py": "55ace1cbbe6595d2864262ecdea26790c1d54338aacdb051222443d89c64d001",
+    "extensions.py": "12bd2874d232699dde921c12c324ebe0e02fa71b1310a66376632c69a2fe85c8",
+    "infer.py": "cee72a6080669ef35387d9d9bfd2feea8be125111e3645c86275955dd92ffb0a",
+    "loading.py": "4e0595d37e7d9a2c718e486eb8f9bcd53220678ae09728667916588c742ba29b",
+    "main.py": "f97b582561d45a40d85851fb0ff0a4779f0e9c125190385be29ff9909c06bd9d",
+    "memory.py": "fd6c5cdd5341e1b3e25c7af3cdc6c29f630ddcf5bef3670fd1a626e238fe3d2f",
+    "models.py": "743544025734f3673efdb3f5fd8e9f71a3ddf1be49bd1fbd9f7bd32900853f10",
+    "plotting.py": "782e38f110dc19f590c259dceec61a47b6c40947ebc53d87d9a676cc9db02e1c",
+    "position_check.py": "23b9b9d6b6ea5418e9aa355893d2a9bdb600897624f6dd72878b1cf5fabb6912",
+    "reference_audit.py": "c15058cfdfc5dead9482b4014171b758a732a282810a57b2a4e5c1f504729b46",
+    "reporting.py": "9daf3b50f5227f315da9866b148332fa9f279a39f2290071ba79e5a178476ac7",
+    "train.py": "207b028f5b55b8eebd4d59c574d618c39e8007d39a3e8531da22e94f0af4e2c3",
+    "verify.py": "5caccddad359fd238ae47c98d00e9ba91fac69fef82753bae093bf1e7ae24424",
+    "verify_loading.py": "6a187a17ebd22647eac7aaa8e07894762b784d6ace4ef32ea774ad387aea774f"
+  },
+  "git_head": "2ab879b482790954449f6a1d60d36e5d7e88604e",
+  "git_status": " M README.md\n M ablations.py\n M analysis.md\n M artifacts.py\n M attribution_notes.md\n M audit.py\n M calibration.py\n M discussion.py\n M evaluation.py\n M explain.py\n M \"harness/01_pipeline_\\347\\256\\241\\347\\272\\277\\346\\240\\270\\351\\252\\214/STAGE.md\"\n M harness/CONTEXT.md\n M infer.py\n M main.py\n M models.py\n M plotting.py\n M position_check.py\n M preds/cnn_s0.metrics.json\n M preds/cnn_s1.metrics.json\n M preds/cnn_s2.metrics.json\n M preds/mlp_s0.metrics.json\n M preds/mlp_s1.metrics.json\n M preds/mlp_s2.metrics.json\n M preds/vit_s0.metrics.json\n M preds/vit_s1.metrics.json\n M preds/vit_s2.metrics.json\n M reference_audit.py\n M references/README.md\n M report.md\n M reporting.py\n D results/01_pipeline/cnn_s0_preliminary/verification.json\n D results/01_pipeline/gpu_diagnostic_position_equivariance.json\n D results/01_pipeline/loader_equivalence_torch211.json\n D results/01_pipeline/mlp_cpu_preliminary/verification.json\n M results/01_pipeline/recovery_check.json\n D results/01_pipeline/reference_cnn_s0_cuda.json\n D results/01_pipeline/reference_mlp_s0_cpu_torch211.json\n D results/01_pipeline/reference_mlp_s0_cuda.json\n D results/01_pipeline/reference_mlp_s2_cpu.json\n D results/01_pipeline/reference_mlp_s2_cpu_py313.json\n D results/01_pipeline/vit_s0_preliminary/verification.json\n M results/02_main/cnn_s0/calibration.json\n M results/02_main/cnn_s0/config.json\n D results/02_main/cnn_s0/inference_metrics.json\n D results/02_main/cnn_s0/verification/verification.json\n M results/02_main/cnn_s1/calibration.json\n M results/02_main/cnn_s1/config.json\n D results/02_main/cnn_s1/inference_metrics.json\n D results/02_main/cnn_s1/verification/verification.json\n M results/02_main/cnn_s2/calibration.json\n M results/02_main/cnn_s2/config.json\n D results/02_main/cnn_s2/inference_metrics.json\n D results/02_main/cnn_s2/verification/verification.json\n M results/02_main/mlp_s0/calibration.json\n M results/02_main/mlp_s0/config.json\n D results/02_main/mlp_s0/inference_metrics.json\n D results/02_main/mlp_s0/verification/verification.json\n M results/02_main/mlp_s1/calibration.json\n M results/02_main/mlp_s1/config.json\n D results/02_main/mlp_s1/inference_metrics.json\n D results/02_main/mlp_s1/verification/verification.json\n M results/02_main/mlp_s2/calibration.json\n M results/02_main/mlp_s2/config.json\n D results/02_main/mlp_s2/inference_metrics.json\n D results/02_main/mlp_s2/verification/verification.json\n M results/02_main/vit_s0/calibration.json\n M results/02_main/vit_s0/config.json\n D results/02_main/vit_s0/inference_metrics.json\n D results/02_main/vit_s0/verification/verification.json\n M results/02_main/vit_s1/calibration.json\n M results/02_main/vit_s1/config.json\n D results/02_main/vit_s1/inference_metrics.json\n D results/02_main/vit_s1/verification/verification.json\n M results/02_main/vit_s2/calibration.json\n M results/02_main/vit_s2/config.json\n D results/02_main/vit_s2/inference_metrics.json\n D results/02_main/vit_s2/verification/verification.json\n M results/03_ablations/data_cnn_10/config.json\n M results/03_ablations/data_cnn_25/config.json\n M results/03_ablations/data_cnn_50/config.json\n M results/03_ablations/data_mlp_10/config.json\n M results/03_ablations/data_mlp_25/config.json\n M results/03_ablations/data_mlp_50/config.json\n M results/03_ablations/data_vit_10/config.json\n M results/03_ablations/data_vit_25/config.json\n M results/03_ablations/data_vit_50/config.json\n M results/03_ablations/mask_border_cnn/config.json\n D results/03_ablations/mask_border_cnn/predictions.csv\n D results/03_ablations/mask_border_cnn/predictions.metrics.json\n M results/03_ablations/mask_center_cnn/config.json\n D results/03_ablations/mask_center_cnn/predictions.csv\n D results/03_ablations/mask_center_cnn/predictions.metrics.json\n M results/03_ablations/no_position_vit/config.json\n M results/03_ablations/position_equivariance.json\n M results/03_ablations/wide_mlp/config.json\n D results/main_summary.json\n M results/reproduction_check.json\n M results/self_audit.json\n D results/summary.json\n M results/visual_review.json\n M train.py\n M verify.py\n?? .gitattributes\n?? extensions.py\n?? results/01_pipeline/reference_diagnosis.json\n?? results/01_pipeline/reference_first_epochs.json\n?? results/01_pipeline/reference_vit_s2_cpu.json\n?? results/02_main/cnn_s0/verification.json\n?? results/02_main/cnn_s1/verification.json\n?? results/02_main/cnn_s2/verification.json\n?? results/02_main/mlp_s0/verification.json\n?? results/02_main/mlp_s1/verification.json\n?? results/02_main/mlp_s2/verification.json\n?? results/02_main/vit_s0/verification.json\n?? results/02_main/vit_s1/verification.json\n?? results/02_main/vit_s2/verification.json\n?? results/03_ablations/f1_contrasts.json\n",
+  "command": [
+    "main.py",
+    "--stage",
+    "weighted"
+  ],
+  "loader": "reference-equivalent persistent workers; val/test workers=0",
+  "protocol": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.05,
+    "batch_size": 128,
+    "warmup_epochs": 3,
+    "scheduler": "step cosine",
+    "label_smoothing": 0.1,
+    "selection": "validation macro-F1",
+    "amp": false,
+    "class_weights": [
+      4.390350818634033,
+      2.7883007526397705,
+      1.3016904592514038,
+      12.512499809265137,
+      1.2849807739257812,
+      0.21329639852046967,
+      10.11111068725586
+    ]
+  },
+  "weighting": "inverse_frequency",
+  "source_run": "runs/03_reference_environment/04_extensions/weighted_cnn_s0/attempt_01"
+}

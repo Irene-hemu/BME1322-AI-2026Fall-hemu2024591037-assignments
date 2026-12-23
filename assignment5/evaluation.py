@@ -25,3 +25,15 @@ def metrics(probs, labels):
                 auc_mel=float(roc_auc_score(labels == 4, probs[:, 4])),
                 ece=float((bins[:, 0] * abs(bins[:, 1] - bins[:, 2])).sum() / len(labels)),
                 confusion=confusion_matrix(labels, pred, labels=range(7)).tolist())
+
+
+REFERENCE_TOLERANCE = 0.015
+
+
+def reference_deltas(result, reference):
+    target = reference[result['model']]['seeds'][str(result['seed'])]
+    return {key: result[key] - target[key] for key in ('macro_f1', 'acc')}
+
+
+def within_tolerance(deltas):
+    return all(abs(value) <= REFERENCE_TOLERANCE for value in deltas.values())

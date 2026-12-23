@@ -80,6 +80,6 @@
     ]
   ],
   "device": "cpu",
-  "images_per_second": 8795.989207038683,
+  "images_per_second": 12491.013314351958,
   "split": "test"
 }

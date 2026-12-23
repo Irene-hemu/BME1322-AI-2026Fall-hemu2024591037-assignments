@@ -1,17 +1,14 @@
 """Consistent publication-sized figures, derived only from saved results."""
 import csv
-import json
-from pathlib import Path
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from data import CLASSES, DEFAULT_DATA, RUNS, load_arrays
+from data import CLASSES, DEFAULT_DATA, ROOT, load_arrays
 from artifacts import main_run
 
-ROOT=Path(__file__).resolve().parent
 COLORS={'mlp':'#0072B2','cnn':'#D55E00','vit':'#009E73'}
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,
                      'savefig.dpi':180,'figure.dpi':110})
@@ -103,3 +100,30 @@ def data_curve(records,ablation):
     ax.set(xlabel='Training data (%)',ylabel='Test macro-F1 (seed 0)',xticks=[10,25,50,100])
     ax.legend()
     save(fig,'07_data_curve.png')
+
+
+def occlusion_effects(report):
+    """Paired excess drop over each equal-area control, in probability points."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.65), sharey=True)
+    fig.subplots_adjust(left=.15, right=.97, bottom=.23, top=.76, wspace=.12)
+    fig.suptitle('Does masking the hottest cells lower confidence more?', y=.97,
+                 fontsize=14, fontweight='bold')
+    fig.text(.5, .855, f"{report['count']:,} validation images  ·  9 of 49 cells  ·  paired 95% bootstrap intervals",
+             ha='center', color='#46515b')
+    for ax, (name, title) in zip(axes, [('cnn', 'CNN · Grad-CAM'), ('vit', 'ViT · Rollout')]):
+        ax.axvline(0, color='#667581', linewidth=1)
+        for key, marker, color, offset in [('blur','o','#0072B2',.13), ('black','s','#D55E00',-.13)]:
+            rows = [report['models'][name][key]['top_minus_'+c] for c in ('random','flipped','center')]
+            means = np.array([r['mean'] for r in rows])*100
+            lo, hi = np.array([r['ci95'] for r in rows]).T*100
+            ax.errorbar(means, np.array([2,1,0])+offset, xerr=[means-lo, hi-means], fmt=marker,
+                        color=color, markersize=6, capsize=3, linewidth=1.7, label=key.title())
+        ax.set(yticks=[2,1,0], yticklabels=['Random','Flipped','Center'], ylim=(-.5,2.5), title=title)
+        ax.tick_params(axis='y', length=0)
+        ax.grid(axis='x', alpha=.14)
+    limit = max(abs(v) for ax in axes for v in ax.get_xlim())
+    for ax in axes:
+        ax.set_xlim(-limit, limit)
+    fig.text(.15, .055, 'Extra drop vs. control (percentage points)', fontsize=10)
+    axes[1].legend(loc='lower center', bbox_to_anchor=(.5,-.41), ncol=2, frameon=False)
+    save(fig, '10_occlusion.png')

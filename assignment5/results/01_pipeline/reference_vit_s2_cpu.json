@@ -1,0 +1,116 @@
+{
+  "acc": 0.7765586034912718,
+  "bacc": 0.5272550208968967,
+  "macro_f1": 0.5415253184135813,
+  "per_class_recall": [
+    0.453125,
+    0.5555555555555556,
+    0.4642857142857143,
+    0.1935483870967742,
+    0.48735632183908045,
+    0.8999641448547867,
+    0.7368421052631579
+  ],
+  "auc_ovr": 0.9334102197025368,
+  "auc_mel": 0.8878521135621286,
+  "ece": 0.06073257512879788,
+  "confusion": [
+    [
+      29,
+      17,
+      5,
+      0,
+      9,
+      6,
+      0
+    ],
+    [
+      6,
+      65,
+      3,
+      1,
+      5,
+      20,
+      3
+    ],
+    [
+      13,
+      20,
+      78,
+      2,
+      38,
+      69,
+      0
+    ],
+    [
+      4,
+      8,
+      2,
+      3,
+      1,
+      5,
+      0
+    ],
+    [
+      6,
+      6,
+      11,
+      1,
+      106,
+      90,
+      3
+    ],
+    [
+      4,
+      14,
+      17,
+      1,
+      49,
+      1255,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      4,
+      3,
+      21
+    ]
+  ],
+  "best_val_macro_f1": 0.5658585648565496,
+  "seconds": 268.959689617157,
+  "device": "cpu",
+  "seed": 2,
+  "torch": "2.9.1+cpu",
+  "threads": 8,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "Pillow": "13.0.0"
+  },
+  "note": "Upstream per_class_recall is F1; not used as recall.",
+  "source_sha256": "cb22aa14495f8f75b6b6478eba4cbce996822828d5d9a06f35a4e6662c102d53",
+  "adaptations": "ReferenceLoader with 4 persistent workers, validation/test workers=0.",
+  "comparison": {
+    "checkpoint_sha256": "74e27af723646cef59d7b548e91bf741f14cfbd3ea6a30cec52db86bf3a7a4cf",
+    "epochs_compared": 40,
+    "mismatched_epochs_4dp": [],
+    "state_tensors": 56,
+    "changed_state_tensors": [],
+    "confusion_equal": true,
+    "metric_absolute_differences": {
+      "best_val_macro_f1": 0.0,
+      "acc": 0.0,
+      "bacc": 0.0,
+      "macro_f1": 0.0,
+      "auc_ovr": 0.0,
+      "auc_mel": 0.0,
+      "ece": 0.0
+    },
+    "published_f1_delta": -0.023474681586418633
+  }
+}

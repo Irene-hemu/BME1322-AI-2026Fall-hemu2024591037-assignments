@@ -7,5 +7,5 @@
   "csv_contract": true,
   "training_inference_probability_max_error": 0.0,
   "linear_identity_max_error": 1.4901161193847656e-08,
-  "raw_range": 0.09354739636182785
+  "raw_range": 0.06863627582788467
 }

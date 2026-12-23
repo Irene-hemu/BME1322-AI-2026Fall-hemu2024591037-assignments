@@ -44,14 +44,20 @@ def grad_cam(model, x, target):
 
 
 @torch.no_grad()
-def rollout(model, x):
+def rollout_batch(model, x):
     _, layers = model(x, return_attention=True)
     joint = torch.eye(50, device=x.device)[None]
     for layer in layers:
         average = layer.mean(1) if layer.ndim == 4 else layer
         residual = .5*(average+torch.eye(50, device=x.device)[None])
         joint = residual @ joint
-    return joint[0,0,1:].reshape(7,7).cpu()
+    return joint[:,0,1:].reshape(-1,7,7).cpu()
+
+
+def rollout(model, x):
+    if len(x) != 1:
+        raise ValueError('Single-image attribution requires batch size 1')
+    return rollout_batch(model, x)[0]
 
 
 def plot_triplet(image, grid, title, path):

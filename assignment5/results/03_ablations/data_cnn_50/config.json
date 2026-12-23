@@ -3588,5 +3588,5 @@
   "metadata_expansion": "Constructor defaults expanded from trained module dimensions; weights unchanged.",
   "execution_training_snapshot_sha256": "d7d2fa57c14381501ce753052145c3e98dad0a09ff3d9c918b10b8f2d907190f",
   "execution_source_note": "Long-lived experiment process loaded the archived training snapshot. source_sha256 records on-disk files at each run start; later instrumentation edits do not change already-loaded functions.",
-  "source_run": "D:\\hemu_STU\\A_semester\\third_year_autumn\\BME1322-AI-2026Fall-hemu2024591037-assignments\\assignment5\\runs\\03_reference_environment\\02_ablations\\data_cnn_50\\attempt_01"
+  "source_run": "runs/03_reference_environment/02_ablations/data_cnn_50/attempt_01"
 }

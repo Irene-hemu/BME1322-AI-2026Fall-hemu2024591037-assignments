@@ -1,6 +1,6 @@
 {
   "reviewer": "Codex visual inspection",
-  "date": "2026-12-03",
+  "date": "2026-12-17",
   "reviewed_images": [
     "figures/08_attribution/cnn_correct_high_1784.png",
     "figures/08_attribution/cnn_correct_high_449.png",
@@ -32,9 +32,10 @@
     "figures/09_no_position/vit_correct_low_1078.png",
     "figures/09_no_position/vit_correct_low_1825.png",
     "figures/09_no_position/vit_wrong_895.png",
-    "figures/09_no_position/vit_wrong_1142.png"
+    "figures/09_no_position/vit_wrong_1142.png",
+    "figures/10_occlusion.png"
   ],
-  "notes": "All seven aggregate figures, twelve main triplets, six paired comparisons and six no-position triplets visually inspected. Recheck hashes after final regeneration.",
+  "notes": "All eight aggregate figures, twelve main triplets, six paired comparisons and six no-position triplets visually inspected. Recheck hashes after final regeneration.",
   "image_sha256": {
     "figures/08_attribution/cnn_correct_high_1784.png": "0b1ea864d2e45a4fcc4c5ba34d6fccb2ec358a28fb372af16545e9c873f6bcd2",
     "figures/08_attribution/cnn_correct_high_449.png": "fc3dc925d168089fa00656d56df37759950757bc9f428d51ead082f75a4d3eb3",
@@ -66,6 +67,7 @@
     "figures/09_no_position/vit_correct_low_1078.png": "2578f9eebde54b60b016952323d62c0ddf9cceb075369dfece01acf584bda2ca",
     "figures/09_no_position/vit_correct_low_1825.png": "3dca93dbd9f1c938dbc7729bd06646c7de6ab84572293483414bf26c9cd1ea52",
     "figures/09_no_position/vit_wrong_895.png": "c32978e38c3d1352c915e38aa436e0c1bb0cb471ffaf0969ff26b51c851af409",
-    "figures/09_no_position/vit_wrong_1142.png": "621a84aba5ee87e02d54b68db3edc89622b2da34f613012e3337d0b55ad57894"
+    "figures/09_no_position/vit_wrong_1142.png": "621a84aba5ee87e02d54b68db3edc89622b2da34f613012e3337d0b55ad57894",
+    "figures/10_occlusion.png": "7a227ac4f1de15ae90a9efcf90112aa6e716518b58760d4fede63d5616fdbcaf"
   }
 }
