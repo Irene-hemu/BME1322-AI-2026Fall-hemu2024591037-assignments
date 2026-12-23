@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反例实验室 · Review Agent</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script defer src="formula.js"></script>
+<script defer src="presentation.js"></script>
+<script defer src="lab.js"></script>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
+  <nav class="site-nav" aria-label="工作台导航">
+    <a href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/learn.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
+    <a href="/review-room.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
+  </nav>
+  <div class="site-tools"><span class="badge" id="status">连接工作台</span><button id="reset">重置实验</button></div>
+</header>
+<main>
+ <div id="error" role="alert" hidden></div>
+ <div class="intro">
+  <div><div class="eyebrow">Q-Learning · 自写算例</div>
+   <h1>回合结束了，还要算<span>下一步</span>吗？</h1></div>
+  <div class="source"><span>教材原句 · <b id="location">…</b></span><div id="formula"></div></div>
+ </div>
+ <ol class="route" aria-label="实验步骤">
+   <li><button id="sourceStep" disabled><b>01</b>定位原句</button></li>
+   <li><button id="editStep" disabled><b>02</b>设计对照</button></li>
+   <li><button id="trialStep" disabled><b>03</b>运行验算</button></li>
+   <li><button id="reviewStep" disabled><b>04</b>人工裁定</button></li>
+   <li><button id="verifyStep" disabled><b>05</b>复验修订</button></li>
+ </ol>
+ <div class="workspace">
+  <article>
+   <div class="panelhead"><h2>目标值对比</h2><button id="code" hidden>查看执行代码 ↗</button></div>
+   <div class="scope">
+    <svg id="circuit" viewBox="0 0 800 330" role="img" aria-label="一组输入分别按原句和同章前文计算目标值">
+     <defs>
+      <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 0H25M0 0V25" fill="none" stroke="#1b3445"/></pattern>
+      <pattern id="dots" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 0h6M0 0v6" stroke="#395568" stroke-width="2"/></pattern>
+      <linearGradient id="pane" x2="0" y2="1"><stop stop-color="#163b49"/><stop offset="1" stop-color="#0a1626"/></linearGradient>
+      <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.4"/></filter>
+     </defs>
+     <path fill="url(#grid)" d="M0 0H800V330H0z"/><path fill="url(#dots)" d="M0 0H800V330H0z"/>
+     <g fill="none" stroke-width="2">
+      <path stroke="#548ba4" d="M28 91H102L176 165H241 M28 239H102L176 165 M28 165H180"/>
+      <g stroke="#3af2db"><path class="wire" d="M357 145H430L493 82H568"/><path opacity=".25" d="M370 132H424L487 69H559"/></g>
+      <g stroke="#ef8dff"><path class="wire" d="M357 185H430L493 248H568"/><path opacity=".25" d="M370 198H424L487 261H559"/></g>
+      <circle cx="176" cy="165" r="6" fill="#9ecfe0"/>
+      <circle cx="568" cy="82" r="5" fill="#3af2db"/><circle cx="568" cy="248" r="5" fill="#ef8dff"/>
+      <circle cx="300" cy="165" r="94" stroke="#47798a" stroke-dasharray="1 8"/>
+      <circle class="ring" cx="300" cy="165" r="84" stroke="#63b9d6" stroke-dasharray="73 11 36 12" opacity=".6"/>
+      <path d="M260 108H340L366 134V196L340 222H260L234 196V134Z" fill="url(#pane)" stroke="#81e8ff"/>
+      <path d="M249 134L264 119H336L351 134 M249 196L264 211H336L351 196" stroke="#52899a"/>
+     </g>
+     <g class="svgsmall"><text x="28" y="76">奖励 r</text><text x="28" y="150">折扣 γ</text><text x="28" y="224">表值 Q</text></g>
+     <g class="num"><text id="r" x="28" y="121"></text><text id="gamma" x="28" y="195"></text><text id="q" x="28" y="269"></text></g>
+     <text id="state" x="300" y="173" text-anchor="middle">真实终止</text>
+     <g class="outputs"><text x="583" y="51" fill="#3af2db">按原句代入</text><text x="583" y="216" fill="#ef8dff">按同章条件</text></g>
+     <g class="big"><text id="lhs" x="583" y="111" fill="#3af2db">?</text><text id="rhs" x="583" y="276" fill="#ef8dff">?</text></g>
+    </svg>
+   </div>
+   <div class="verdict" aria-live="polite"><h2 id="headline">先选一个能检验公式的表值。</h2><div id="substitution" hidden></div><p id="explain">实验对照同一组输入。结果只在本地 Python 返回后显示。</p></div>
+   <div class="ledger" id="ledger" hidden><h3>实验记录</h3>
+    <div id="trials"></div>
+   </div>
+  </article>
+  <aside>
+   <div id="experiment">
+    <div class="panelhead"><h2>构造反例</h2></div>
+    <fieldset id="inputs" disabled>
+     <legend>任务状态</legend>
+     <div class="toggle" id="scenario"><button data-terminal="yes" aria-pressed="true">回合真正结束</button><button data-terminal="no" aria-pressed="false">任务仍在继续</button></div>
+     <label for="value">下一状态的表值 Q</label>
+     <div class="qrow"><input id="value" type="number" step="1" required autocomplete="off" aria-describedby="qHelp"><button id="zero">置零</button><button id="preset">示例值</button></div>
+     <div class="prompt">预测两个结果</div>
+     <div class="toggle" id="predict"><button data-prediction="equal" aria-pressed="false">相同</button><button data-prediction="different" aria-pressed="false">不同</button></div>
+     <details id="notes"><summary>预测理由（可选）</summary>
+      <input type="text" id="reason" placeholder="为什么选这个数？" aria-label="写下预测理由，仅存于本页" autocomplete="off">
+      <p id="qHelp"></p>
+     </details>
+     <button class="primary" id="run" disabled>▶　运行 Python 验算</button>
+    </fieldset>
+    <div id="nextStep" aria-live="polite">
+     <button id="retry" hidden></button>
+     <button id="review" disabled>04 人工裁定 · 结果不同时解锁</button>
+    </div>
+   </div>
+   <div id="human" hidden>
+    <div class="panelhead"><h2 tabindex="-1" id="reviewTitle">人工裁定</h2><button id="back">← 返回实验</button></div>
+    <div id="context" class="note"></div>
+    <p class="prompt">训练时间到了，任务还没结束。还要算上后续价值吗？</p>
+    <div class="decisions"><button id="keep">保留后续价值</button><button id="drop">只取即时奖励</button><button id="defer">暂不决定</button></div>
+    <p id="feedback" role="status"></p>
+    <button class="primary" id="verify" hidden>复验修订后的公式</button>
+    <div id="verified" tabindex="-1" role="status" hidden></div>
+   </div>
+   <div class="actions" id="records" hidden><button id="history" disabled>查看本次验算依据 ↗</button></div>
+  </aside>
+ </div>
+ <footer>自写算例使用模拟角色，数值和补丁均由本地 Python 沙箱验算。</footer>
+</main>
+<dialog id="dialog"><div class="panelhead"><h2 id="dialogTitle"></h2><button id="close">关闭 ×</button></div><div id="detail"></div></dialog>
+</body>
+</html>

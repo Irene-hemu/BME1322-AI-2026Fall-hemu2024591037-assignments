@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习笔记 · BME1322</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="learn.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script defer src="formula.js"></script>
+<script defer src="presentation.js"></script>
+<script defer src="learn.js"></script>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
+  <nav class="site-nav" aria-label="工作台导航">
+    <a href="/" class="teacher"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/learn.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
+    <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
+  </nav>
+  <div class="site-tools"><span class="course">BME1322</span></div>
+</header>
+<p id="failure" role="alert" hidden></p>
+<main>
+  <nav aria-label="学习目录"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习目录</h2><div id="topics"></div></nav>
+  <article id="lesson" hidden>
+    <div class="meta"><span id="topic"></span><button id="source">查看算例 ↗</button></div>
+    <h1 id="title"></h1><p class="scene" id="scene"></p>
+    <section class="lesson-math" aria-label="本节公式">
+      <div class="formula-caption"><strong>核心公式</strong><span>点击公式放大或复制LaTeX</span></div>
+      <div id="formula"></div>
+    </section>
+    <ol id="notes"></ol>
+    <a class="lab" id="lab" href="/review-room.html" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>在实验室改参验算 →</a>
+    <section class="quiz">
+      <h2>检查理解</h2><p id="quiz"></p>
+      <div id="options"></div><p id="why" role="status" hidden></p>
+    </section>
+  </article>
+  <aside id="assistant" hidden>
+    <div class="meta"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#chat"/></svg>向AI提问</h2><button id="clear">清空</button></div>
+    <p class="hint">发送后将联网调用模型。引文会逐字核对，推理仍可能出错。</p>
+    <div id="messages" aria-live="polite"></div>
+    <button id="suggestion"></button>
+    <form id="ask">
+      <textarea rows="3" id="question" required aria-label="本节问题" placeholder="哪一步没看懂？"></textarea>
+      <div class="meta"><small id="counter"></small><button id="send" class="primary">发送 ↗</button></div>
+    </form>
+    <details><summary>发送哪些内容？</summary><p id="privacy"></p></details>
+  </aside>
+</main>
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="meta"><h2 id="bookTitle">算例与公式</h2><button id="close">关闭 ×</button></div>
+  <p class="hint" id="revision"></p><div id="passages"></div>
+</dialog>
+</body></html>

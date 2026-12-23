@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review Agent · 审校工作台</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
+  <script defer src="vendor/katex/katex.min.js"></script><script defer src="vendor/katex/auto-render.min.js"></script>
+  <script defer src="formula.js"></script>
+  <script defer src="presentation.js"></script>
+  <script defer src="vendor/marked/marked.umd.js"></script><script defer src="vendor/dompurify/purify.min.js"></script>
+  <script defer src="display-copy.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
+  <nav class="site-nav" aria-label="工作台导航">
+    <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/learn.html" id="learn-link"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
+    <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
+  </nav>
+  <div class="site-tools"><label class="baseline-switch"><input type="checkbox" id="baseline-toggle"><span class="switch-track"></span>对照 Single-LLM</label>
+    <button id="new-review" class="primary-button">审校新小节</button>
+    <button hidden id="manual-open" class="secondary-button"><svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg>全书搜索</button></div>
+</header>
+<div id="app-error" role="alert" hidden></div>
+<main class="workspace">
+  <section class="source-panel" aria-label="教材原文">
+    <div class="case-tools">
+      <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>教材原文</strong>
+      <div id="sample-tabs"></div>
+      <button id="prev-sample" aria-label="上一个样例" title="上一个样例" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#prev"/></svg></button>
+      <button id="next-sample" aria-label="下一个样例" title="下一个样例" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#next"/></svg></button>
+    </div>
+    <div class="source-meta"><div class="source-overline"><span id="source-revision"></span><span>只读</span></div><h1 id="source-title"></h1><div id="source-tags"></div></div>
+    <div id="context-banner" class="context-banner" hidden></div><div id="comparison" class="comparison" hidden></div>
+    <article id="source-document" class="source-document"></article>
+    <div class="source-foot"><div id="global-stats"></div><span>点标记看证据 · 点公式放大</span><button class="text-button mobile-link" id="jump-evidence">查看结论 ↓</button></div>
+  </section>
+  <section class="instrument" aria-label="审校工作区">
+    <section class="conclusion-stage card">
+      <div class="stage-head"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg><h2>审校结论</h2><span id="claim-verdict" class="tag" role="status"></span>
+        <button class="text-button mobile-link" id="jump-source">定位原文 ↑</button><button id="memory-browse" class="text-button">关联前文</button></div>
+      <div id="claim-tabs" class="claim-tabs" aria-label="检查点"></div>
+      <div id="plain-summary" aria-live="polite"></div>
+      <button id="reading-label" class="text-button" hidden>对照Agent原始记录 ↓</button>
+    </section>
+    <section class="research-stage card">
+      <div class="stage-head"><svg class="icon" aria-hidden="true"><use href="icons.svg#flow"/></svg><h2>验证过程</h2><span id="round-count"></span></div>
+      <div id="round-tabs" aria-label="追查步骤"></div>
+    </section>
+    <section class="evidence-stage patch-stage card">
+      <div class="stage-head"><svg class="icon" aria-hidden="true"><use href="icons.svg#plot"/></svg><h2>验算证据与修订</h2></div>
+      <div id="probe-notice" class="probe-notice" hidden></div>
+      <div class="evidence-grid"><div id="chart-container" class="chart-container"></div></div>
+      <div id="patch-diff" class="patch-diff"></div>
+      <div class="reverify-dock"><button id="reverify-button" class="reverify-button" disabled>复验修订建议</button><div id="reverify-result" class="reverify-result" aria-live="polite"></div></div>
+    </section>
+    <details id="editor" class="card technical-drawer">
+      <summary>助教复核意见</summary>
+      <p>刷新后意见会清空，请先复制。教材原文和模型结论保持不变。</p>
+      <label>判断 <select id="decision"><option>待复核</option><option>确认错误</option><option>补充条件</option><option>改进表述</option><option>驳回报警</option></select></label>
+      <textarea id="comment" rows="2" aria-label="复核依据" placeholder="写下依据或修订建议"></textarea>
+      <button type="button" class="primary-button" id="copy-decision">复制 Markdown 意见</button>
+      <span id="copy-status" role="status"></span>
+    </details>
+    <details id="technical-drawer" class="card technical-drawer">
+      <summary>原始记录、代码与参数</summary>
+      <div class="drawer-body">
+        <div id="model-name"></div><h3 id="evidence-title"></h3><div id="original-summary"></div><div id="evidence-summary"></div>
+        <div id="core-question"></div><div id="round-summary"></div><div id="audit-note" class="audit-note"></div>
+        <div id="numeric-checks" class="numeric-checks"></div>
+        <div class="subhead">本轮参数 <span id="var-map"></span><span id="sandbox-status"></span></div><div id="tested-params"></div>
+        <div class="subhead">变量对应</div><div id="var-map-content"></div>
+        <div class="subhead">Python <button id="copy-code" class="text-button">复制代码</button></div><pre id="experiment-code" class="code-block" tabindex="0"></pre>
+        <details><summary>原始执行输出</summary><pre id="sandbox-output" class="output-block"></pre></details>
+        <div id="manual-location"></div><div id="manual-index-status"></div>
+        <details id="memory-details"><summary id="memory-summary">手册前文</summary><div id="manual-context-cards"></div></details>
+        <details id="reverify-details" hidden><summary>本次复验输出</summary><pre id="reverify-stdout" class="output-block"></pre></details>
+        <details id="probe-drawer" class="probe-drawer"><summary>换一组参数验算</summary>
+          <p>修改脚本中的参数，再点「运行验算」。</p>
+          <label for="probe-code">验证脚本</label><textarea id="probe-code" spellcheck="false" aria-label="现场验证 Python 脚本"></textarea>
+          <div class="probe-actions"><button id="probe-run" class="primary-button">运行验算</button><button id="probe-reset" class="secondary-button">恢复原脚本</button><span id="probe-status" role="status"></span></div>
+          <pre id="probe-output" class="output-block" hidden></pre>
+        </details>
+      </div>
+    </details>
+    <footer class="statusbar"><span>复验和改参都在本机运行，不调用模型。</span><span id="session-status">自写算例 · 模拟角色 · 本地验算</span></footer>
+  </section>
+</main>
+<section id="manual-modal" class="manual-modal" role="dialog" aria-modal="true" aria-label="共建手册浏览器" hidden>
+  <div class="manual-dialog"><header><div><h2>共建手册 · 全书检索与浏览</h2><p>只读 HEAD 版本供人工查阅；审校仅使用提供的同版本前文。</p></div><button id="manual-close" class="secondary-button">关闭 ×</button></header>
+  <form id="manual-search-form"><label for="manual-query">数学概念或符号</label><input id="manual-query" placeholder="输入关键词、符号或建模条件" autocomplete="off"><button class="primary-button" type="submit">搜索手册</button><span id="manual-search-status"></span></form>
+  <div class="manual-browser"><nav id="manual-chapter-list" aria-label="章节目录"></nav><article id="manual-results"><p>从目录选取章节，或搜索全书任意概念。</p></article></div></div>
+</section>
+<dialog id="review-dialog">
+  <form id="review-form">
+    <h2>审校新小节</h2>
+    <p id="review-help"></p>
+    <label>同版本前文（可选）<textarea id="preceding" rows="4"></textarea></label>
+    <label>待审小节（Markdown）<textarea id="section" rows="9" required></textarea></label>
+    <div role="status" id="review-status"></div>
+    <div class="actions"><button type="button" id="close-review">关闭</button>
+      <button class="primary-button" id="submit-review" disabled>发送并审校</button></div>
+  </form>
+</dialog>
+</body></html>

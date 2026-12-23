@@ -1,0 +1,26 @@
+[
+  {
+    "name": "katex",
+    "version": "0.19.1",
+    "source": "https://registry.npmjs.org/katex/-/katex-0.19.1.tgz",
+    "tarball_sha256": "24da5a599eb2fcede2e270b99a6ff48bca816beecc95feeb84e8cccbd1bb34fd",
+    "files": 64,
+    "bytes": 1379039
+  },
+  {
+    "name": "marked",
+    "version": "18.4.1",
+    "source": "https://registry.npmjs.org/marked/-/marked-18.4.1.tgz",
+    "tarball_sha256": "1fff39e398ee8031cdb36acf7e9573885641553c69ffc60e40fc100924aeaad0",
+    "files": 2,
+    "bytes": 62690
+  },
+  {
+    "name": "dompurify",
+    "version": "3.5.1",
+    "source": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
+    "tarball_sha256": "a13c474a366d6541480de303d81602ee7c5c2f1f4f343e8ccb0cc004a4e9e7ca",
+    "files": 3,
+    "bytes": 59380
+  }
+]

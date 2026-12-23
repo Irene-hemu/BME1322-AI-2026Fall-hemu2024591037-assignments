@@ -1,0 +1,8 @@
+# Direct dependencies pinned; Python 3.11–3.13 recommended.
+pydantic==2.12.4
+sympy==1.14.0
+numpy==2.4.3
+scipy==1.17.1
+rank-bm25==0.2.2
+PyYAML==6.0.3
+pytest==9.2.0

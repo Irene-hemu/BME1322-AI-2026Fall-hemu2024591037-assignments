@@ -1,0 +1,82 @@
+seed: 42
+sandbox_timeout_sec: 5.0
+max_audit_rounds: 3
+manual_repo_url: https://github.com/BME1322-2026-ShanghaiTech/BME1322-2026F-ShanghaiTech.git
+manual_repo_path: _readonly_cache/BME1322-2026F-ShanghaiTech
+manual_chapters_dir: chapters
+disabled_push_url: DISABLED_READ_ONLY
+runtime_cache_path: _readonly_cache/runtime
+retrieval_top_k: 8
+bm25_k1: 1.5
+bm25_b: 0.75
+sandbox_max_code_chars: 20000
+sandbox_max_output_chars: 200000
+model:
+  temperature: 0.0
+  code_error_retries: 2
+  json_retries: 2
+  api_timeout_sec: 90.0
+  probe_timeout_sec: 15.0
+  probe_max_tokens: 64
+  endpoint_failure_threshold: 2
+  endpoint_cooldown_sec: 180.0
+  slow_endpoint_sec: 20.0
+  slow_endpoint_prefixes: [grok_VLM]
+  # 跨角色调试可选执行器自行修复或审计器诊断后修复。
+  debug_strategy: 审计器诊断后修复
+  primary_model: deepseek-v4.1-flash-1214
+  pool_health_file: api_pool_health.json
+  standard_endpoints:
+    DEEPSEEK: https://api.deepseek.com/v1
+    GLM: https://open.bigmodel.cn/api/paas/v4
+    GEMINI: https://generativelanguage.googleapis.com/v1beta/openai
+  stream_responses: true
+  max_response_bytes: 2000000
+  # SSE repeats its JSON envelope on each delta, including reasoning tokens.
+  max_stream_response_bytes: 8000000
+  max_completion_tokens: 8192
+  baseline_completion_tokens: 16384
+  reasoning_completion_tokens: 16384
+  deepseek_completion_tokens: 2048
+  deepseek_executor_tokens: 4096
+  # Guided patch tests use executor_recheck until the last repair.
+  # Other first repairs use executor_repair. Final retries use executor.
+  # 分角色深度思考的全关对照使用空列表 []。
+  deepseek_thinking_nodes: [decomposer, executor, executor_repair, executor_recheck]
+  deepseek_reasoning_effort: low
+  max_claims_per_section: 4
+  grok_reasoning_models: [grok-4.3, grok-4.5, grok-4.6, grok-4.7]
+  grok_reasoning_effort_by_node:
+    decomposer: low
+    executor: low
+    auditor: medium
+  artifact_path: _readonly_cache/audit
+  llm_cache_file: llm_cache.jsonl
+  gemini_base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  gemini_model: gemini-2.5-pro
+  deepseek_base_url: https://api.deepseek.com/v1
+  deepseek_model: deepseek-flash
+  node_routes:
+    decomposer: generic
+    executor: generic
+    auditor: generic
+  generic_env_prefixes: [grok_VLM, VLM, OPENAI]
+  context_max_chars: 20000
+  alignment_min_ratio: 0.8
+  proof_rel_tol: 0.000000001
+  proof_abs_tol: 0.000000001
+  max_consecutive_network_failures: 5
+  network_retry_attempts: 4
+  network_public_retry_attempts: 1
+  network_backoff_schedule_sec: [2.0, 5.0, 10.0]
+  budget_lock_timeout_sec: 3.0
+  budget_state_path: _readonly_cache/audit/api_budget.json
+
+web:
+  host: 127.0.0.1
+  port: 8765
+  max_request_bytes: 4096
+  probe_max_request_bytes: 65536
+  probe_max_concurrent: 2
+  manual_search_top_k: 8
+  manual_query_max_chars: 200
