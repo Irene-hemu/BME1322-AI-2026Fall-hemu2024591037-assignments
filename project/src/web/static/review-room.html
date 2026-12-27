@@ -18,6 +18,8 @@
   <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
   <nav class="site-nav" aria-label="工作台导航">
     <a href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/chapter.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>章节审阅</a>
+    <a href="/replay.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#flow"/></svg>运行回放</a>
     <a href="/learn.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
     <a href="/review-room.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
   </nav>
@@ -26,7 +28,7 @@
 <main>
  <div id="error" role="alert" hidden></div>
  <div class="intro">
-  <div><div class="eyebrow">Q-Learning · 自写算例</div>
+  <div><div class="eyebrow">Q-Learning · 开发案例</div>
    <h1>回合结束了，还要算<span>下一步</span>吗？</h1></div>
   <div class="source"><span>教材原句 · <b id="location">…</b></span><div id="formula"></div></div>
  </div>
@@ -79,7 +81,7 @@
      <legend>任务状态</legend>
      <div class="toggle" id="scenario"><button data-terminal="yes" aria-pressed="true">回合真正结束</button><button data-terminal="no" aria-pressed="false">任务仍在继续</button></div>
      <label for="value">下一状态的表值 Q</label>
-     <div class="qrow"><input id="value" type="number" step="1" required autocomplete="off" aria-describedby="qHelp"><button id="zero">置零</button><button id="preset">示例值</button></div>
+     <div class="qrow"><input id="value" type="number" step="1" required autocomplete="off" aria-describedby="qHelp"><button id="zero">置零</button><button id="preset">原实验值</button></div>
      <div class="prompt">预测两个结果</div>
      <div class="toggle" id="predict"><button data-prediction="equal" aria-pressed="false">相同</button><button data-prediction="different" aria-pressed="false">不同</button></div>
      <details id="notes"><summary>预测理由（可选）</summary>
@@ -102,10 +104,10 @@
     <button class="primary" id="verify" hidden>复验修订后的公式</button>
     <div id="verified" tabindex="-1" role="status" hidden></div>
    </div>
-   <div class="actions" id="records" hidden><button id="history" disabled>查看本次验算依据 ↗</button></div>
+   <div class="actions" id="records" hidden><button id="history" disabled>查看 Agent 运行记录 ↗</button></div>
   </aside>
  </div>
- <footer>自写算例使用模拟角色，数值和补丁均由本地 Python 沙箱验算。</footer>
+ <footer>验算在本机运行，Agent记录来自开发实验。教材原文不会改动。</footer>
 </main>
 <dialog id="dialog"><div class="panelhead"><h2 id="dialogTitle"></h2><button id="close">关闭 ×</button></div><div id="detail"></div></dialog>
 </body>

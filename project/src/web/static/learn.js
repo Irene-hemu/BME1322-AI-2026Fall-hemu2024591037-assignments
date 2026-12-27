@@ -26,14 +26,14 @@ function clearChat() {
   pending = false;
   $('messages').replaceChildren();
   $('question').value = '';
-  $('suggestion').hidden = $('ask').hidden;
+  $('suggestion').hidden = false;
   sync();
 }
 function select(key) {
   const item = catalog.lessons[key];
   if (!item || key === current) return;
   current = key;
-  document.querySelector('.teacher').href = '/';
+  document.querySelector('.teacher').href = '/#'+encodeURIComponent(key);
   clearChat();
   for (const b of $('topics').children) {
     b.setAttribute('aria-current',String(b.dataset.key === key));
@@ -48,7 +48,7 @@ function select(key) {
   math($('formula'));
   $('notes').replaceChildren(...item.notes.map(n=>node('li',n)));
   math($('notes'));
-  $('lab').hidden = key !== 'q-learning';
+  $('lab').hidden = key !== 'dev_pos_05_c376ac7';
   $('why').hidden = true;
   $('options').replaceChildren(...item.options.map((option,i)=>{
     const b = node('button', option);
@@ -66,12 +66,26 @@ function select(key) {
   math($('suggestion'));
   $('lesson').hidden = $('assistant').hidden = false;
 }
-$('source').onclick=()=>{
-  const item=catalog.lessons[current];
+$('source').onclick = async ()=>{
+  const key = current, focus = catalog.lessons[key].focus;
   $('book').showModal();
-  $('revision').textContent=item.topic;
-  $('passages').replaceChildren(node('p',item.scene),node('p','$$'+item.formula+'$$'),node('p',item.why));
-  math($('passages'));
+  $('revision').textContent = '正在读取本地记录…';
+  $('passages').replaceChildren();
+  try {
+    const {metadata,agent} = await api('/api/trace/'+key);
+    if (key !== current || !$('book').open) return;
+    $('revision').textContent = metadata.title+' · '+metadata.source_revision+' · 开发快照可能含错，重点对照 '+focus;
+    const claim = agent.claims.find(c=>c.pid===focus);
+    const ref = agent.context_anchors?.find(p=>p.pid===claim?.context_anchor_pid);
+    for (const p of [...(ref?[ref]:[]),...agent.paragraphs]) {
+      const part = node('section','');
+      part.append(node('small', p===ref?'同版前文 · '+p.pid:p.pid),node('p',p.text));
+      if (p.pid === focus) part.className='focus';
+      $('passages').append(part);
+      math(part);
+    }
+    $('passages').querySelector('.focus')?.scrollIntoView?.({block:'center'});
+  } catch { $('revision').textContent = '未读到本地快照，请检查开发记录。'; }
 };
 $('close').onclick = ()=>$('book').close();
 $('clear').onclick = clearChat;
@@ -119,17 +133,11 @@ $('ask').onsubmit = async e=>{
 };
 async function boot() {
   catalog = await api('/api/study');
-  const settings=await api('/api/settings');
-  if(!settings.live){
-    document.querySelector('#assistant .hint').textContent='离线模式支持笔记和自测。使用 --live 启动工作台后可向模型提问。';
-    $('ask').hidden=$('clear').hidden=true;
-    $('suggestion').hidden=true;
-  }
   $('privacy').textContent = '仅发送本节情境、标题、公式、笔记、本次和上次问题给 '+catalog.model+
     '。请求与回答缓存在本地私有目录。清空仅清除页面对话。请勿输入隐私、密钥或教材原文。';
   $('question').maxLength = catalog.limit;
   const keys = Object.keys(catalog.lessons);
-  const initial = keys.find(k=>k===location.hash.slice(1)) || keys.find(k=>k==='q-learning') || keys[0];
+  const initial = keys.find(k=>k===location.hash.slice(1)) || keys.find(k=>k==='dev_pos_05_c376ac7') || keys[0];
   const numberOf = key=>catalog.lessons[key].topic.replace(/^第\s*/, '');
   for (const key of keys.sort((a,b)=>numberOf(a).localeCompare(numberOf(b),'zh',{numeric:true}))) {
     const [number,name] = catalog.lessons[key].topic.split('　');

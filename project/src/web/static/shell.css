@@ -31,12 +31,13 @@ button:disabled,select:disabled{opacity:.55;cursor:default}
 button{transition:background .15s,color .15s,border-color .15s}
 *{scrollbar-width:thin;scrollbar-color:#c5ccdc transparent}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25em 0;max-width:100%}
-@media(max-width:980px){
+@media(max-width:1260px){
   .site-header{gap:20px}
+  .site-nav{gap:16px}
   .site-nav .icon{display:none}
   .site-tools{gap:12px}
 }
-@media(max-width:840px){
+@media(max-width:960px){
   .site-header{flex-wrap:wrap;gap:0 10px;padding-top:10px}
   .site-nav{order:3;flex:0 0 100%;height:46px;justify-content:space-evenly;gap:6px}
   .site-nav .icon{display:block;width:16px;height:16px}
@@ -45,10 +46,15 @@ button{transition:background .15s,color .15s,border-color .15s}
   .wordmark .icon{width:29px;height:29px}
   .site-tools{font-size:12px}
 }
-@media(max-width:480px){
+@media(max-width:520px){
   .site-header{padding-inline:12px}
   .site-nav .icon{display:none}
   .site-tools{gap:9px}
+}
+@media(max-width:420px){
+  .site-header .wordmark{font-size:0;gap:0}
+  .site-header .site-nav{gap:4px}
+  .site-nav a{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 

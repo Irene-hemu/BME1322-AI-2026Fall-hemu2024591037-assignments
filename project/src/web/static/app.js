@@ -59,8 +59,10 @@ async function loadSample(id) {
   const version=++state.loadVersion;
   try {
     const data=await api('/api/trace/'+encodeURIComponent(id));
+    const copy=await editionFor(data.agent);
     if(version!==state.loadVersion)return;
     state.data=data;
+    state.copy=copy;
     const errorIndex=data.agent.claims.findIndex(c=>c.final_verdict==='ERROR');
     state.claim=errorIndex>=0?errorIndex:Math.max(0,data.agent.claims.findIndex(c=>c.modeling_ambiguity||c.binding_ambiguity));
     state.round=Math.max(0,(selectedClaim()?.ledger_rounds.length||1)-1);$('app-error').hidden=true;
@@ -73,16 +75,16 @@ async function loadSample(id) {
       $('source-title').append(subtitle);
     }
     document.querySelector('.instrument').scrollTop=0;
-    $('source-revision').textContent=data.metadata.source_revision;
-    $('session-status').textContent=data.metadata.model;
+    $('source-revision').textContent=data.metadata.archive?'开发回放 · 关闭思考':data.metadata.live?'在线审校 · 本次输入':id.includes('dev_neg')?'当前版本 · 对照小节':'历史版本 · 开发样例';
     $('model-name').textContent=state.data.metadata.actual_models.join(' + ')||'模型未记录';
     const metadata=state.data.metadata;
-    $('memory-browse').hidden=!state.manual&&!data.agent.context_anchors.length;
-    $('source-tags').innerHTML=`<span class="tag ${statusClass(metadata.verdict)}">${statusText(metadata.verdict)}</span><span class="tag neutral">${metadata.claim_count} 个检查点</span><span class="tag neutral">${'Review Agent'}</span><span class="tag neutral">${metadata.duration_sec==null?'耗时未记录':(metadata.duration_scope==='patch_reverification'?'复验 ':'审计 ')+metadata.duration_sec.toFixed(1)+'s'}</span>`;
+    $('session-status').textContent=metadata.live?'在线审校 · '+metadata.model:'开发集演示 · 本地验算';
+    $('source-tags').innerHTML=`<span class="tag ${statusClass(metadata.verdict)}">${statusText(metadata.verdict)}</span><span class="tag neutral">${metadata.claim_count} 个检查点</span><span class="tag neutral">${metadata.live?'在线审校':metadata.current_engine===false?'历史有效记录':'重跑记录'}</span><span class="tag neutral">${metadata.duration_sec==null?'耗时未记录':(metadata.duration_scope==='patch_reverification'?'复验 ':'审计 ')+metadata.duration_sec.toFixed(1)+'s'}</span>`;
     $('context-banner').hidden=true;$('source-document').scrollTop=0;renderSamples();renderAll();focusSource();document.body.dataset.sample=id;
     document.fonts?.ready.then(()=>{if(version===state.loadVersion)focusSource();});
   } catch(e) {if(version===state.loadVersion){renderSamples();error('载入失败：'+e.message);}}
 }
+function displayCopy(claim){return state.copy?.[claim.claim_id]||{};}
 function renderAll() {renderClaims();renderDocument();renderRounds();renderEvidence();renderComparison();showContext(selectedClaim());renderMemory();}
 const editorDrafts = new Map();
 function updateDraft(){
@@ -102,6 +104,12 @@ $('copy-decision').onclick=async()=>{
   if(selectedClaim() && claimKey(selectedClaim())===id)$('copy-status').textContent=msg;
 };
 function renderClaims() {
+  $('chapter-link').href='/chapter.html#'+encodeURIComponent(state.data.agent.section_id);
+  $('learn-link').href=state.data.metadata.live?'/learn.html':'/learn.html#'+encodeURIComponent(state.data.agent.section_id);
+  const id=state.data.agent.section_id, claim=selectedClaim();
+  const replay=(state.data.metadata.live || state.data.metadata.archive) && claim?.ledger_rounds.length?'#'+id+'/'+claim.claim_id:
+    id==='dev_neg_01'?'#probability':'';
+  $('replay-link').href='/replay.html'+replay;
   $('editor').hidden=!selectedClaim();
   const draft=selectedClaim() && editorDrafts.get(claimKey(selectedClaim()));
   $('decision').value=draft?.[0]||'待复核';
@@ -111,7 +119,7 @@ function renderClaims() {
     const button=document.createElement('button');button.className='claim-tab'+(index===state.claim?' active':'');button.dataset.claim=claim.claim_id;
     const verdict=state.applied.has(claimKey(claim))?'VERIFIED':claim.final_verdict;
     button.setAttribute('aria-pressed',String(index===state.claim));
-    const label=claim.short_label||'检查点 '+(index+1);
+    const label=displayCopy(claim).label||claim.short_label||'检查点 '+(index+1);
     button.setAttribute('aria-label',`检查点${index+1}，${label}，${statusText(verdict)}`);
     button.title=button.getAttribute('aria-label');
     button.innerHTML=`<i class="dot ${statusClass(verdict)}"></i>${escapeHTML(label)}`;
@@ -163,7 +171,7 @@ function showContext(claim) {
 function renderComparison() {
   $('comparison').hidden=!state.baseline;if(!state.baseline)return;
   const baseline=state.data.baseline;const selected=selectedClaim();const relevant=baseline.claims.filter(c=>c.pid===selected?.pid);const items=relevant.length?relevant:baseline.claims;
-  $('comparison').innerHTML=`<div class="comparison-head"><strong>Single-LLM · 单轮对照</strong><span class="tag ${statusClass(state.data.metadata.baseline_verdict)}">${escapeHTML(statusText(state.data.metadata.baseline_verdict))}</span></div><div class="comparison-evidence">${items.map(c=>`<p><b>${escapeHTML(statusText(c.final_verdict))}</b>　${escapeHTML(c.evidence_summary)}</p>`).join('')||(state.data.metadata.baseline_abstention_reason?'结构化输出失败，系统弃权；原响应不构成有效的数学判定。':'基线未提出可核查声明。')}<p>同一小节 · ${escapeHTML(state.data.metadata.baseline_models.join(', '))} · 单轮，无沙箱或检索证据。两者结论不同时，结合右侧证据审阅。</p></div>`;math($('comparison'));
+  $('comparison').innerHTML=`<div class="comparison-head"><strong>单轮回答 · 对照</strong><span class="tag ${statusClass(state.data.metadata.baseline_verdict)}">${escapeHTML(statusText(state.data.metadata.baseline_verdict))}</span></div><div class="comparison-evidence">${items.map(c=>`<p><b>${escapeHTML(statusText(c.final_verdict))}</b>　${escapeHTML(c.evidence_summary)}</p>`).join('')||(state.data.metadata.baseline_abstention_reason?'结构化输出失败，系统弃权；原响应不构成有效的数学判定。':'基线未提出可核查声明。')}<p>同一小节 · ${escapeHTML(state.data.metadata.baseline_models.join(', '))} · 单轮，无沙箱或检索证据。两者结论不同时，结合右侧证据审阅。</p></div>`;math($('comparison'));
 }
 function currentProbeKey(){return selectedClaim()?claimKey(selectedClaim())+':'+state.round:'';}
 function naturalLabel(value,fallback){return /[\u3400-\u9fff]/.test(String(value))?String(value):fallback;}
@@ -175,7 +183,7 @@ function renderRounds() {
   rounds.forEach((round,index)=>{
     const output=toolOutput(round);
     const button=document.createElement('button');button.className='round-step'+(index===state.round?' active':'');button.dataset.round=index;
-    const [brief,outcome]=roundCopy(round,output,checkViolation);
+    const [brief,outcome]=roundCopy(round,displayCopy(claim).steps?.[index],output,checkViolation);
     const result=claim.binding_ambiguity?.round_id===round.round_id?'两种数法得到的数量不同':outcome;
     button.setAttribute('aria-pressed',String(index===state.round));
     const action={PYTHON_SANDBOX:'本地验算',CROSS_SECTION_SEARCH:'前文检索',AUTHORITY_SEARCH:'参考核对'};
@@ -225,7 +233,8 @@ function renderEvidence() {
   $('claim-verdict').className='tag '+statusClass(verdict);
   $('claim-verdict').textContent=applied?'修订已复验':({ERROR:'Agent判错',VERIFIED:'核验通过',NEEDS_HUMAN:'待复核'}[verdict]||verdict);
   $('evidence-title').textContent='原始审校记录';
-  renderMarkdown('plain-summary',claimSummary(claim,applied));
+  const copy=displayCopy(claim);
+  renderMarkdown('plain-summary',claimSummary(claim,copy,applied));
   $('reading-label').hidden=!!applied;
   $('original-summary').textContent=claim.plain_summary||'';
   renderMarkdown('evidence-summary',claim.evidence_summary);
@@ -355,31 +364,38 @@ $('copy-code').onclick=async()=>{try{await navigator.clipboard.writeText(selecte
 (async()=>{
   try{
     state.samples=await api('/api/samples');
-    if(!state.samples.length)throw new Error('尚无可用小节');
-    const settings=await api('/api/settings');
-    $('manual-open').hidden=!settings.manual;
-    $('submit-review').disabled=!settings.live;
-    $('review-help').textContent=settings.live ?
-      '将把正文和前文发送给 '+settings.model+'，运行 Review Agent 和 Single-LLM。模型调用可能计费，本地会缓存请求。请勿输入私密材料。' :
-      '当前为离线模式，可直接运行自写算例。审校新内容需在 project/.env 配置接口，并从作业仓库根目录运行 python -m project.src.web.server --live。';
-    if(settings.manual)await loadManualIndex();
+    if(!state.samples.length)throw new Error('尚未导出开发轨迹');
     renderSamples();
     const preferred=state.samples.find(s=>s.sample_id===location.hash.slice(1)) ||
       state.samples.find(s=>s.verdict==='ERROR'&&s.rounds>=2) ||
       state.samples.find(s=>s.verdict==='ERROR') || state.samples[0];
     await loadSample(preferred.sample_id);
+    loadManualIndex();
+    const settings=await api('/api/settings').catch(()=>null);
+    if(!settings){$('new-review').hidden=true;return;}
+    $('submit-review').disabled=!settings.live;
+    $('review-help').textContent=settings.live?
+      '将正文和前文发给 '+settings.model+' 运行多步审校，另用正文作单轮对照。调用可能计费，请求会在本机缓存，请勿输入敏感材料。':
+      '当前未启用在线审校。在仓库根目录运行 python -m project.src.web.server --live 后即可发送。';
   }catch(e){error('无法载入审稿台：'+e.message);}
 })();
 
 function renderMemory(){
   const metadata=state.data.metadata,claim=selectedClaim();
   $('memory-browse').textContent='关联前文 · '+(state.data.agent.manual_context_hits?.length||state.data.agent.context_anchors?.length||0)+' 条 ↗';
-  $('manual-location').textContent=(metadata.chapter_file||state.data.agent.chapter_title)+' · '+(metadata.source_revision?.slice(0,7)||'当前小节')+' · '+(metadata.source_line_start?'L'+metadata.source_line_start+'–'+metadata.source_line_end:'');
+  $('manual-location').textContent=(metadata.chapter_file||state.data.agent.chapter_title)+' · '+(metadata.source_revision?.slice(0,7)||'样本历史版本')+' · '+(metadata.source_line_start?'L'+metadata.source_line_start+'–'+metadata.source_line_end:'');
   const hits=state.data.agent.manual_context_hits?.length?state.data.agent.manual_context_hits:state.data.agent.context_anchors||[];
   $('memory-summary').textContent='本节前文定义与约定 · '+hits.length+' 条关联片段（样本同版本）';
   $('manual-context-cards').replaceChildren();
   hits.forEach(hit=>{const node=document.createElement('article');const cited=hit.pid===claim?.context_anchor_pid||hit.cited_by?.includes(claim?.claim_id);node.className='memory-card'+(cited?' cited':'');node.innerHTML=`<div class="citation">${cited?'● 直接引用约束 · ':''}${escapeHTML(hit.chapter_file)} · ${escapeHTML(hit.section_heading||'前文')} · L${hit.line_start}–${hit.line_end} · ${escapeHTML(hit.pid)}</div>`+markdown(hit.text);math(node);$('manual-context-cards').append(node);});
-  if(!hits.length)$('manual-context-cards').textContent='本次输入没有可用的前文。';
+  if(state.data.preceding){
+    const input=document.createElement('article');
+    input.className='memory-card';
+    input.textContent='提交的前文 · '+state.data.preceding;
+    $('manual-context-cards').append(input);
+    $('memory-browse').textContent='查看提交的前文 ↗';
+    $('memory-summary').textContent='送审时提供的前文';
+  }else if(!hits.length)$('manual-context-cards').textContent=metadata.live?'本次未提供前文。':'这份历史轨迹没有保存前文片段；可通过全书浏览器人工查阅。';
 }
 async function loadManualIndex(){
   try{state.manual=await api('/api/manual/chapters');const info=state.manual.index;$('manual-index-status').textContent=`已挂载只读手册 ${info.chapter_count} 章 · ${info.paragraph_count.toLocaleString('en-US')} 段落 · 内存 BM25 索引`;
@@ -387,7 +403,7 @@ async function loadManualIndex(){
   catch(e){$('manual-index-status').textContent='手册索引暂不可用：'+e.message;}
 }
 let manualVersion=0,previousFocus=null;
-async function openManual(){previousFocus=document.activeElement;$('manual-modal').hidden=false;if(!state.manual)$('manual-search-status').textContent='未挂载完整手册，仅显示随输入提供的前文。';$('manual-query').focus();}
+async function openManual(){previousFocus=document.activeElement;$('manual-modal').hidden=false;if(!state.manual)await loadManualIndex();$('manual-query').focus();}
 function closeManual(){$('manual-modal').hidden=true;manualVersion++;previousFocus?.focus();}
 async function browseChapter(filename,pid){
   const version=++manualVersion;$('manual-search-status').textContent='读取只读章节…';
@@ -429,6 +445,8 @@ $('review-form').onsubmit=async e=>{
       body:json({text:$('section').value,preceding:$('preceding').value})});
     state.samples=await api('/api/samples');
     await loadSample(item.sample_id);
+    if(state.data?.metadata.sample_id!==item.sample_id)throw Error('审校完成，请在小节列表中选择本次记录。');
+    history.replaceState(null,'',location.pathname+'#'+item.sample_id);
     $('review-dialog').close();
     $('review-status').textContent='';
   }catch(err){$('review-status').textContent=err.message;}

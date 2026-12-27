@@ -253,6 +253,8 @@ a{color:#2563eb}
   #manual-chapter-list{border-bottom:1px solid var(--border)}
 }
 
+.case-tools #new-review{width:auto;padding:0 11px;white-space:nowrap}
+@media(max-width:520px){.case-tools strong{display:none}.case-tools #new-review{padding:0 7px}}
 #review-dialog{width:min(600px,90vw);border:1px solid var(--border);border-radius:16px;padding:24px;color:var(--ink)}
 #review-dialog::backdrop{background:#14244b55}
 #review-form{display:grid;gap:14px}

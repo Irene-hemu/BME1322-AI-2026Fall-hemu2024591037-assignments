@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent运行回放 · Review Agent</title>
+<link rel="icon" href="icons.svg#mark">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script defer src="formula.js"></script>
+<script defer src="presentation.js"></script>
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
+  <nav class="site-nav" aria-label="工作台导航">
+    <a href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/chapter.html" id="chapter"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>章节审阅</a>
+    <a href="/replay.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#flow"/></svg>运行回放</a>
+    <a href="/learn.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
+    <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
+  </nav>
+  <div class="site-tools"></div>
+</header>
+<main>
+  <div class="heading">
+    <h1>Agent运行回放<span id="edition">早期演示</span></h1>
+    <a href="/chapter.html" id="return-run" hidden>返回章节审阅</a>
+    <div id="cases" role="group" aria-label="开发案例">
+      <button aria-pressed="true">Q-Learning</button>
+      <button aria-pressed="false">条件概率</button>
+    </div>
+  </div>
+  <p id="notice" role="status">正在读取开发记录…</p>
+  <section id="player" aria-label="开发记录播放器" hidden>
+    <nav id="steps" aria-label="跳到指定步骤"></nav>
+    <div id="scene" aria-live="polite"></div>
+    <footer>
+      <div class="transport">
+        <button id="prev" aria-label="上一步" title="上一步（←）"><svg class="icon"><use href="icons.svg#prev"/></svg></button>
+        <button id="play" title="播放或暂停（空格）"><span>播放</span></button>
+        <button id="next" aria-label="下一步" title="下一步（→）"><svg class="icon"><use href="icons.svg#next"/></svg></button>
+      </div>
+      <output id="count" aria-label="当前步骤"></output>
+      <div class="track" aria-hidden="true"><div id="progress"></div></div>
+      <select id="rate" aria-label="播放速度">
+        <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option><option value="2">2×</option>
+      </select>
+      <button id="source"><svg class="icon"><use href="icons.svg#book"/></svg>查看原记录</button>
+    </footer>
+  </section>
+</main>
+<dialog id="record" aria-labelledby="record-title">
+  <header><h2 id="record-title">已保存的开发记录</h2><form method="dialog"><button>关闭</button></form></header>
+  <article></article>
+</dialog>
+</body>
+</html>

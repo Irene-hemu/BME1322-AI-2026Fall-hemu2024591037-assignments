@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>章节审阅 · Review Agent</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="chapter.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script defer src="vendor/marked/marked.umd.js"></script>
+<script defer src="vendor/dompurify/purify.min.js"></script>
+<script defer src="formula.js"></script>
+<script defer src="display-copy.js"></script>
+<script defer src="presentation.js"></script>
+<script defer src="chapter.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/"><svg class="icon"><use href="icons.svg#mark"/></svg>Review Agent</a>
+  <nav class="site-nav" aria-label="工作台导航">
+    <a id="desk" href="/"><svg class="icon"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/chapter.html" aria-current="page"><svg class="icon"><use href="icons.svg#check"/></svg>章节审阅</a>
+    <a id="replay-link" href="/replay.html"><svg class="icon"><use href="icons.svg#flow"/></svg>运行回放</a>
+    <a href="/learn.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
+    <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
+  </nav>
+  <div class="site-tools">
+    <button id="open-import">导入结果</button>
+    <button id="history"><svg class="icon"><use href="icons.svg#archive"/></svg>归档记录</button>
+  </div>
+</header>
+<div id="notice" role="status" hidden></div>
+<main>
+  <aside id="rail">
+    <label for="dataset">审阅任务</label>
+    <select id="dataset" aria-label="记录来源">
+      <option value="demo">演示、在线审校与本地导入</option>
+    </select>
+    <label for="samples" hidden>选择小节</label>
+    <select id="samples" disabled></select>
+    <div class="row progress"><span id="done"></span><span id="percent"></span></div>
+    <progress id="progress" max="1" value="0" aria-label="已归档比例"></progress>
+    <div class="row"><h2>核查点</h2><select id="filter" aria-label="筛选核查点">
+      <option value="all">全部</option><option value="open">未归档</option>
+      <option value="ERROR">发现错误</option><option value="NEEDS_HUMAN">待复核</option>
+      <option value="VERIFIED">已验证</option>
+    </select></div>
+    <div id="queue"></div>
+    <section id="catalog"><h2>章节目录</h2><nav id="toc" aria-label="章节目录"></nav></section>
+  </aside>
+  <section id="paper" aria-label="教材">
+    <header class="reader">
+      <div class="row"><button id="menu" aria-label="展开审阅任务">☰</button>
+        <h1 id="heading">读取教材中…</h1>
+        <button id="partner" hidden></button>
+        <button id="locate" title="定位当前核查点">定位原句</button>
+      </div>
+      <div class="row meta"><span id="version"></span><span id="legend"></span></div>
+    </header>
+    <div id="no-claims" hidden>这次没有选出核查点，无法判定本节是否正确。</div>
+    <article tabindex="0" aria-label="教材原文" id="book"></article>
+  </section>
+  <section id="inspector" aria-label="核查详情">
+    <header class="row inspect-head">
+      <h2><svg class="icon"><use href="icons.svg#flow"/></svg>审阅意见</h2>
+      <div class="row"><button id="prev" aria-label="上一条"><svg class="icon"><use href="icons.svg#prev"/></svg></button>
+        <span id="position"></span>
+        <button id="next" aria-label="下一条"><svg class="icon"><use href="icons.svg#next"/></svg></button>
+        <button id="back">返回原文</button></div>
+    </header>
+    <div id="evidence"></div>
+    <footer id="decision" hidden>
+      <div class="row"><h2>人工裁定</h2><span id="saved"></span></div>
+      <textarea id="reason" rows="2" maxlength="1200" aria-label="裁定理由" placeholder="补充裁定理由（选填）"></textarea>
+      <div id="actions">
+        <button data-action="接受" class="primary"><svg class="icon"><use href="icons.svg#tick"/></svg>接受意见</button>
+        <button data-action="驳回">驳回</button><button data-action="暂缓">暂缓</button>
+      </div>
+      <button id="save" hidden>确认归档</button>
+    </footer>
+  </section>
+</main>
+<dialog id="archive" aria-label="归档记录">
+  <form method="dialog" class="row"><h2>归档记录</h2><button aria-label="关闭归档">×</button></form>
+  <div id="entries"></div>
+</dialog>
+<dialog id="importer" aria-label="导入审校结果">
+  <form method="dialog" class="row"><h2>导入审校结果</h2><button aria-label="关闭导入">×</button></form>
+  <p>选择V3.2-EA运行目录中agent文件夹下已完成的JSON。文件只在当前页面读取。</p>
+  <label>审校记录<input id="json" type="file" accept=".json" multiple></label>
+  <label>同版完整章节（可选）<input id="md" type="file" accept=".md,.markdown"></label>
+  <p>可同时选取同一章的多份记录。提供Markdown后，只有原文能唯一匹配的小节才会合并标注。</p>
+  <div id="problem" role="alert"></div>
+  <button id="import" class="primary">打开审阅</button>
+</dialog>
+</body>
+</html>

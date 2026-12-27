@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>学习笔记 · BME1322</title>
+<title>学习笔记 · Review Agent</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="learn.css">
 <script defer src="vendor/katex/katex.min.js"></script>
@@ -18,6 +18,8 @@
   <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
   <nav class="site-nav" aria-label="工作台导航">
     <a href="/" class="teacher"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/chapter.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>章节审阅</a>
+    <a href="/replay.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#flow"/></svg>运行回放</a>
     <a href="/learn.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
     <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
   </nav>
@@ -27,7 +29,7 @@
 <main>
   <nav aria-label="学习目录"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习目录</h2><div id="topics"></div></nav>
   <article id="lesson" hidden>
-    <div class="meta"><span id="topic"></span><button id="source">查看算例 ↗</button></div>
+    <div class="meta"><span id="topic"></span><button id="source">对照教材原文 ↗</button></div>
     <h1 id="title"></h1><p class="scene" id="scene"></p>
     <section class="lesson-math" aria-label="本节公式">
       <div class="formula-caption"><strong>核心公式</strong><span>点击公式放大或复制LaTeX</span></div>
@@ -53,7 +55,7 @@
   </aside>
 </main>
 <dialog id="book" aria-labelledby="bookTitle">
-  <div class="meta"><h2 id="bookTitle">算例与公式</h2><button id="close">关闭 ×</button></div>
+  <div class="meta"><h2 id="bookTitle">教材原文</h2><button id="close">关闭 ×</button></div>
   <p class="hint" id="revision"></p><div id="passages"></div>
 </dialog>
 </body></html>

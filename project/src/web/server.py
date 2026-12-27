@@ -1,5 +1,7 @@
 """Loopback review desk. Model calls require explicit opt-in."""
 import argparse
+import gzip
+import hashlib
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -12,17 +14,21 @@ from time import perf_counter
 
 from ..agent.proof import proof_checks, validate_numeric_proof
 from ..agent.llm_client import ClientError, canonical, parse_json_object
-from ..config import load_config
+from ..config import WORKSPACE_ROOT, load_config
 from ..schemas import ChartSpec
 from ..tools.bm25_indexer import BM25Indexer
-from ..data_loader.fetch_readonly_manual import assert_repo_untouched
+from ..data_loader.fetch_readonly_manual import assert_repo_untouched, read_file_at_commit
 from ..agent.sandbox_ext import run_math_sandbox
 from .study import LESSONS, explain
-from ..review import live_review, offline_example
+from ..review import live_review
 from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
 
 
 def sandbox_proof(output):
@@ -35,7 +41,13 @@ class ReviewDesk:
     def __init__(self, *, live=False, sandbox=run_math_sandbox):
         self.config = load_config()
         self.live = live and os.environ.get("BME_AUDIT_OFFLINE") != "1"
-        self._samples = {"example": offline_example()}
+        # Only the records rendered by the UI. No dependency on the development repository.
+        with gzip.open(WORKSPACE_ROOT / "results" / "web_replay.json.gz", "rt", encoding="utf-8") as stream:
+            replay = json.load(stream)
+        self._samples = replay["samples"]
+        self._experiments = replay["experiments"]
+        self._recipes = replay["recipes"]
+        self._reviews = {}
         self._review_lock = Lock()
         self.sandbox = sandbox
         self._manual_index = None
@@ -44,10 +56,13 @@ class ReviewDesk:
         self._manual_revision = None
 
     def samples(self):
-        return [item["metadata"] for item, _ in self._samples.copy().values()]
+        return [data["metadata"] for data in self._samples.values()] + [
+            data["metadata"] for data, _ in self._reviews.copy().values()]
 
     def sample(self, sample_id):
-        return self._samples[sample_id][0]
+        if sample_id in self._samples:
+            return self._samples[sample_id]
+        return self._reviews[sample_id][0]
 
     def review(self, request):
         if set(request) != {"text", "preceding"} or not request["text"].strip():
@@ -55,17 +70,43 @@ class ReviewDesk:
         if not self._review_lock.acquire(blocking=False):
             return 429, {"error": "已有审校任务正在运行。"}
         try:
-            key = uuid4().hex
+            key = "live-" + uuid4().hex
             title = request["text"].strip().splitlines()[0].lstrip("# ")[:80] or "待审小节"
-            self._samples[key] = live_review(key, title, request["text"], request["preceding"])
+            data, scripts = live_review(key, title, request["text"], request["preceding"])
+            data["metadata"]["live"] = True
+            data["preceding"] = request["preceding"]
+            self._reviews[key] = data, scripts
             return 200, self.sample(key)["metadata"]
         except (ClientError, RuntimeError, ValueError, OSError):
             return 503, {"error": "审校未完成，请检查 project/.env、模型配置和网络。"}
         finally:
             self._review_lock.release()
 
+    def edition(self, sample_id):
+        """Only expand exported samples at their recorded revision. Never mix in HEAD."""
+        data = self.sample(sample_id)
+        row = data["metadata"]
+        if row.get("live") or row.get("section_only"):
+            return dict(data, chapter=None)
+        try:
+            chapter = read_file_at_commit(self.config.manual_path, row["source_revision"],
+                                          row["chapter_file"]).lstrip("\ufeff")
+        except (FileNotFoundError, CalledProcessError, UnicodeError):
+            return dict(data, chapter=None)
+        lines = chapter.splitlines()
+        start, end = row["source_line_start"] - 1, row["source_line_end"]
+        if not 0 <= start < end <= len(lines):
+            return dict(data, chapter=None)
+        for p in data["agent"]["paragraphs"]:
+            a, b = start + p["line_start"] - 1, start + p["line_end"]
+            if not start <= a < b <= end or "\n".join(lines[a:b]).strip() != p["text"].strip():
+                return dict(data, chapter=None)
+        return dict(data, chapter=chapter)
+
     def reverify(self, sample_id, claim_id):
-        data, scripts = self._samples[sample_id]
+        if sample_id in self._samples:
+            return self._replay_patch(sample_id, claim_id)
+        data, scripts = self._reviews[sample_id]
         claim = next((c for c in data["agent"]["claims"] if c["claim_id"] == claim_id), None)
         if not claim or not claim["patch"] or claim_id not in scripts:
             return 409, {"error": "当前修订没有通过复验的脚本。"}
@@ -77,6 +118,40 @@ class ReviewDesk:
         verified = response["status"] == "COMPLETED" and passed and not contradiction and count >= 3
         response.update(status="VERIFIED" if verified else "FAILED", coverage=count)
         return 200, response
+
+    def _replay_patch(self, sample_id, claim_id):
+        data = self.sample(sample_id)
+        claim = next((c for c in data["agent"]["claims"] if c["claim_id"] == claim_id), None)
+        if claim is None or claim["patch"] is None:
+            raise KeyError("Claim with patch not found")
+        recipe = self._recipes.get(sample_id + ":" + claim_id)
+        if not recipe:
+            return 409, {"status": "UNAVAILABLE", "message": "This patch has no independently verified sandbox recipe."}
+        if (recipe.get("trace_sha256") != digest(data["agent"])
+                or recipe.get("patch_sha256") != digest(claim["patch"])
+                or recipe.get("code_sha256") != hashlib.sha256(recipe["code"].encode()).hexdigest()):
+            return 409, {"status": "FAILED", "message": "Verification recipe integrity mismatch."}
+        # Rerun only the bound script, without invoking a model.
+        output = self.sandbox(recipe["code"])
+        passed, coverage, symbolic = False, 0, False
+        try:
+            proof = sandbox_proof(output)
+            contradiction, checks_passed, coverage = proof_checks(proof)
+            symbolic = proof.get("symbolic_equivalence") is True or proof.get("symbolic_applicable") is False
+            passed = (output.exit_code == 0 and not output.timed_out and bool(output.var_map_block)
+                      and checks_passed and not contradiction and coverage >= 3
+                      and digest(proof) == recipe.get("result_sha256"))
+        except (ValueError, TypeError):
+            proof = None
+        paragraph = next(p for p in data["agent"]["paragraphs"] if p["pid"] == claim["pid"])
+        patch = claim["patch"]
+        passed = passed and paragraph["text"].count(patch["old_text"]) == 1
+        return 200, {"status": "VERIFIED" if passed else "FAILED", "sample_id": sample_id,
+            "claim_id": claim_id, "duration_ms": output.duration_ms, "exit_code": output.exit_code,
+            "timed_out": output.timed_out, "stdout": output.raw_stdout, "stderr": output.stderr,
+            "coverage": coverage, "symbolic_check": symbolic, "result": proof,
+            "recipe_origin": recipe.get("origin", "agent_patch_recheck"),
+            "patched_paragraph": paragraph["text"].replace(patch["old_text"], patch["new_text"], 1) if passed else None}
 
     def manual_index(self):
         """HEAD browsing is isolated from the Agent's parent-version context."""
@@ -205,8 +280,16 @@ class ReviewDesk:
             if path == "/api/samples":
                 return self.json_response(200, self.samples())
             if path == "/api/settings":
-                return self.json_response(200, dict(live=self.live, model=self.config.model.primary_model,
-                                                     manual=self.config.manual_path.is_dir()))
+                return self.json_response(200, dict(live=self.live, model=self.config.model.primary_model))
+            if path == "/api/experiments":
+                return self.json_response(200, [r["metadata"] for r in self._experiments.values()])
+            if path.startswith("/api/experiments/"):
+                record = self._experiments.get(path.removeprefix("/api/experiments/"))
+                if record is None:
+                    return self.json_response(404, {"error": "没有这份实验记录。"})
+                return self.json_response(200, record)
+            if path.startswith("/api/edition/"):
+                return self.json_response(200, self.edition(path.removeprefix("/api/edition/")))
             if path.startswith("/api/trace/"):
                 return self.json_response(200, self.sample(path.removeprefix("/api/trace/")))
             if path.startswith("/api/"):

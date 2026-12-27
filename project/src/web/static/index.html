@@ -17,18 +17,20 @@
   <a class="wordmark" href="/"><svg class="icon" aria-hidden="true"><use href="icons.svg#mark"/></svg>Review Agent</a>
   <nav class="site-nav" aria-label="工作台导航">
     <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#desk"/></svg>审校工作台</a>
+    <a href="/chapter.html" id="chapter-link"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>章节审阅</a>
+    <a href="/replay.html" id="replay-link"><svg class="icon" aria-hidden="true"><use href="icons.svg#flow"/></svg>运行回放</a>
     <a href="/learn.html" id="learn-link"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>学习笔记</a>
     <a href="/review-room.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#lab"/></svg>反例实验室</a>
   </nav>
-  <div class="site-tools"><label class="baseline-switch"><input type="checkbox" id="baseline-toggle"><span class="switch-track"></span>对照 Single-LLM</label>
-    <button id="new-review" class="primary-button">审校新小节</button>
-    <button hidden id="manual-open" class="secondary-button"><svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg>全书搜索</button></div>
+  <div class="site-tools"><label class="baseline-switch"><input type="checkbox" id="baseline-toggle"><span class="switch-track"></span>对照单轮回答</label>
+    <button id="manual-open" class="secondary-button"><svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg>全书搜索</button></div>
 </header>
 <div id="app-error" role="alert" hidden></div>
 <main class="workspace">
   <section class="source-panel" aria-label="教材原文">
     <div class="case-tools">
       <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>教材原文</strong>
+      <button type="button" id="new-review" class="primary-button">审校新小节</button>
       <div id="sample-tabs"></div>
       <button id="prev-sample" aria-label="上一个样例" title="上一个样例" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#prev"/></svg></button>
       <button id="next-sample" aria-label="下一个样例" title="下一个样例" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#next"/></svg></button>
@@ -86,11 +88,11 @@
         </details>
       </div>
     </details>
-    <footer class="statusbar"><span>复验和改参都在本机运行，不调用模型。</span><span id="session-status">自写算例 · 模拟角色 · 本地验算</span></footer>
+    <footer class="statusbar"><span>复验和改参都在本机运行，不调用模型。</span><span id="session-status">开发集演示 · 本地验算</span></footer>
   </section>
 </main>
 <section id="manual-modal" class="manual-modal" role="dialog" aria-modal="true" aria-label="共建手册浏览器" hidden>
-  <div class="manual-dialog"><header><div><h2>共建手册 · 全书检索与浏览</h2><p>只读 HEAD 版本供人工查阅；审校仅使用提供的同版本前文。</p></div><button id="manual-close" class="secondary-button">关闭 ×</button></header>
+  <div class="manual-dialog"><header><div><h2>共建手册 · 全书检索与浏览</h2><p>只读 HEAD 版本供人工查阅；审校使用样本同版本的前文。</p></div><button id="manual-close" class="secondary-button">关闭 ×</button></header>
   <form id="manual-search-form"><label for="manual-query">数学概念或符号</label><input id="manual-query" placeholder="输入关键词、符号或建模条件" autocomplete="off"><button class="primary-button" type="submit">搜索手册</button><span id="manual-search-status"></span></form>
   <div class="manual-browser"><nav id="manual-chapter-list" aria-label="章节目录"></nav><article id="manual-results"><p>从目录选取章节，或搜索全书任意概念。</p></article></div></div>
 </section>
