@@ -1,0 +1,2 @@
+run,best_epoch,macro_f1_ref,macro_f1_win,macro_f1_linux,macro_f1_delta,acc_ref,acc_win,acc_linux,acc_delta,win_pass,linux_pass
+mlp_s2,32,0.4615,0.42803660297835505,0.4473938829032288,-0.014106117096771231,0.7476,0.7391521197007481,0.7481296758104738,0.0005296758104738064,False,True

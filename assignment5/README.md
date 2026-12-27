@@ -38,6 +38,8 @@ $py = "assignment5/.venv/Scripts/python.exe"
 
 ## 核对发布参考
 
+Linux CPU 的独立对照与首批次检查见[运行环境核对](results/01_pipeline/linux_cpu.md)。训练入口 `train.py` 可用 `--threads` 指定计算线程数，默认仍为 8。非默认线程数未指定 `--out` 时，训练输出单独写入 `runs/cpu_threads_<线程数>/`，不参与正式实验的自动复用。
+
 所有准确率均在 ±0.015 内。MLP 种子 2、CNN 种子 0 和 2、ViT 三个种子的 macro-F1 超差。按项目内部[自查表](results/self_audit.json)通过 12/13 项，共 92/100。课程成绩由教师评定。
 
 把原始 `baselines.py` 放在课程数据旁，可分别验证原脚本的存档对照和重跑九次首轮对照。

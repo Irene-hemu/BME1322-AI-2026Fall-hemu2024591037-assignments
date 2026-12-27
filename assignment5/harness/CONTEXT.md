@@ -2,6 +2,8 @@
 
 ## Scope and evidence
 
+- Separate [Linux CPU checks](../results/01_pipeline/linux_cpu.md) passed 5/9 with 8 threads and 7/9 with 6 threads. Only MLP seeds 0 and 2 miss in the latter run. The original Windows submission and self-audit remain unchanged. Use `cpu_probe.py` to compare the first update before attributing discrepancies to package versions.
+
 - Follow the course handout. See [README](../README.md) for commands and [pipeline checks](01_pipeline_管线核验/STAGE.md) for verification. Project standards are pinned in [SOURCE.json](SOURCE.json) at commit 9f967d5b03cbd0290c7de575f1306ad5d65f6f75.
 - The [self-audit](../results/self_audit.json) passes 12 of 13 checks, 92/100. The goal of 98 is unmet. The only failure is the published per-seed tolerance. Keep the scoring, seeds and validation-only checkpoint selection fixed.
 - All nine accuracies pass. MLP seed 2, CNN seeds 0 and 2, and all ViT seeds miss the macro-F1 tolerance. [Differences](../results/reproduction_check.json) include per-class means computed from confusion matrices. The upstream per_class_recall field contains F1.

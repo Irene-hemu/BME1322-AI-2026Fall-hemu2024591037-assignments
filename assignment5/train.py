@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import platform
 import random
 import sys
@@ -60,8 +61,11 @@ def class_weights(labels, weighting):
 
 
 def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
-        fraction=1., mask='none', no_position=False, hidden=256, workers=4, weighting=None):
-    torch.set_num_threads(8)
+        fraction=1., mask='none', no_position=False, hidden=256, workers=4, weighting=None,
+        threads=8):
+    if threads < 1:
+        raise ValueError('threads must be positive')
+    torch.set_num_threads(threads)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     set_seed(seed)
     arrays = load_arrays(data)
@@ -91,7 +95,8 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
     weights = class_weights(arrays['train_y'][indices], weighting)
     criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=.1).to(device)
     scaler = torch.amp.GradScaler('cuda', enabled=device.type == 'cuda')
-    destination = Path(out) if out is not None else next_attempt(RUNS/f'{model_name}_s{seed}')
+    run_root = RUNS if threads == 8 else RUNS.parent / f'cpu_threads_{threads}'
+    destination = Path(out) if out is not None else next_attempt(run_root/f'{model_name}_s{seed}')
     destination.mkdir(parents=True, exist_ok=True)
     source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                      for p in Path(__file__).parent.glob('*.py')}
@@ -141,6 +146,9 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
                     no_position=no_position, fraction=fraction, train_indices=indices.tolist(),
                     epochs=epochs, workers=workers, data_sha256=hashlib.sha256(Path(data).read_bytes()).hexdigest(),
                     python=platform.python_version(), torch=str(torch.__version__), device=str(device),
+                    platform=platform.platform(), threads=torch.get_num_threads(),
+                    cpu_capability=torch.backends.cpu.get_cpu_capability(),
+                    thread_env={k: os.getenv(k) for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS')},
                     source_sha256=source_hashes,git_head=git_head,git_status=git_status,command=sys.argv,
                     loader='reference-equivalent persistent workers; val/test workers=0',
                     protocol=dict(optimizer='AdamW',lr=.001,weight_decay=.05,batch_size=128,
@@ -165,7 +173,9 @@ if __name__ == '__main__':
     parser.add_argument('--model', choices=['mlp','cnn','vit'], required=True)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--epochs', type=int, default=40)
+    parser.add_argument('--threads', type=int, default=8, help='CPU threads (use --out for diagnostic runs)')
     parser.add_argument('--out')
     parser.add_argument('--data', default=str(DEFAULT_DATA))
     args = parser.parse_args()
-    run(model_name=args.model, seed=args.seed, epochs=args.epochs, out=args.out, data=args.data)
+    run(model_name=args.model, seed=args.seed, epochs=args.epochs, out=args.out, data=args.data,
+        threads=args.threads)

@@ -1,0 +1,46 @@
+{
+  "seed": 2,
+  "threads": 8,
+  "python": "3.13.12",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "capability": "AVX2",
+  "packages": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "loss": 1.9790959358215332,
+  "hashes": {
+    "initial": "cec8aea94969da5d932b8cc54a2898c8894f8ff721b7704e927eade31927c1cd",
+    "images": "b6fc8a5243dffae1c9fd92ae703ace627b7109c9d7bca96a4545cfde622d3bb9",
+    "labels": "b996ba754fb384d50d823ac02a57f0044dbece1157dd7ebc9f50a4ba859bde26",
+    "0_Flatten": "b6fc8a5243dffae1c9fd92ae703ace627b7109c9d7bca96a4545cfde622d3bb9",
+    "1_Linear": "4ff68cf6d6c2ba9ef7d6aa995dc220acb207235aaa6ad460e294d2399059f56c",
+    "2_BatchNorm1d": "a605d893744ba7a8db0947805c3898fb89ca538aa978f286e2466e11549ab0b5",
+    "3_ReLU": "007c70d2fad8b8e95bbb56fbe00f39467b37a331a9b268681cb1b31384213776",
+    "4_Linear": "85d39eb0fa2efe484f5053255e576806c4dc3712fe9879a8b547d9abbaead6ad",
+    "5_BatchNorm1d": "44641fec7088d874ddf93993cbafda2821f93ce1e8bca369d6df0699d741abd6",
+    "6_ReLU": "d3fefcf0f9778d3eebb7c3d00ceeba649ece6815e75959fd2ad5ca5eaf05e381",
+    "7_Linear": "5edea867823f412f31952e8fbd4c67fb78f38c7fc8b8df794cb4cb57873eaa1e",
+    "gradients": "4f51a25e086832ccaa40b96eb0f55f62c85a966dce237f46fce50c651ccfeb57",
+    "updated": "de9049f3e33a2b926b7fa68c6d971a4e52ad8a6b3a317e5de230af4673650485"
+  },
+  "differences": [
+    "1_Linear",
+    "2_BatchNorm1d",
+    "3_ReLU",
+    "4_Linear",
+    "5_BatchNorm1d",
+    "6_ReLU",
+    "7_Linear",
+    "gradients",
+    "updated"
+  ]
+}

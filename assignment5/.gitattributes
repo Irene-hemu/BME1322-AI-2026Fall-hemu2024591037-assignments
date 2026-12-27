@@ -2,3 +2,4 @@ harness/AGENTS.md text eol=crlf
 harness/RulesAndSkills/*.md text eol=crlf
 references/training_snapshot.py text eol=lf
 preds/*.csv text eol=crlf
+results/01_pipeline/linux_cpu/rerun.sh text eol=lf
