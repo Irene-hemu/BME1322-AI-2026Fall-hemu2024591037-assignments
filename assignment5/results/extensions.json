@@ -1,0 +1,574 @@
+{
+  "screening": {
+    "fit_split": "val",
+    "target": 0.9,
+    "validation_positives": 111,
+    "test_size": 2005,
+    "test_positives": 223,
+    "runs": {
+      "mlp_s0": {
+        "checkpoint_sha256": "af7be6fb520409b8ddc7b89e4ebe4907b986247c1e1e6dc58f5b38fee39e6d0b",
+        "validation": {
+          "threshold": 0.11852558702230453,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6995515695067265,
+          "false_negatives": 11,
+          "false_positives": 268,
+          "flagged": 368
+        },
+        "test": {
+          "threshold": 0.11852558702230453,
+          "sensitivity": 0.8654708520179372,
+          "specificity": 0.707631874298541,
+          "false_negatives": 30,
+          "false_positives": 521,
+          "flagged": 714
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.13901345291479822,
+          "specificity": 0.9848484848484849,
+          "false_negatives": 192,
+          "false_positives": 27,
+          "flagged": 58
+        }
+      },
+      "mlp_s1": {
+        "checkpoint_sha256": "75e22bf5652a0955024125d1da8c79fcf2a5eb18a261d951b731c43e0b1e5da3",
+        "validation": {
+          "threshold": 0.10911576449871063,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6681614349775785,
+          "false_negatives": 11,
+          "false_positives": 296,
+          "flagged": 396
+        },
+        "test": {
+          "threshold": 0.10911576449871063,
+          "sensitivity": 0.8968609865470852,
+          "specificity": 0.6672278338945006,
+          "false_negatives": 23,
+          "false_positives": 593,
+          "flagged": 793
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.10762331838565023,
+          "specificity": 0.989337822671156,
+          "false_negatives": 199,
+          "false_positives": 19,
+          "flagged": 43
+        }
+      },
+      "mlp_s2": {
+        "checkpoint_sha256": "145c8ff8aeb3e03a792ddca5a07832f9ed8b4484e1c8ca0902401bd574d03e34",
+        "validation": {
+          "threshold": 0.0961410254240036,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6513452914798207,
+          "false_negatives": 11,
+          "false_positives": 311,
+          "flagged": 411
+        },
+        "test": {
+          "threshold": 0.0961410254240036,
+          "sensitivity": 0.9237668161434978,
+          "specificity": 0.6548821548821548,
+          "false_negatives": 17,
+          "false_positives": 615,
+          "flagged": 821
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.11210762331838565,
+          "specificity": 0.9876543209876543,
+          "false_negatives": 198,
+          "false_positives": 22,
+          "flagged": 47
+        }
+      },
+      "cnn_s0": {
+        "checkpoint_sha256": "2eec9a6dba7900dcecf615e0d389b5712cad9da2b9ece36bb7c4a27ae3c33d8a",
+        "validation": {
+          "threshold": 0.08966823667287827,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6412556053811659,
+          "false_negatives": 11,
+          "false_positives": 320,
+          "flagged": 420
+        },
+        "test": {
+          "threshold": 0.08966823667287827,
+          "sensitivity": 0.9417040358744395,
+          "specificity": 0.6621773288439955,
+          "false_negatives": 13,
+          "false_positives": 602,
+          "flagged": 812
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.34080717488789236,
+          "specificity": 0.9702581369248036,
+          "false_negatives": 147,
+          "false_positives": 53,
+          "flagged": 129
+        }
+      },
+      "cnn_s1": {
+        "checkpoint_sha256": "c6a1813549e8dec904b54d329090d7f10563737b6482d77dbdf0646259bd4455",
+        "validation": {
+          "threshold": 0.09473241865634918,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6468609865470852,
+          "false_negatives": 11,
+          "false_positives": 315,
+          "flagged": 415
+        },
+        "test": {
+          "threshold": 0.09473241865634918,
+          "sensitivity": 0.9327354260089686,
+          "specificity": 0.6571268237934904,
+          "false_negatives": 15,
+          "false_positives": 611,
+          "flagged": 819
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.33183856502242154,
+          "specificity": 0.9708193041526375,
+          "false_negatives": 149,
+          "false_positives": 52,
+          "flagged": 126
+        }
+      },
+      "cnn_s2": {
+        "checkpoint_sha256": "d3d7b368158fd1f7ce13e991f65c24762f3d14d72c235acadc5ac902202c36d9",
+        "validation": {
+          "threshold": 0.07314921170473099,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6356502242152466,
+          "false_negatives": 11,
+          "false_positives": 325,
+          "flagged": 425
+        },
+        "test": {
+          "threshold": 0.07314921170473099,
+          "sensitivity": 0.9147982062780269,
+          "specificity": 0.6481481481481481,
+          "false_negatives": 19,
+          "false_positives": 627,
+          "flagged": 831
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.21524663677130046,
+          "specificity": 0.9859708193041526,
+          "false_negatives": 175,
+          "false_positives": 25,
+          "flagged": 73
+        }
+      },
+      "vit_s0": {
+        "checkpoint_sha256": "f1bd3f726306555b4cd0a3d8629472437597a0997a6f6f3b3a18f5c83813a737",
+        "validation": {
+          "threshold": 0.09415250271558762,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6547085201793722,
+          "false_negatives": 11,
+          "false_positives": 308,
+          "flagged": 408
+        },
+        "test": {
+          "threshold": 0.09415250271558762,
+          "sensitivity": 0.9237668161434978,
+          "specificity": 0.6734006734006734,
+          "false_negatives": 17,
+          "false_positives": 582,
+          "flagged": 788
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.37668161434977576,
+          "specificity": 0.9618406285072951,
+          "false_negatives": 139,
+          "false_positives": 68,
+          "flagged": 152
+        }
+      },
+      "vit_s1": {
+        "checkpoint_sha256": "8b98338f2971d17e802b7bb478c7c54d42cf7265756b79f60b9d34d87b7937c9",
+        "validation": {
+          "threshold": 0.08710534125566483,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6647982062780269,
+          "false_negatives": 11,
+          "false_positives": 299,
+          "flagged": 399
+        },
+        "test": {
+          "threshold": 0.08710534125566483,
+          "sensitivity": 0.9237668161434978,
+          "specificity": 0.6722783389450057,
+          "false_negatives": 17,
+          "false_positives": 584,
+          "flagged": 790
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.3811659192825112,
+          "specificity": 0.9652076318742986,
+          "false_negatives": 138,
+          "false_positives": 62,
+          "flagged": 147
+        }
+      },
+      "vit_s2": {
+        "checkpoint_sha256": "74e27af723646cef59d7b548e91bf741f14cfbd3ea6a30cec52db86bf3a7a4cf",
+        "validation": {
+          "threshold": 0.10102689266204834,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6849775784753364,
+          "false_negatives": 11,
+          "false_positives": 281,
+          "flagged": 381
+        },
+        "test": {
+          "threshold": 0.10102689266204834,
+          "sensitivity": 0.905829596412556,
+          "specificity": 0.6919191919191919,
+          "false_negatives": 21,
+          "false_positives": 549,
+          "flagged": 751
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.30493273542600896,
+          "specificity": 0.9764309764309764,
+          "false_negatives": 155,
+          "false_positives": 42,
+          "flagged": 110
+        }
+      },
+      "weighted_cnn_s0": {
+        "checkpoint_sha256": "c66ea1136a7d3daddd9a131891d788c34f194fc02ef075fb5e5407c365e5f629",
+        "validation": {
+          "threshold": 0.1572718322277069,
+          "sensitivity": 0.9009009009009009,
+          "specificity": 0.6827354260089686,
+          "false_negatives": 11,
+          "false_positives": 283,
+          "flagged": 383
+        },
+        "test": {
+          "threshold": 0.1572718322277069,
+          "sensitivity": 0.852017937219731,
+          "specificity": 0.696969696969697,
+          "false_negatives": 33,
+          "false_positives": 540,
+          "flagged": 730
+        },
+        "fixed": {
+          "threshold": 0.5,
+          "sensitivity": 0.336322869955157,
+          "specificity": 0.968013468013468,
+          "false_negatives": 148,
+          "false_positives": 57,
+          "flagged": 132
+        }
+      }
+    },
+    "inference_device": "cpu",
+    "weighted_minus_cnn_s0": {
+      "delta": -0.13198232317974085,
+      "ci95": [
+        -0.16938810410275254,
+        -0.09323131266784246
+      ],
+      "repeats": 5000,
+      "seed": 2026,
+      "stratified_by": "true label"
+    }
+  },
+  "occlusion": {
+    "split": "val",
+    "count": 1003,
+    "seed": 2026,
+    "bootstrap_draws": 5000,
+    "masked_cells": 9,
+    "random_masks_per_image": 5,
+    "flipped_masks_per_image": 3,
+    "blur_kernel": 9,
+    "blur_sigma": 2.0,
+    "target": "probability of original predicted class",
+    "models": {
+      "cnn": {
+        "checkpoint_sha256": "2eec9a6dba7900dcecf615e0d389b5712cad9da2b9ece36bb7c4a27ae3c33d8a",
+        "constant_maps": 0,
+        "black": {
+          "top": 0.5653761591119757,
+          "center": 0.5375029331338727,
+          "random": 0.595352057011005,
+          "flipped": 0.5568752455834303,
+          "top_minus_flipped": {
+            "mean": 0.00850091352854537,
+            "ci95": [
+              0.006214005955873783,
+              0.010839732373708994
+            ]
+          },
+          "top_minus_random": {
+            "mean": -0.02997589789902938,
+            "ci95": [
+              -0.03462592891741503,
+              -0.025117995123010307
+            ]
+          },
+          "top_minus_center": {
+            "mean": 0.02787322597810302,
+            "ci95": [
+              0.02275145144563016,
+              0.032835172594024443
+            ]
+          }
+        },
+        "blur": {
+          "top": 0.032804198050546504,
+          "center": 0.03157312841203847,
+          "random": 0.0033736441110374326,
+          "flipped": 0.015642295776293905,
+          "top_minus_flipped": {
+            "mean": 0.0171619022742526,
+            "ci95": [
+              0.014092717688568122,
+              0.020261346130931033
+            ]
+          },
+          "top_minus_random": {
+            "mean": 0.02943055393950907,
+            "ci95": [
+              0.025009236316775076,
+              0.034061415623908735
+            ]
+          },
+          "top_minus_center": {
+            "mean": 0.0012310696385080294,
+            "ci95": [
+              -0.005503593931199309,
+              0.007543672899439821
+            ]
+          }
+        }
+      },
+      "vit": {
+        "checkpoint_sha256": "f1bd3f726306555b4cd0a3d8629472437597a0997a6f6f3b3a18f5c83813a737",
+        "constant_maps": 0,
+        "black": {
+          "top": 0.1267856041550755,
+          "center": 0.13642214972559263,
+          "random": 0.11190302153658538,
+          "flipped": 0.11771652628701312,
+          "top_minus_flipped": {
+            "mean": 0.009069077868062393,
+            "ci95": [
+              0.0029531649810576334,
+              0.015062075188505152
+            ]
+          },
+          "top_minus_random": {
+            "mean": 0.014882582618490141,
+            "ci95": [
+              0.006311889369636036,
+              0.023603749512803807
+            ]
+          },
+          "top_minus_center": {
+            "mean": -0.009636545570517109,
+            "ci95": [
+              -0.01707090833860404,
+              -0.002175495680700165
+            ]
+          }
+        },
+        "blur": {
+          "top": 0.0373810668766558,
+          "center": 0.04289334510283123,
+          "random": 0.005089074793128022,
+          "flipped": 0.03326571164260884,
+          "top_minus_flipped": {
+            "mean": 0.004115355234046964,
+            "ci95": [
+              0.0006014363718103768,
+              0.00771551240272701
+            ]
+          },
+          "top_minus_random": {
+            "mean": 0.03229199208352778,
+            "ci95": [
+              0.025668513671396286,
+              0.039218127114195055
+            ]
+          },
+          "top_minus_center": {
+            "mean": -0.0055122782261754315,
+            "ci95": [
+              -0.00918795637199553,
+              -0.0017085460821539922
+            ]
+          }
+        }
+      }
+    }
+  },
+  "weighted_cnn_s0": {
+    "metrics": {
+      "acc": 0.42942643391521196,
+      "bacc": 0.6224362634680013,
+      "macro_f1": 0.398410170521647,
+      "per_class_recall": [
+        0.6818181818181818,
+        0.4368932038834951,
+        0.4409090909090909,
+        0.8260869565217391,
+        0.6860986547085202,
+        0.3542132736763609,
+        0.9310344827586207
+      ],
+      "auc_ovr": 0.9132596750447777,
+      "auc_mel": 0.857609477938327,
+      "ece": 0.1422809671731364,
+      "confusion": [
+        [
+          45,
+          11,
+          4,
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          20,
+          45,
+          4,
+          21,
+          1,
+          0,
+          12
+        ],
+        [
+          31,
+          5,
+          97,
+          33,
+          46,
+          3,
+          5
+        ],
+        [
+          2,
+          1,
+          0,
+          19,
+          1,
+          0,
+          0
+        ],
+        [
+          14,
+          4,
+          19,
+          20,
+          153,
+          1,
+          12
+        ],
+        [
+          44,
+          11,
+          44,
+          423,
+          280,
+          475,
+          64
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          27
+        ]
+      ],
+      "model": "cnn",
+      "seed": 0,
+      "params": 646807,
+      "best_epoch": 29,
+      "best_val_macro_f1": 0.4195086353968028,
+      "seconds": 417.88531430019066,
+      "device": "cpu",
+      "peak_gpu_bytes": 0,
+      "peak_rss_bytes": 1857761280
+    },
+    "config": {
+      "model_config": {
+        "num_classes": 7,
+        "widths": [
+          48,
+          96,
+          192
+        ]
+      },
+      "epochs": 40,
+      "workers": 4,
+      "mask": "none",
+      "no_position": false,
+      "fraction": 1.0,
+      "weighting": "inverse_frequency",
+      "data_sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+      "protocol": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.05,
+        "batch_size": 128,
+        "warmup_epochs": 3,
+        "scheduler": "step cosine",
+        "label_smoothing": 0.1,
+        "selection": "validation macro-F1",
+        "amp": false,
+        "class_weights": [
+          4.390350818634033,
+          2.7883007526397705,
+          1.3016904592514038,
+          12.512499809265137,
+          1.2849807739257812,
+          0.21329639852046967,
+          10.11111068725586
+        ]
+      },
+      "python": "3.13.12",
+      "torch": "2.9.1+cpu"
+    },
+    "sample_count": 7007,
+    "indices_sha256": "1ba217a3505a263cb16393bb523f49ff034ba136df5445a44873b1b65b481d9f",
+    "checkpoint_sha256": "c66ea1136a7d3daddd9a131891d788c34f194fc02ef075fb5e5407c365e5f629",
+    "memory": {
+      "peak_rss_bytes": 1857761280,
+      "samples": 1504,
+      "sampling_seconds": 0.25,
+      "scope": "parent and all data workers; sum of process RSS"
+    },
+    "verification": {
+      "batch_probability_max_error": 1.1920928955078125e-07,
+      "csv_md5": "b51728eeeaa34c2be79971e67851b139",
+      "csv_repeat_identical": true,
+      "checkpoint": "weighted_cnn_s0/attempt_01/best.pt",
+      "device": "cpu",
+      "csv_contract": true,
+      "training_inference_probability_max_error": 0.0,
+      "linear_identity_max_error": 3.725290298461914e-09,
+      "raw_range": 0.03603570535778999
+    }
+  }
+}

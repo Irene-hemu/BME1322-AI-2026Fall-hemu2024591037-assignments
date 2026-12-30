@@ -1,7 +1,6 @@
 """Manual Grad-CAM and residual attention rollout on matched 7x7 grids."""
 import argparse
 import copy
-import json
 from pathlib import Path
 
 import matplotlib
@@ -11,7 +10,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from data import DEFAULT_DATA, Derma, load_arrays
+from helpers.artifacts import RESULTS, read, update_result
+from data import ROOT, DEFAULT_DATA, Derma, load_arrays
 from infer import load_checkpoint, logits_for
 
 
@@ -94,6 +94,9 @@ def run(ckpt, out, data=DEFAULT_DATA):
     destination=Path(out)
     destination.mkdir(parents=True,exist_ok=True)
     dataset=Derma(arrays['test_x'],labels)
+    key = 'no_position' if metadata.get('no_position') else metadata['model']
+    grids = ROOT / 'runs' / 'attribution_grids' / key
+    grids.mkdir(parents=True, exist_ok=True)
     records=[]
     for group, indices in groups:
         for index in indices:
@@ -106,7 +109,7 @@ def run(ckpt, out, data=DEFAULT_DATA):
             path=destination/f'{metadata["model"]}_{group}_{index}.png'
             title=f'{metadata["model"].upper()} | test {index} | true={metadata["classes"][labels[index]]} | pred={metadata["classes"][pred[index]]} | p={confidence[index]:.3f}'
             plot_triplet(arrays['test_x'][index],grid,title,path)
-            np.save(path.with_suffix('.npy'),grid.numpy())
+            np.save(grids / (path.stem + '.npy'),grid.numpy())
             records.append(dict(index=int(index),group=group,true=int(labels[index]),pred=int(pred[index]),
                                 confidence=float(confidence[index]),figure=path.name,
                                 grid_min=float(grid.min()),grid_max=float(grid.max()),
@@ -151,10 +154,11 @@ def run(ckpt, out, data=DEFAULT_DATA):
         checks['raw_black_input']=black_checks
         checks['max_raw_black_cam_range']=max(r['black_rgb_cam_range'] for r in black_checks)
         checks['max_raw_black_replicated_padding_range']=max(r['replicated_padding_cam_range'] for r in black_checks)
-        np.save(destination/'cnn_zero_input.npy',zero.numpy())
-        np.save(destination/'cnn_zero_input_without_bn_offsets.npy',controlled.numpy())
-        (destination/'cnn_zero_input_check.json').write_text(json.dumps(checks,indent=2))
-    (destination/f'{metadata["model"]}_manifest.json').write_text(json.dumps(records,indent=2))
+        np.save(grids/'cnn_zero_input.npy',zero.numpy())
+        np.save(grids/'cnn_zero_input_without_bn_offsets.npy',controlled.numpy())
+        update_result('attribution', cnn=records, cnn_zero_input_check=checks)
+    else:
+        update_result('attribution', **{key: records})
     return records
 
 
@@ -165,7 +169,7 @@ def paired(cnn_checkpoint,vit_checkpoint,out):
     arrays=load_arrays(DEFAULT_DATA)
     dataset=Derma(arrays['test_x'],arrays['test_y'])
     destination=Path(out)
-    records=json.loads((destination/'cnn_manifest.json').read_text())
+    records=read(RESULTS/'attribution.json')['cnn']
     comparison=[]
     for record in records:
         index=record['index']
@@ -194,7 +198,7 @@ def paired(cnn_checkpoint,vit_checkpoint,out):
         plt.close(fig)
         comparison.append(dict(index=index,cnn_pred=record['pred'],vit_pred=int(vit_probability.argmax()),
                                vit_confidence=float(vit_probability.max()),figure=filename))
-    (destination/'paired_manifest.json').write_text(json.dumps(comparison,indent=2))
+    update_result('attribution', paired=comparison)
 
 
 if __name__=='__main__':

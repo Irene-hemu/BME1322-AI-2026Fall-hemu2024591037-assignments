@@ -8,23 +8,57 @@ import math
 import os
 import platform
 import random
-import sys
 import subprocess
 import time
+import threading
 from pathlib import Path
 
+import psutil
 import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import f1_score
 
-from data import CLASSES, MEAN, STD, DEFAULT_DATA, RUNS, Derma, load_arrays
+from data import CLASSES, MEAN, STD, DEFAULT_DATA, ROOT, RUNS, Derma, ReferenceLoader, load_arrays
 from models import build_model, default_config
-from evaluation import metrics
-from loading import ReferenceLoader
-from memory import MemorySampler
-from artifacts import next_attempt
+from helpers.evaluation import metrics
+from helpers.artifacts import next_attempt
+
+
+class MemorySampler:
+    def __init__(self,pid=None):
+        self.process=psutil.Process(pid)
+        self.peak_rss=0
+        self.samples=0
+        self.done=threading.Event()
+        self.thread=threading.Thread(target=self._sample,daemon=True)
+
+    def _sample(self):
+        while not self.done.is_set():
+            try:
+                processes=[self.process]+self.process.children(recursive=True)
+                resident=0
+                for process in processes:
+                    try:
+                        resident+=process.memory_info().rss
+                    except (psutil.NoSuchProcess,psutil.AccessDenied):
+                        pass
+                self.peak_rss=max(self.peak_rss,resident)
+                self.samples+=1
+            except psutil.NoSuchProcess:
+                break
+            self.done.wait(.25)
+
+    def start(self):
+        self.thread.start()
+        return self
+
+    def stop(self):
+        self.done.set()
+        self.thread.join()
+        return dict(peak_rss_bytes=self.peak_rss,samples=self.samples,
+                    sampling_seconds=.25,scope='parent and all data workers; sum of process RSS')
 
 
 def set_seed(seed):
@@ -62,7 +96,7 @@ def class_weights(labels, weighting):
 
 def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
         fraction=1., mask='none', no_position=False, hidden=256, workers=4, weighting=None,
-        threads=8):
+        threads=8, eval_workers=0):
     if threads < 1:
         raise ValueError('threads must be positive')
     torch.set_num_threads(threads)
@@ -75,8 +109,10 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
     loaders = (
         ReferenceLoader(Derma(arrays['train_x'][indices], arrays['train_y'][indices], True, mask=mask),
                    batch_size=128, shuffle=True, num_workers=workers, drop_last=True, pin_memory=True),
-        DataLoader(Derma(arrays['val_x'], arrays['val_y'], mask=mask), batch_size=256, num_workers=0),
-        DataLoader(Derma(arrays['test_x'], arrays['test_y'], mask=mask), batch_size=256, num_workers=0))
+        ReferenceLoader(Derma(arrays['val_x'], arrays['val_y'], mask=mask), batch_size=256,
+                        num_workers=eval_workers),
+        DataLoader(Derma(arrays['test_x'], arrays['test_y'], mask=mask), batch_size=256,
+                   num_workers=eval_workers))
     config = default_config(model_name,hidden=hidden)
     model = build_model(model_name, config).to(device)
     if no_position:
@@ -98,10 +134,10 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
     run_root = RUNS if threads == 8 else RUNS.parent / f'cpu_threads_{threads}'
     destination = Path(out) if out is not None else next_attempt(run_root/f'{model_name}_s{seed}')
     destination.mkdir(parents=True, exist_ok=True)
-    source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                     for p in Path(__file__).parent.glob('*.py')}
-    git_head = subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
-    git_status = subprocess.run(['git','status','--short'],capture_output=True,text=True).stdout
+    sources = (ROOT, ROOT/'helpers', ROOT/'extra')
+    source_hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                     for folder in sources for p in sorted(folder.glob('*.py'))}
+    git_head = subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip()
     if device.type == 'cuda':
         torch.cuda.reset_peak_memory_stats()
     best, best_state, best_epoch = -1., None, 0
@@ -133,6 +169,9 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
             writer.writerow([epoch+1,loss_sum/count,float((pred==labels).mean()),score,opt.param_groups[0]['lr'],elapsed])
             stream.flush()
             print(f'{model_name} s{seed} {epoch+1}/{epochs} val_f1={score:.4f} seconds={elapsed:.1f}', flush=True)
+    # Release persistent workers before starting the test loader on Windows.
+    loaders[0].close()
+    loaders[1].close()
     model.load_state_dict(best_state)
     logits, labels = predict(model, loaders[2], device)
     result = metrics(logits.softmax(1).numpy(), labels)
@@ -149,8 +188,9 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
                     platform=platform.platform(), threads=torch.get_num_threads(),
                     cpu_capability=torch.backends.cpu.get_cpu_capability(),
                     thread_env={k: os.getenv(k) for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS')},
-                    source_sha256=source_hashes,git_head=git_head,git_status=git_status,command=sys.argv,
-                    loader='reference-equivalent persistent workers; val/test workers=0',
+                    source_sha256=source_hashes,git_head=git_head,
+                    eval_workers=eval_workers,
+                    loader=f'reference-equivalent persistent workers; val/test workers={eval_workers}',
                     protocol=dict(optimizer='AdamW',lr=.001,weight_decay=.05,batch_size=128,
                                   warmup_epochs=3,scheduler='step cosine',label_smoothing=.1,
                                   selection='validation macro-F1',amp=device.type=='cuda'))
@@ -164,7 +204,6 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
     (destination/'metrics.json').write_text(json.dumps(result, indent=2))
     (destination/'memory.json').write_text(json.dumps(memory_result,indent=2))
     np.savez(destination/'test_predictions.npz', logits=logits.numpy(), labels=labels)
-    loaders[0].close()
     return result
 
 
@@ -174,8 +213,9 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--epochs', type=int, default=40)
     parser.add_argument('--threads', type=int, default=8, help='CPU threads (use --out for diagnostic runs)')
+    parser.add_argument('--eval-workers', type=int, default=0, help='Data workers for validation and test')
     parser.add_argument('--out')
     parser.add_argument('--data', default=str(DEFAULT_DATA))
     args = parser.parse_args()
     run(model_name=args.model, seed=args.seed, epochs=args.epochs, out=args.out, data=args.data,
-        threads=args.threads)
+        threads=args.threads, eval_workers=args.eval_workers)

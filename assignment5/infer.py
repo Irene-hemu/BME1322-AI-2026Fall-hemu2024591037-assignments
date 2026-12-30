@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 
 from data import DEFAULT_DATA, ROOT, Derma, load_arrays
 from models import build_model
-from evaluation import metrics
+from helpers.evaluation import metrics
 
 
 def load_checkpoint(path, device):
@@ -39,7 +39,7 @@ def logits_for(model, checkpoint, arrays, split, device, batch_size=256):
     return torch.cat(outputs)
 
 
-def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA):
+def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA, metrics_out=None):
     torch.set_num_threads(8)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model, metadata = load_checkpoint(ckpt, device)
@@ -66,7 +66,9 @@ def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA):
             writer.writerow([index]+[format(float(p), '.10g') for p in row]+[int(row.argmax()),format(float(row.max()), '.10g')])
     result = metrics(probs, arrays[f'{split}_y'])
     result.update(device=str(device), images_per_second=len(probs)/elapsed, split=split)
-    path.with_suffix('.metrics.json').write_text(json.dumps(result, indent=2))
+    destination = Path(metrics_out) if metrics_out else path.with_suffix('.metrics.json')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(result, indent=2), encoding='utf-8')
     return result
 
 
@@ -75,6 +77,16 @@ if __name__ == '__main__':
     parser.add_argument('--ckpt', required=True)
     parser.add_argument('--split', choices=['train','val','test'], default='test')
     parser.add_argument('--out')
+    parser.add_argument('--metrics-out')
     parser.add_argument('--batch-size', type=int, default=256)
     args = parser.parse_args()
-    run(args.ckpt, args.split, args.out, args.batch_size)
+    checkpoint = Path(args.ckpt).resolve()
+    # Resolve runs/<model>_s<seed>/best.pt only for the local short form.
+    if (not checkpoint.exists() and checkpoint.parent.parent == ROOT/'runs'
+            and checkpoint.name == 'best.pt'):
+        from helpers.artifacts import main_run
+        model, _, seed = checkpoint.parent.name.rpartition('_s')
+        if model in ('mlp', 'cnn', 'vit') and seed.isdigit():
+            checkpoint = main_run(model, int(seed)) / 'best.pt'
+    result = run(checkpoint, args.split, args.out, args.batch_size, metrics_out=args.metrics_out)
+    print(f"device={result['device']} images_per_second={result['images_per_second']:.2f}")
