@@ -10,7 +10,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from data import DEFAULT_DATA, ROOT, Derma, load_arrays
-from models import build_model
+from models import MODEL_TYPES, build_model
 from helpers.evaluation import metrics
 
 
@@ -39,10 +39,13 @@ def logits_for(model, checkpoint, arrays, split, device, batch_size=256):
     return torch.cat(outputs)
 
 
-def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA, metrics_out=None):
+def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA, metrics_out=None,
+        expected_model=None):
     torch.set_num_threads(8)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model, metadata = load_checkpoint(ckpt, device)
+    if expected_model is not None and metadata['model'] != expected_model:
+        raise ValueError(f"Expected {expected_model}, checkpoint contains {metadata['model']}")
     arrays = load_arrays(data)
     if device.type == 'cuda':
         torch.cuda.synchronize()
@@ -75,6 +78,7 @@ def run(ckpt, split='test', out=None, batch_size=256, data=DEFAULT_DATA, metrics
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--ckpt', required=True)
+    parser.add_argument('--model', choices=MODEL_TYPES, help='Check the model type stored in --ckpt')
     parser.add_argument('--split', choices=['train','val','test'], default='test')
     parser.add_argument('--out')
     parser.add_argument('--metrics-out')
@@ -88,5 +92,6 @@ if __name__ == '__main__':
         model, _, seed = checkpoint.parent.name.rpartition('_s')
         if model in ('mlp', 'cnn', 'vit') and seed.isdigit():
             checkpoint = main_run(model, int(seed)) / 'best.pt'
-    result = run(checkpoint, args.split, args.out, args.batch_size, metrics_out=args.metrics_out)
+    result = run(checkpoint, args.split, args.out, args.batch_size, metrics_out=args.metrics_out,
+                 expected_model=args.model)
     print(f"device={result['device']} images_per_second={result['images_per_second']:.2f}")

@@ -570,5 +570,485 @@
       "linear_identity_max_error": 3.725290298461914e-09,
       "raw_range": 0.03603570535778999
     }
+  },
+  "custom_res_cnn": {
+    "model": "ResSmallCNN",
+    "ddof": 0,
+    "runs": {
+      "res_cnn_s0": {
+        "metrics": {
+          "acc": 0.7755610972568578,
+          "bacc": 0.5723331397605682,
+          "macro_f1": 0.5768697235877925,
+          "per_class_recall": [
+            0.5303030303030303,
+            0.6504854368932039,
+            0.4681818181818182,
+            0.17391304347826086,
+            0.484304932735426,
+            0.9060402684563759,
+            0.7931034482758621
+          ],
+          "auc_ovr": 0.9394480119387295,
+          "auc_mel": 0.8876709295244423,
+          "ece": 0.09028366946817336,
+          "confusion": [
+            [
+              35,
+              13,
+              8,
+              0,
+              7,
+              3,
+              0
+            ],
+            [
+              12,
+              67,
+              9,
+              0,
+              1,
+              11,
+              3
+            ],
+            [
+              19,
+              12,
+              103,
+              3,
+              29,
+              54,
+              0
+            ],
+            [
+              3,
+              7,
+              0,
+              4,
+              3,
+              6,
+              0
+            ],
+            [
+              6,
+              7,
+              20,
+              1,
+              108,
+              80,
+              1
+            ],
+            [
+              5,
+              16,
+              30,
+              1,
+              73,
+              1215,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              4,
+              23
+            ]
+          ],
+          "model": "res_cnn",
+          "seed": 0,
+          "params": 670663,
+          "best_epoch": 32,
+          "best_val_macro_f1": 0.6077647405166741,
+          "seconds": 216.23521010001423,
+          "device": "cpu",
+          "peak_gpu_bytes": 0,
+          "peak_rss_bytes": 1955291136,
+          "mel_recall": 0.484304932735426,
+          "feature_shape_chw": [
+            192,
+            7,
+            7
+          ],
+          "epoch_seconds": 5.36509875000047,
+          "peak_rss_mib": 1864.7109375
+        },
+        "config": {
+          "model_config": {
+            "num_classes": 7,
+            "widths": [
+              48,
+              96,
+              192
+            ]
+          },
+          "epochs": 40,
+          "workers": 4,
+          "mask": "none",
+          "no_position": false,
+          "fraction": 1.0,
+          "data_sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+          "protocol": {
+            "optimizer": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.05,
+            "batch_size": 128,
+            "warmup_epochs": 3,
+            "scheduler": "step cosine",
+            "label_smoothing": 0.1,
+            "selection": "validation macro-F1",
+            "amp": false
+          },
+          "python": "3.13.12",
+          "torch": "2.9.1+cpu",
+          "threads": 8,
+          "eval_workers": 0
+        },
+        "sample_count": 7007,
+        "indices_sha256": "1ba217a3505a263cb16393bb523f49ff034ba136df5445a44873b1b65b481d9f",
+        "checkpoint_sha256": "7d5c8e497b53b23a4810a4cdd88e7299270196fd07eaede9c5f4b0ca6814ea56",
+        "memory": {
+          "peak_rss_bytes": 1955291136,
+          "samples": 417,
+          "sampling_seconds": 0.5,
+          "scope": "parent and all data workers; sum of process RSS"
+        }
+      },
+      "res_cnn_s1": {
+        "metrics": {
+          "acc": 0.7780548628428927,
+          "bacc": 0.5521324700535765,
+          "macro_f1": 0.5773968110567039,
+          "per_class_recall": [
+            0.4393939393939394,
+            0.6699029126213593,
+            0.45,
+            0.13043478260869565,
+            0.4618834080717489,
+            0.9202087994034303,
+            0.7931034482758621
+          ],
+          "auc_ovr": 0.9370989125809324,
+          "auc_mel": 0.8856753886649253,
+          "ece": 0.07112190518295973,
+          "confusion": [
+            [
+              29,
+              18,
+              8,
+              0,
+              7,
+              4,
+              0
+            ],
+            [
+              8,
+              69,
+              7,
+              1,
+              3,
+              15,
+              0
+            ],
+            [
+              12,
+              10,
+              99,
+              0,
+              30,
+              69,
+              0
+            ],
+            [
+              1,
+              8,
+              1,
+              3,
+              3,
+              7,
+              0
+            ],
+            [
+              6,
+              8,
+              22,
+              1,
+              103,
+              83,
+              0
+            ],
+            [
+              4,
+              13,
+              26,
+              1,
+              63,
+              1234,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              5,
+              23
+            ]
+          ],
+          "model": "res_cnn",
+          "seed": 1,
+          "params": 670663,
+          "best_epoch": 34,
+          "best_val_macro_f1": 0.59674082650922,
+          "seconds": 264.0966333000106,
+          "device": "cpu",
+          "peak_gpu_bytes": 0,
+          "peak_rss_bytes": 1956622336,
+          "mel_recall": 0.4618834080717489,
+          "feature_shape_chw": [
+            192,
+            7,
+            7
+          ],
+          "epoch_seconds": 6.561755367499427,
+          "peak_rss_mib": 1865.98046875
+        },
+        "config": {
+          "model_config": {
+            "num_classes": 7,
+            "widths": [
+              48,
+              96,
+              192
+            ]
+          },
+          "epochs": 40,
+          "workers": 4,
+          "mask": "none",
+          "no_position": false,
+          "fraction": 1.0,
+          "data_sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+          "protocol": {
+            "optimizer": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.05,
+            "batch_size": 128,
+            "warmup_epochs": 3,
+            "scheduler": "step cosine",
+            "label_smoothing": 0.1,
+            "selection": "validation macro-F1",
+            "amp": false
+          },
+          "python": "3.13.12",
+          "torch": "2.9.1+cpu",
+          "threads": 8,
+          "eval_workers": 0
+        },
+        "sample_count": 7007,
+        "indices_sha256": "1ba217a3505a263cb16393bb523f49ff034ba136df5445a44873b1b65b481d9f",
+        "checkpoint_sha256": "71782973c2e27938f6e2c6dad090121aa3f717508579272d28604e17ac74a2e7",
+        "memory": {
+          "peak_rss_bytes": 1956622336,
+          "samples": 501,
+          "sampling_seconds": 0.5,
+          "scope": "parent and all data workers; sum of process RSS"
+        }
+      },
+      "res_cnn_s2": {
+        "metrics": {
+          "acc": 0.7900249376558603,
+          "bacc": 0.5634357260331067,
+          "macro_f1": 0.5842676902801005,
+          "per_class_recall": [
+            0.5,
+            0.6310679611650486,
+            0.4909090909090909,
+            0.17391304347826086,
+            0.45739910313901344,
+            0.9321401938851603,
+            0.7586206896551724
+          ],
+          "auc_ovr": 0.9443272663214443,
+          "auc_mel": 0.8907208608254944,
+          "ece": 0.0819046500466411,
+          "confusion": [
+            [
+              33,
+              15,
+              7,
+              0,
+              5,
+              6,
+              0
+            ],
+            [
+              12,
+              65,
+              7,
+              1,
+              1,
+              12,
+              5
+            ],
+            [
+              9,
+              10,
+              108,
+              1,
+              28,
+              64,
+              0
+            ],
+            [
+              1,
+              9,
+              0,
+              4,
+              1,
+              7,
+              1
+            ],
+            [
+              5,
+              6,
+              20,
+              1,
+              102,
+              89,
+              0
+            ],
+            [
+              3,
+              10,
+              29,
+              1,
+              48,
+              1250,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              6,
+              22
+            ]
+          ],
+          "model": "res_cnn",
+          "seed": 2,
+          "params": 670663,
+          "best_epoch": 36,
+          "best_val_macro_f1": 0.6271697276424428,
+          "seconds": 257.11673509998946,
+          "device": "cpu",
+          "peak_gpu_bytes": 0,
+          "peak_rss_bytes": 1961734144,
+          "mel_recall": 0.45739910313901344,
+          "feature_shape_chw": [
+            192,
+            7,
+            7
+          ],
+          "epoch_seconds": 6.387523395000608,
+          "peak_rss_mib": 1870.85546875
+        },
+        "config": {
+          "model_config": {
+            "num_classes": 7,
+            "widths": [
+              48,
+              96,
+              192
+            ]
+          },
+          "epochs": 40,
+          "workers": 4,
+          "mask": "none",
+          "no_position": false,
+          "fraction": 1.0,
+          "data_sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+          "protocol": {
+            "optimizer": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.05,
+            "batch_size": 128,
+            "warmup_epochs": 3,
+            "scheduler": "step cosine",
+            "label_smoothing": 0.1,
+            "selection": "validation macro-F1",
+            "amp": false
+          },
+          "python": "3.13.12",
+          "torch": "2.9.1+cpu",
+          "threads": 8,
+          "eval_workers": 0
+        },
+        "sample_count": 7007,
+        "indices_sha256": "1ba217a3505a263cb16393bb523f49ff034ba136df5445a44873b1b65b481d9f",
+        "checkpoint_sha256": "687961967b86ee5f27537649cb72077c852f2d36f6ad828e1a289b6f4b2f84fb",
+        "memory": {
+          "peak_rss_bytes": 1961734144,
+          "samples": 489,
+          "sampling_seconds": 0.5,
+          "scope": "parent and all data workers; sum of process RSS"
+        }
+      }
+    },
+    "summary": {
+      "acc": {
+        "mean": 0.7812136325852036,
+        "std": 0.006313162941329197
+      },
+      "bacc": {
+        "mean": 0.5626337786157505,
+        "std": 0.008266361710688152
+      },
+      "macro_f1": {
+        "mean": 0.579511408308199,
+        "std": 0.003370076057217638
+      },
+      "auc_ovr": {
+        "mean": 0.9402913969470355,
+        "std": 0.0030106198867419745
+      },
+      "auc_mel": {
+        "mean": 0.8880223930049539,
+        "std": 0.0020747437214219022
+      },
+      "ece": {
+        "mean": 0.08110340823259139,
+        "std": 0.007843247370146219
+      },
+      "mel_recall": {
+        "mean": 0.46786248131539615,
+        "std": 0.011769817449942925
+      },
+      "params": {
+        "mean": 670663.0,
+        "std": 0.0
+      },
+      "epoch_seconds": {
+        "mean": 6.104792504166835,
+        "std": 0.5278568824500035
+      },
+      "seconds": {
+        "mean": 245.81619283333808,
+        "std": 21.110118416256658
+      },
+      "peak_rss_mib": {
+        "mean": 1867.1822916666667,
+        "std": 2.648534162239624
+      }
+    },
+    "feature_shape_chw": [
+      192,
+      7,
+      7
+    ]
   }
 }

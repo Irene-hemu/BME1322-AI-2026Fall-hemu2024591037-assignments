@@ -97,7 +97,7 @@ def compare_seeds(records, baseline, environment):
                 failed_runs=failed, runs=runs, means=means)
 
 
-def reproduction(runs, baseline, diagnostics, environment):
+def reproduction(runs, baseline, gpu, environment):
     for model in MODELS:
         rows = [runs[f'{model}_s{s}']['metrics'] for s in range(3)]
         cm = np.asarray([r['confusion'] for r in rows])
@@ -108,7 +108,6 @@ def reproduction(runs, baseline, diagnostics, environment):
         np.testing.assert_allclose(recall, [r['per_class_recall'] for r in rows], atol=1e-12, rtol=0)
         np.testing.assert_allclose(recall.mean(1), [r['bacc'] for r in rows], atol=1e-12, rtol=0)
     # Keep the independent GPU reproduction separate from all downstream results.
-    gpu = diagnostics['gpu_amp_metrics']
     primary = {k: dict(row['metrics'], checkpoint_sha256=row['checkpoint_sha256'])
                for k, row in runs.items()}
     windows = (environment['platform'].startswith('Windows') and
@@ -130,8 +129,11 @@ def export_summary():
     runs = main['runs']
     scores = {name:r['metrics'] for name,r in runs.items()}
     baseline = read(BASELINE)
-    comparison = reproduction(runs, baseline, read(RESULTS/'diagnostics.json'),
-                              read(RESULTS/'environment.json'))
+    archive = RESULTS / 'reproduction_check.json'
+    previous = read(archive) if archive.exists() else None
+    gpu = (previous['gpu_amp_reproduction'] if previous is not None
+           else read(RESULTS / 'diagnostics.json')['gpu_amp_metrics'])
+    comparison = reproduction(runs, baseline, gpu, read(RESULTS/'environment.json'))
     rows = [dict(model=r['model'], seed=r['seed'], **{k:r[k] for k in KEYS}) for r in scores.values()]
     for model, values in zip(MODELS, group(scores)):
         for fn in (np.mean, np.std):
@@ -147,7 +149,8 @@ def export_summary():
         if row['checkpoint_sha256'] != extensions['screening']['runs'][name]['checkpoint_sha256']:
             raise ValueError(f'Run all to refresh the screening results for {name}')
     tables = build_tables(main, comparison, curves, calibration, ablations, extensions)
-    write_result('reproduction_check', comparison)
+    if previous != comparison:
+        write_result('reproduction_check', comparison)
     (RESULTS/'tables.md').write_text(tables, encoding='utf-8')
 
 
@@ -201,6 +204,14 @@ def build_tables(main, comparison, curves, calibration, ablations, extensions):
           *(f"{r['means'][m]['macro_f1']:.4f}" for m in MODELS),
           f"{r['cnn_minus_vit_macro_f1']:+.4f}"]
          for name, r in ((main_label, primary), ('GPU + AMP 复核', gpu))])
+    seed_rows = []
+    for model, label in zip(MODELS, LABELS):
+        for seed in range(3):
+            row = primary['runs'][f'{model}_s{seed}']
+            seed_rows.append([label, seed, row['best_epoch'], values(row), values(row['reference']),
+                              differences(row), verdict(row)])
+    add(main_label + '逐种子核对', ['模型','种子','最佳轮','实测 F1 / Acc','参考 F1 / Acc',
+                                  'ΔF1 / ΔAcc','判定'], seed_rows)
     for model, label in zip(MODELS, LABELS):
         rows = []
         for seed in range(3):
@@ -219,6 +230,15 @@ def build_tables(main, comparison, curves, calibration, ablations, extensions):
     add('逐类召回', ['模型',*CLASSES],
         [[label,*(mean_std([r['per_class_recall'][i] for r in rows]) for i in range(7))]
          for label,rows in grouped])
+    if 'custom_res_cnn' in extensions and all(r['device'] == 'cpu' for r in scores.values()):
+        residual = extensions['custom_res_cnn']['runs']
+        pairs = [('SmallCNN', [scores[f'cnn_s{s}'] for s in range(3)]),
+                 ('ResSmallCNN', [residual[f'res_cnn_s{s}']['metrics'] for s in range(3)])]
+        add('卷积结构对照', ['模型','参数量','Accuracy','Balanced acc','Macro-F1','AUC OvR',
+                            'AUC mel','ECE','mel 召回'],
+            [[label, f"{rows[0]['params']:,}", *(mean_std([r[k] for r in rows]) for k in KEYS),
+              mean_std([r['per_class_recall'][CLASSES.index('mel')] for r in rows])]
+             for label, rows in pairs])
     f1 = ablations['f1_contrasts']
     labels = dict(zip(MODELS,LABELS))
     def pair(key):

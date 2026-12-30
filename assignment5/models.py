@@ -1,4 +1,7 @@
-"""Course reference architectures, transcribed from supplied baselines.py; no pretrained weights."""
+"""SmallMLP, SmallCNN and SmallViT follow the course baselines.py for §2.5.
+ResSmallCNN is a separate residual design for §4.3. All models start from
+random initialization without pretrained weights.
+"""
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -102,13 +105,54 @@ class SmallMLP(nn.Module):
 
 
 
+class ProjectionBlock(nn.Module):
+    """Match the spatial stride and output channels on both paths."""
+
+    def __init__(self, cin, cout, stride):
+        super().__init__()
+        self.branch = nn.Sequential(
+            nn.Conv2d(cin, cout, 3, stride=stride, padding=1, bias=False),
+            nn.BatchNorm2d(cout),
+            nn.ReLU(),
+            nn.Conv2d(cout, cout, 3, padding=1, bias=False),
+            nn.BatchNorm2d(cout),
+        )
+        self.shortcut = nn.Sequential(
+            nn.Conv2d(cin, cout, 1, stride=stride, bias=False),
+            nn.BatchNorm2d(cout),
+        )
+
+    def forward(self, x):
+        return F.relu(self.branch(x) + self.shortcut(x))
+
+
+class ResSmallCNN(nn.Module):
+    """Keep SmallCNN's widths and GAP head, downsample inside the first two blocks."""
+
+    def __init__(self, num_classes=7, widths=(48, 96, 192)):
+        super().__init__()
+        a, b, c = widths
+        self.stage1 = ProjectionBlock(3, a, stride=2)
+        self.stage2 = ProjectionBlock(a, b, stride=2)
+        self.stage3 = ProjectionBlock(b, c, stride=1)
+        self.head = nn.Linear(c, num_classes)
+
+    def forward(self, x):
+        features = self.stage3(self.stage2(self.stage1(x)))
+        return self.head(F.adaptive_avg_pool2d(features, 1).flatten(1))
+
+
+MODEL_TYPES = {"mlp": SmallMLP, "cnn": SmallCNN, "vit": SmallViT, "res_cnn": ResSmallCNN}
+
+
 def build_model(name, config):
-    return {"mlp": SmallMLP, "cnn": SmallCNN, "vit": SmallViT}[name](**config)
+    return MODEL_TYPES[name](**config)
 
 
 def default_config(name, hidden=256):
     return {
         'mlp': dict(num_classes=7,hidden=hidden),
         'cnn': dict(num_classes=7,widths=[48,96,192]),
+        'res_cnn': dict(num_classes=7, widths=[48,96,192]),
         'vit': dict(num_classes=7,img_size=28,patch=4,dim=128,depth=4,heads=4),
     }[name]

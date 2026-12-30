@@ -21,12 +21,14 @@ from torch.utils.data import DataLoader
 from sklearn.metrics import f1_score
 
 from data import CLASSES, MEAN, STD, DEFAULT_DATA, ROOT, RUNS, Derma, ReferenceLoader, load_arrays
-from models import build_model, default_config
+from models import MODEL_TYPES, build_model, default_config
 from helpers.evaluation import metrics
 from helpers.artifacts import next_attempt
 
 
 class MemorySampler:
+    interval_seconds = 0.5
+
     def __init__(self,pid=None):
         self.process=psutil.Process(pid)
         self.peak_rss=0
@@ -48,7 +50,7 @@ class MemorySampler:
                 self.samples+=1
             except psutil.NoSuchProcess:
                 break
-            self.done.wait(.25)
+            self.done.wait(self.interval_seconds)
 
     def start(self):
         self.thread.start()
@@ -58,7 +60,7 @@ class MemorySampler:
         self.done.set()
         self.thread.join()
         return dict(peak_rss_bytes=self.peak_rss,samples=self.samples,
-                    sampling_seconds=.25,scope='parent and all data workers; sum of process RSS')
+                    sampling_seconds=self.interval_seconds,scope='parent and all data workers; sum of process RSS')
 
 
 def set_seed(seed):
@@ -132,6 +134,10 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
     criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=.1).to(device)
     scaler = torch.amp.GradScaler('cuda', enabled=device.type == 'cuda')
     run_root = RUNS if threads == 8 else RUNS.parent / f'cpu_threads_{threads}'
+    if out is None and model_name == 'res_cnn':
+        out = ROOT / 'runs' / f'res_cnn_s{seed}'
+        if out.exists():
+            raise FileExistsError(f'{out} exists. Choose a new --out directory for a separate run.')
     destination = Path(out) if out is not None else next_attempt(run_root/f'{model_name}_s{seed}')
     destination.mkdir(parents=True, exist_ok=True)
     sources = (ROOT, ROOT/'helpers', ROOT/'extra')
@@ -209,7 +215,7 @@ def run(model_name='cnn', seed=0, out=None, epochs=40, data=DEFAULT_DATA,
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model', choices=['mlp','cnn','vit'], required=True)
+    parser.add_argument('--model', choices=MODEL_TYPES, required=True)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--epochs', type=int, default=40)
     parser.add_argument('--threads', type=int, default=8, help='CPU threads (use --out for diagnostic runs)')

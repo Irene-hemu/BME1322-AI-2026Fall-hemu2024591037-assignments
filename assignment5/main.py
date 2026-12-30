@@ -1,11 +1,13 @@
 """Run the course experiments or rebuild structured results from archived metrics."""
 import argparse
 
+import torch
+
 from data import ROOT, RUNS, check_data
 from helpers.artifacts import (main_experiments, main_run,
-                               run_missing, run_record, write_result)
+                               run_missing, run_record, update_result, write_result)
 
-STAGES = ('all', 'train', 'infer', 'evaluate', 'ablations', 'extensions', 'summary')
+STAGES = ('all', 'train', 'infer', 'evaluate', 'ablations', 'extensions', 'res_cnn', 'summary')
 
 
 def inference(evaluate=False):
@@ -80,13 +82,17 @@ def main(stage):
     if stage in ('all', 'extensions'):
         from extra import extensions
         extensions.train_weighted()
-        write_result('extensions', extensions.evaluate())
+        update_result('extensions', **extensions.evaluate())
     if stage == 'infer':
         inference()
     if stage in ('all', 'evaluate'):
         scores = evaluate_main()
         if stage == 'all':
             evaluate_ablations(scores)
+    # The residual comparison uses the CPU protocol even when GPU records exist.
+    if stage == 'res_cnn' or (stage == 'all' and not torch.cuda.is_available()):
+        from extra.residual import run_three
+        update_result('extensions', custom_res_cnn=run_three())
     if stage in ('all', 'summary'):
         from helpers.summary import export_summary
         export_summary()
